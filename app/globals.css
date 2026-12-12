@@ -26,7 +26,7 @@
     --text-secondary:   var(--gray-text);
     --text-inverse:     var(--white);
     --text-muted-inverse: #A3ADBD;   /* texto secundario sobre fondos oscuros (footer) */
-    --text-on-accent:   var(--navy);
+    --text-on-accent:   var(--white);
     --text-danger:      var(--red-palermo);
     --bg-page:          var(--white);
     --bg-section:       var(--gray-bg);
