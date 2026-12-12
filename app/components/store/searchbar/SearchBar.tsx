@@ -1,4 +1,4 @@
-import {Chevron, Search} from '@/app/components/svg';
+import {ChevronDown, Search} from 'lucide-react';
 import type {Category} from '@/app/interfaces/interfaces';
 import styles from './searchbar.module.css';
 
@@ -13,7 +13,7 @@ const SearchBar = ({categories}: {categories: Category[]}) =>
                 <option value="">Todas</option>
                 {categories.map(category => <option key={category.id} value={category.slug}>{category.name}</option>)}
             </select>
-            <Chevron className={styles.chevron} aria-hidden="true"/>
+            <ChevronDown className={styles.chevron} aria-hidden="true"/>
         </label>
         <Search className={styles.searchIcon} aria-hidden="true"/>
         <label className={styles.field}>

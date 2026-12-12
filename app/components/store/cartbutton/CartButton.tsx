@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {Cart} from '@/app/components/svg';
+import {ShoppingCart} from 'lucide-react';
 import {useCart} from '@/context/CartContext';
 import styles from './cartbutton.module.css';
 
@@ -12,7 +12,7 @@ const CartButton = () =>
 
     return (
         <Link href="/carrito" className={styles.cartButton} aria-label={`Carrito, ${unitCount} unidades`}>
-            <Cart aria-hidden="true"/>
+            <ShoppingCart aria-hidden="true"/>
             <span className={styles.label}>Carrito</span>
             <span className={styles.count} aria-hidden="true">{unitCount}</span>
         </Link>

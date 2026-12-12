@@ -1,6 +1,6 @@
 'use client';
 
-import {Minus, Plus} from '@/app/components/svg';
+import {Minus, Plus} from 'lucide-react';
 import styles from './quantitystepper.module.css';
 
 interface QuantityStepperProps

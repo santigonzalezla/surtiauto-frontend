@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
-import {Arrow} from '@/app/components/svg';
+import {ArrowUpRight} from 'lucide-react';
 import styles from './sectionheading.module.css';
 
 interface SectionHeadingProps
@@ -26,7 +26,7 @@ const SectionHeading = ({id, title, subtitle, aside, link}: SectionHeadingProps)
         {link && (
             <Link href={link.href} className={styles.link}>
                 {link.label}
-                <Arrow aria-hidden="true"/>
+                <ArrowUpRight aria-hidden="true"/>
             </Link>
         )}
     </div>

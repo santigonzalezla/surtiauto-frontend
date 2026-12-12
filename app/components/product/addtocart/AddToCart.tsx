@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import Button from '@/app/components/ui/button/Button';
 import QuantityStepper from '@/app/components/ui/quantitystepper/QuantityStepper';
-import {Bag} from '@/app/components/svg';
+import {ShoppingBag} from 'lucide-react';
 import type {ProductCard} from '@/app/interfaces/interfaces';
 import {useCart} from '@/context/CartContext';
 import {formatCOP} from '@/lib/format';
@@ -41,7 +41,7 @@ const AddToCart = ({product}: AddToCartProps) =>
     return (
         <div className={styles.row}>
             <QuantityStepper quantity={quantity} maxQuantity={product.stock} onChange={setQuantity} label={product.name}/>
-            <Button onClick={handleAdd} icon={<Bag/>} isFullWidth>Agregar</Button>
+            <Button onClick={handleAdd} icon={<ShoppingBag/>} isFullWidth>Agregar</Button>
         </div>
     );
 };

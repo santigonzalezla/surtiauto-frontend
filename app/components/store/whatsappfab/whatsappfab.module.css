@@ -1,40 +1,31 @@
 .fab
 {
-    position:        fixed;
-    right:           2rem;
-    bottom:          2rem;
-    z-index:         40;
-    display:         flex;
-    align-items:     center;
-    justify-content: center;
-    width:           64px;
-    height:          64px;
-    color:           var(--text-inverse);
-    background:      var(--bg-inverse);
-    border:          3px solid var(--white);
-    border-radius:   var(--radius-full);
-    box-shadow:      var(--shadow-raised);
-    transition:      all 0.2s ease;
+    position:      fixed;
+    right:         20px;
+    bottom:        20px;
+    z-index:       30;
+    display:       grid;
+    place-items:   center;
+    width:         52px;
+    height:        52px;
+    color:         var(--white);
+    background:    var(--whatsapp);
+    border-radius: var(--radius-full);
+    transition:    transform 0.2s ease-out;
 }
 
 .fab:hover
 {
-    transform: scale(1.05);
+    transform: scale(1.06);
+}
+
+.fab:focus-visible
+{
+    box-shadow: var(--focus-ring);
 }
 
 .fab svg
 {
-    width:  30px;
-    height: 30px;
-}
-
-@media (max-width: 768px)
-{
-    .fab
-    {
-        right:  1rem;
-        bottom: 1rem;
-        width:  56px;
-        height: 56px;
-    }
+    width:  26px;
+    height: 26px;
 }

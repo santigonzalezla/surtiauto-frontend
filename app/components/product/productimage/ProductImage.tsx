@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import {useState} from 'react';
-import {Bag} from '@/app/components/svg';
+import {ShoppingBag} from 'lucide-react';
 import styles from './productimage.module.css';
 
 interface ProductImageProps
@@ -22,7 +22,7 @@ const ProductImage = ({src, alt, sizes, isPreload = false}: ProductImageProps) =
         return (
             // Decorativo: el nombre del producto ya está en el texto de la tarjeta
             <div className={styles.fallback} aria-hidden="true">
-                <Bag aria-hidden="true"/>
+                <ShoppingBag aria-hidden="true"/>
             </div>
         );
 

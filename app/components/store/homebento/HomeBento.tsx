@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/app/components/ui/button/Button';
-import {Arrow, WhatsApp} from '@/app/components/svg';
+import {ArrowUpRight} from 'lucide-react';
+import {WhatsApp} from '@/app/components/svg';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
 import styles from './homebento.module.css';
 
@@ -34,7 +35,7 @@ const HomeBento = () =>
                 <span className={styles.overline}>Más pedidos</span>
                 <span className={styles.popularTitle}>Baterías esta semana</span>
             </span>
-            <span className={styles.popularArrow} aria-hidden="true"><Arrow/></span>
+            <span className={styles.popularArrow} aria-hidden="true"><ArrowUpRight/></span>
         </Link>
 
         <section className={styles.help} aria-labelledby="bento-help">

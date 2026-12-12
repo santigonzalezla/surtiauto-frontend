@@ -1,4 +1,5 @@
-import {Truck, WhatsApp} from '@/app/components/svg';
+import {Truck} from 'lucide-react';
+import {WhatsApp} from '@/app/components/svg';
 import {WHATSAPP_NUMBER} from '@/lib/constants';
 import {buildWhatsAppLink, formatPhoneForDisplay} from '@/lib/whatsapp.util';
 import styles from './topbar.module.css';
