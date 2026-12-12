@@ -1,0 +1,10 @@
+// Variables públicas del frontend: se leen solo aquí
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5001/api';
+export const SITE_URL     = process.env.NEXT_PUBLIC_SITE_URL     || 'http://localhost:3000';
+
+export const SITE_NAME        = 'Surtiauto by Palermo';
+export const SITE_DESCRIPTION = 'Repuestos y aseo automotriz con precio por volumen: entre más llevas, menos pagas. Pide por WhatsApp.';
+
+// Pista en localStorage para saber si vale la pena intentar el refresh al cargar
+export const SESSION_HINT_KEY = 'sa_has_session';
+export const CART_STORAGE_KEY = 'sa_cart';

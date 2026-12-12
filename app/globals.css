@@ -1,0 +1,142 @@
+/* Tokens de Surtiauto: salen de las variables del Figma (página Foundations) */
+:root
+{
+    --font-family:      var(--font-inter), 'Inter', system-ui, sans-serif;
+    --font-mono:        var(--font-geist-mono), ui-monospace, monospace;
+
+    /* Primitivos */
+    --navy:             #0B2545;   /* texto, menú, fondos oscuros, WhatsApp */
+    --navy-medium:      #13315C;
+    --navy-deep:        #071A33;
+    --orange:           #FF7A1A;   /* único color de acción */
+    --orange-dark:      #E8650A;   /* hover y estrellas */
+    --red-palermo:      #D62828;   /* sello, descuentos y alertas */
+    --amber:            #F5A524;   /* stock bajo */
+    --gray-50:          #F8F9FB;
+    --gray-bg:          #F4F6F8;
+    --gray-line:        #E3E7EC;
+    --gray-strong:      #CDD3DB;
+    --gray-muted:       #9AA5B8;
+    --gray-text:        #5C677D;
+    --white:            #FFFFFF;
+
+    /* Semánticos (Malové usa los mismos nombres con su paleta) */
+    --text-primary:     var(--navy);
+    --text-secondary:   var(--gray-text);
+    --text-inverse:     var(--white);
+    --text-on-accent:   var(--navy);
+    --text-danger:      var(--red-palermo);
+    --bg-page:          var(--white);
+    --bg-section:       var(--gray-bg);
+    --bg-muted:         var(--gray-line);
+    --bg-inverse:       var(--navy);
+    --bg-accent:        var(--orange);
+    --bg-accent-hover:  var(--orange-dark);
+    --border:           var(--gray-line);
+    --border-strong:    var(--gray-strong);
+    --border-accent:    var(--orange);
+
+    --radius-xs:        8px;
+    --radius-sm:        12px;
+    --radius-md:        16px;
+    --radius-lg:        22px;
+    --radius-xl:        28px;
+    --radius-full:      999px;
+
+    --shadow-card:      0 1px 2px rgba(11, 37, 69, .04), 0 8px 24px rgba(11, 37, 69, .08);
+    --shadow-raised:    0 2px 6px rgba(11, 37, 69, .06), 0 20px 48px -8px rgba(11, 37, 69, .14);
+    --focus-ring:       0 0 0 3px var(--orange);
+
+    --container-width:  1280px;
+    --page-padding:     1.5rem;
+}
+
+*,
+*::before,
+*::after
+{
+    box-sizing: border-box;
+    margin:     0;
+    padding:    0;
+}
+
+html
+{
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior:          smooth;
+}
+
+body
+{
+    font-family:             var(--font-family);
+    font-size:               1rem;
+    line-height:             1.5;
+    color:                   var(--text-primary);
+    background:              var(--bg-page);
+    -webkit-font-smoothing:  antialiased;
+}
+
+img,
+svg
+{
+    display:   block;
+    max-width: 100%;
+}
+
+a
+{
+    color:           inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea
+{
+    font:  inherit;
+    color: inherit;
+}
+
+button
+{
+    cursor:     pointer;
+    background: none;
+    border:     none;
+}
+
+:focus-visible
+{
+    outline:    none;
+    box-shadow: var(--focus-ring);
+}
+
+.visually-hidden
+{
+    position:    absolute;
+    width:       1px;
+    height:      1px;
+    overflow:    hidden;
+    clip:        rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 768px)
+{
+    :root
+    {
+        --page-padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    *,
+    *::before,
+    *::after
+    {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+    }
+}

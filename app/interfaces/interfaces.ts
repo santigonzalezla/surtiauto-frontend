@@ -1,0 +1,238 @@
+import type {AttributeType, ProductStatus, SectionType, UserRole, WhatsAppOrderStatus} from './enums';
+
+// Formas de las respuestas de la API. Espejo de las entidades del backend (src/modules/*/entities):
+// las fechas llegan como string ISO y los precios como number (COP sin decimales).
+// Los cuerpos de las peticiones (DTOs) salen de api.generated.ts (pnpm api:types).
+
+// ─── GENÉRICOS ─────────────────────────────────────────────────────────────────
+
+export interface Paginated<Item>
+{
+    data:  Item[];
+    total: number;
+    page:  number;
+    limit: number;
+}
+
+// ─── CATÁLOGO ──────────────────────────────────────────────────────────────────
+
+export interface PriceTier
+{
+    minQuantity: number;
+    unitPrice:   number;
+}
+
+export interface ProductImage
+{
+    id:        string;
+    url:       string;
+    alt:       string;
+    width:     number;
+    height:    number;
+    sortOrder: number;
+}
+
+export interface Fitment
+{
+    make:     string;
+    model:    string;
+    yearFrom: number;
+    yearTo:   number;
+    engine:   string | null;
+    position: string | null;
+}
+
+export interface ProductAttribute
+{
+    categoryAttributeId: string;
+    key:                 string;
+    name:                string;
+    type:                AttributeType;
+    unit:                string | null;
+    options:             string[];
+    isRequired:          boolean;
+    value:               string | null;
+}
+
+export interface ProductFaq
+{
+    question: string;
+    answer:   string;
+}
+
+export interface ProductCard
+{
+    id:             string;
+    slug:           string;
+    name:           string;
+    sku:            string;
+    brand:          string;
+    basePrice:      number;
+    compareAtPrice: number | null;
+    stock:          number;
+    isInStock:      boolean;
+    priceTiers:     PriceTier[];
+    mainImage:      ProductImage | null;
+    category:       {slug: string; name: string};
+}
+
+export interface ProductDetail extends ProductCard
+{
+    status:           ProductStatus;
+    reference:        string | null;
+    gtin:             string | null;
+    shortDescription: string;
+    description:      string | null;
+    isFeatured:       boolean;
+    sortOrder:        number;
+    categoryId:       string;
+    updatedAt:        string;
+    images:           ProductImage[];
+    attributes:       ProductAttribute[];
+    fitments:         Fitment[];
+    faqs:             ProductFaq[];
+}
+
+export interface AdminProductCard extends ProductCard
+{
+    status: ProductStatus;
+}
+
+export interface ProductSitemapEntry
+{
+    slug:      string;
+    updatedAt: string;
+}
+
+export interface Category
+{
+    id:           string;
+    name:         string;
+    slug:         string;
+    description:  string | null;
+    introText:    string | null;
+    imageUrl:     string | null;
+    sortOrder:    number;
+    isActive:     boolean;
+    updatedAt:    string;
+    productCount: number;
+}
+
+export interface CategoryAttribute
+{
+    id:           string;
+    categoryId:   string;
+    name:         string;
+    key:          string;
+    type:         AttributeType;
+    unit:         string | null;
+    options:      string[];
+    isRequired:   boolean;
+    isFilterable: boolean;
+    sortOrder:    number;
+}
+
+export interface SearchResult
+{
+    data:  ProductCard[];
+    total: number;
+}
+
+// ─── INICIO ────────────────────────────────────────────────────────────────────
+
+export interface Section
+{
+    id:        string;
+    type:      SectionType;
+    title:     string;
+    subtitle:  string | null;
+    settings:  Record<string, unknown> | null;
+    startsAt:  string | null;
+    endsAt:    string | null;
+    sortOrder: number;
+    isActive:  boolean;
+    products:  ProductCard[];
+}
+
+export interface StoreInfo
+{
+    name?:     string;
+    address?:  string;
+    city?:     string;
+    schedule?: string;
+    phone?:    string;
+}
+
+export interface PublicSettings
+{
+    storeInfo?:       StoreInfo;
+    socialLinks?:     {instagram?: string; facebook?: string; tiktok?: string};
+    announcementBar?: {text?: string; isActive?: boolean};
+    shippingNotice?:  {text?: string};
+}
+
+// ─── PEDIDO POR WHATSAPP ───────────────────────────────────────────────────────
+
+export interface QuotedLine
+{
+    productId:   string;
+    productName: string;
+    sku:         string;
+    slug:        string;
+    quantity:    number;
+    unitPrice:   number;
+    lineTotal:   number;
+    stock:       number;
+    nextTier:    PriceTier | null;
+}
+
+export interface OrderQuote
+{
+    lines:     QuotedLine[];
+    total:     number;
+    itemCount: number;
+}
+
+export interface CreatedOrder
+{
+    orderNumber: number;
+    total:       number;
+    whatsappUrl: string;
+}
+
+export interface WhatsAppOrderLine
+{
+    productId:   string;
+    productName: string;
+    sku:         string;
+    quantity:    number;
+    unitPrice:   number;
+    lineTotal:   number;
+}
+
+// numId es el número de pedido que ve el cliente en WhatsApp
+export interface WhatsAppOrderSummary
+{
+    id:           string;
+    numId:        number;
+    status:       WhatsAppOrderStatus;
+    customerName: string | null;
+    customerNote: string | null;
+    total:        number;
+    itemCount:    number;
+    confirmedAt:  string | null;
+    createdAt:    string;
+    updatedAt:    string;
+    items:        WhatsAppOrderLine[];
+}
+
+// ─── SESIÓN ────────────────────────────────────────────────────────────────────
+
+export interface SessionUser
+{
+    id:        string;
+    email:     string;
+    firstName: string;
+    lastName:  string;
+    role:      UserRole;
+}

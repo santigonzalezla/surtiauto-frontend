@@ -1,0 +1,39 @@
+import type {PriceTier} from '@/app/interfaces/interfaces';
+
+// Misma regla que backend/src/modules/product/price-tier.util.ts. El precio que vale es el del
+// servidor (lo recalcula al cotizar y al crear el pedido); esto solo sirve para mostrarlo al instante.
+
+export interface PriceTierState
+{
+    unitPrice:      number;
+    total:          number;
+    activeTier:     PriceTier | null;
+    nextTier:       PriceTier | null;
+    missingForNext: number;
+    savings:        number;
+}
+
+const sortByQuantity = (priceTiers: PriceTier[]): PriceTier[] =>
+    [...priceTiers].sort((firstTier, secondTier) => firstTier.minQuantity - secondTier.minQuantity);
+
+export const findActiveTier = (priceTiers: PriceTier[], quantity: number): PriceTier | null =>
+    sortByQuantity(priceTiers).filter(priceTier => quantity >= priceTier.minQuantity).at(-1) ?? null;
+
+export const findNextTier = (priceTiers: PriceTier[], quantity: number): PriceTier | null =>
+    sortByQuantity(priceTiers).find(priceTier => priceTier.minQuantity > quantity) ?? null;
+
+export const calculatePriceTierState = (basePrice: number, priceTiers: PriceTier[], quantity: number): PriceTierState =>
+{
+    const activeTier = findActiveTier(priceTiers, quantity);
+    const nextTier   = findNextTier(priceTiers, quantity);
+    const unitPrice  = activeTier?.unitPrice ?? basePrice;
+
+    return {
+        unitPrice,
+        total:          unitPrice * quantity,
+        activeTier,
+        nextTier,
+        missingForNext: nextTier ? nextTier.minQuantity - quantity : 0,
+        savings:        (basePrice - unitPrice) * quantity,
+    };
+};
