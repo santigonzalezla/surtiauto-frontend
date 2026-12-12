@@ -1,0 +1,85 @@
+.band
+{
+    display:       flex;
+    align-items:   center;
+    gap:           1.5rem;
+    padding:       1.75rem 2rem;
+    color:         var(--text-on-accent);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-xl);
+}
+
+.avatar
+{
+    display:         flex;
+    flex-shrink:     0;
+    align-items:     center;
+    justify-content: center;
+    width:           64px;
+    height:          64px;
+    color:           var(--text-inverse);
+    background:      var(--bg-inverse);
+    border-radius:   var(--radius-full);
+}
+
+.avatar svg
+{
+    width:  30px;
+    height: 30px;
+}
+
+.copy
+{
+    display:        flex;
+    flex:           1;
+    flex-direction: column;
+    gap:            0.25rem;
+    min-width:      0;
+}
+
+.title
+{
+    font-size:      1.5rem;
+    font-weight:    600;
+    line-height:    1.875rem;
+    letter-spacing: -0.0075rem;
+}
+
+.actions
+{
+    display:     flex;
+    flex-shrink: 0;
+    gap:         1.5rem;
+}
+
+@media (max-width: 1024px)
+{
+    .band
+    {
+        flex-wrap: wrap;
+    }
+
+    .actions
+    {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px)
+{
+    .band
+    {
+        padding: 1.5rem;
+    }
+
+    .avatar
+    {
+        display: none;
+    }
+
+    .actions
+    {
+        flex-direction: column;
+        gap:            0.75rem;
+    }
+}

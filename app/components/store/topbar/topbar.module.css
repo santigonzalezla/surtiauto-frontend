@@ -1,0 +1,60 @@
+.bar
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             1rem;
+    min-height:      44px;
+    padding:         0 max(var(--page-padding), calc((100% - var(--container-width)) / 2));
+    font-size:       0.75rem;
+    font-weight:     500;
+    line-height:     1rem;
+    color:           var(--text-inverse);
+    background:      var(--bg-inverse);
+}
+
+.item
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.5rem;
+    white-space: nowrap;
+}
+
+.item svg
+{
+    width:  16px;
+    height: 16px;
+}
+
+a.item:hover
+{
+    text-decoration: underline;
+}
+
+.dot
+{
+    width:         8px;
+    height:        8px;
+    background:    var(--orange);
+    border-radius: var(--radius-full);
+}
+
+@media (max-width: 1024px)
+{
+    .item:not(.center)
+    {
+        display: none;
+    }
+
+    .bar
+    {
+        justify-content: center;
+    }
+
+    .center
+    {
+        white-space: normal;
+        text-align:  center;
+    }
+}

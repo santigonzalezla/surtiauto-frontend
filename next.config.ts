@@ -23,10 +23,17 @@ const nextConfig: NextConfig = {
         formats:        ['image/avif', 'image/webp'],
         remotePatterns: mediaHost ? [{protocol: 'https', hostname: mediaHost, pathname: '/**'}] : [],
     },
-    // Íconos SVG como componentes React (import {Cart} from '@/app/components/svg')
+    // Íconos SVG como componentes React (import {Cart} from '@/app/components/svg').
+    // Los SVG del Figma traen el azul marino fijo: se cambia a currentColor para colorearlos con CSS.
     turbopack: {
         rules: {
-            '*.svg': {loaders: ['@svgr/webpack'], as: '*.js'},
+            '*.svg': {
+                loaders: [{
+                    loader:  '@svgr/webpack',
+                    options: {replaceAttrValues: {'#0B2545': 'currentColor', '#5C677D': 'currentColor'}},
+                }],
+                as: '*.js',
+            },
         },
     },
 };

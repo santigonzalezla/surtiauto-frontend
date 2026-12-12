@@ -9,3 +9,7 @@ const dateFormatter = new Intl.DateTimeFormat('es-CO', {day: '2-digit', month: '
 export const formatDate = (isoDate: string): string => dateFormatter.format(new Date(isoDate));
 
 export const padNumber = (value: number): string => String(value).padStart(2, '0');
+
+// Etiquetas cortas de escala: 379000 → "$379k"; menos de mil se deja completo
+export const formatCompactCOP = (amount: number): string =>
+    amount >= 1000 ? `$${Math.round(amount / 1000)}k` : formatCOP(amount);

@@ -1,0 +1,62 @@
+.card
+{
+    display:        flex;
+    flex-shrink:    0;
+    flex-direction: column;
+    gap:            0.625rem;
+    width:          236px;
+    padding:        0.625rem 0.625rem 0.875rem;
+    background:     var(--white);
+    border-radius:  var(--radius-lg);
+    box-shadow:     var(--shadow-card);
+    transition:     all 0.2s ease;
+}
+
+.card:hover
+{
+    box-shadow: var(--shadow-raised);
+}
+
+.media
+{
+    position:      relative;
+    display:       block;
+    height:        120px;
+    overflow:      hidden;
+    border-radius: var(--radius-md);
+}
+
+.text
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.125rem;
+    padding:        0 0.25rem;
+}
+
+.name
+{
+    overflow:      hidden;
+    font-size:     0.875rem;
+    font-weight:   600;
+    line-height:   1.25rem;
+    text-overflow: ellipsis;
+    white-space:   nowrap;
+}
+
+.priceRow
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             0.5rem;
+}
+
+.price
+{
+    font-size:      1.25rem;
+    font-weight:    600;
+    line-height:    1.625rem;
+    letter-spacing: -0.016rem;
+    white-space:    nowrap;
+}

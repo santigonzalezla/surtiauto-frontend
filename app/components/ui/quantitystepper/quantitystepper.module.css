@@ -1,0 +1,56 @@
+.stepper
+{
+    display:     inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap:         0.5rem;
+    min-width:   0;
+    padding:     0.5rem;
+    border:      none;
+}
+
+.control
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    width:           36px;
+    height:          36px;
+    color:           var(--text-primary);
+    border:          1px solid var(--border);
+    border-radius:   var(--radius-full);
+    transition:      all 0.2s ease;
+}
+
+.control svg
+{
+    width:  16px;
+    height: 16px;
+}
+
+.control:hover:not(:disabled)
+{
+    border-color: var(--border-strong);
+}
+
+.control:disabled
+{
+    cursor:  not-allowed;
+    opacity: 0.4;
+}
+
+.value
+{
+    width:       28px;
+    font-weight: 600;
+    text-align:  center;
+}
+
+@media (max-width: 768px)
+{
+    .control
+    {
+        width:  44px;
+        height: 44px;
+    }
+}

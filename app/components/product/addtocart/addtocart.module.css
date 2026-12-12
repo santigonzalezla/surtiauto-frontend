@@ -1,0 +1,19 @@
+.row
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.5rem;
+    width:       100%;
+}
+
+.soldOut
+{
+    width:         100%;
+    padding:       0.75rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    text-align:    center;
+    color:         var(--text-secondary);
+    background:    var(--bg-section);
+    border-radius: var(--radius-md);
+}

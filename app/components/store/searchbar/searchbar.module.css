@@ -1,0 +1,126 @@
+.wrapper
+{
+    display:   flex;
+    flex:      1;
+    min-width: 0;
+}
+
+.searchBar
+{
+    display:       flex;
+    flex:          1;
+    align-items:   center;
+    gap:           0.75rem;
+    min-width:     0;
+    height:        64px;
+    padding:       0.5rem;
+    background:    var(--white);
+    border:        1.5px solid var(--border);
+    border-radius: var(--radius-full);
+    box-shadow:    0 8px 12px rgba(11, 37, 69, .08), 0 1px 1px rgba(11, 37, 69, .04);
+    transition:    all 0.2s ease;
+}
+
+.searchBar:focus-within
+{
+    border-color: var(--border-accent);
+}
+
+.category
+{
+    position:      relative;
+    display:       flex;
+    flex-shrink:   0;
+    align-items:   center;
+    background:    var(--bg-section);
+    border-radius: var(--radius-full);
+}
+
+.select
+{
+    padding:     0.625rem 2.25rem 0.625rem 1rem;
+    font-size:   0.875rem;
+    font-weight: 600;
+    background:  transparent;
+    border:      none;
+    appearance:  none;
+    cursor:      pointer;
+}
+
+.chevron
+{
+    position:       absolute;
+    right:          0.875rem;
+    width:          16px;
+    height:         16px;
+    transform:      rotate(90deg);
+    pointer-events: none;
+}
+
+.searchIcon
+{
+    flex-shrink: 0;
+    width:       20px;
+    height:      20px;
+}
+
+.field
+{
+    flex:      1;
+    min-width: 0;
+}
+
+.input
+{
+    width:      100%;
+    font-size:  1rem;
+    background: transparent;
+    border:     none;
+}
+
+.input:focus
+{
+    outline:    none;
+    box-shadow: none;
+}
+
+.input::placeholder
+{
+    color: var(--text-secondary);
+}
+
+.submit
+{
+    flex-shrink:   0;
+    padding:       0.875rem 1.375rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    color:         var(--text-on-accent);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+    transition:    all 0.2s ease;
+}
+
+.submit:hover
+{
+    background: var(--bg-accent-hover);
+}
+
+@media (max-width: 768px)
+{
+    .searchBar
+    {
+        height: 52px;
+    }
+
+    .category,
+    .submit
+    {
+        display: none;
+    }
+
+    .searchIcon
+    {
+        margin-left: 0.5rem;
+    }
+}

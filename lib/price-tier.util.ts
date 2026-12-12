@@ -22,6 +22,13 @@ export const findActiveTier = (priceTiers: PriceTier[], quantity: number): Price
 export const findNextTier = (priceTiers: PriceTier[], quantity: number): PriceTier | null =>
     sortByQuantity(priceTiers).find(priceTier => priceTier.minQuantity > quantity) ?? null;
 
+// La escala más alta: la que se muestra como "desde" en las tarjetas
+export const findBestTier = (priceTiers: PriceTier[]): PriceTier | null => sortByQuantity(priceTiers).at(-1) ?? null;
+
+// 12.000 → 9.800 = 18 (porcentaje entero que se ahorra por unidad)
+export const calculateDiscountPercent = (basePrice: number, unitPrice: number): number =>
+    basePrice > 0 ? Math.round((1 - unitPrice / basePrice) * 100) : 0;
+
 export const calculatePriceTierState = (basePrice: number, priceTiers: PriceTier[], quantity: number): PriceTierState =>
 {
     const activeTier = findActiveTier(priceTiers, quantity);

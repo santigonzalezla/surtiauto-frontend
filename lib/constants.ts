@@ -8,3 +8,6 @@ export const SITE_DESCRIPTION = 'Repuestos y aseo automotriz con precio por volu
 // Pista en localStorage para saber si vale la pena intentar el refresh al cargar
 export const SESSION_HINT_KEY = 'sa_has_session';
 export const CART_STORAGE_KEY = 'sa_cart';
+
+// Número de ventas por WhatsApp con indicativo 57 (debe coincidir con WHATSAPP_NUMBER del backend)
+export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '573000000000';

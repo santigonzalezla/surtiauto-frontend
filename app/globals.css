@@ -24,6 +24,7 @@
     --text-primary:     var(--navy);
     --text-secondary:   var(--gray-text);
     --text-inverse:     var(--white);
+    --text-muted-inverse: #A3ADBD;   /* texto secundario sobre fondos oscuros (footer) */
     --text-on-accent:   var(--navy);
     --text-danger:      var(--red-palermo);
     --bg-page:          var(--white);
@@ -119,6 +120,25 @@ button
     overflow:    hidden;
     clip:        rect(0 0 0 0);
     white-space: nowrap;
+}
+
+/* Enlace para teclado y lectores de pantalla: aparece solo al recibir foco */
+.skip-link
+{
+    position:      absolute;
+    top:           -100px;
+    left:          1rem;
+    z-index:       100;
+    padding:       0.75rem 1rem;
+    font-weight:   600;
+    color:         var(--text-inverse);
+    background:    var(--bg-inverse);
+    border-radius: var(--radius-sm);
+}
+
+.skip-link:focus
+{
+    top: 1rem;
 }
 
 @media (max-width: 768px)

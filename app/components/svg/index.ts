@@ -1,0 +1,24 @@
+// Íconos del Figma (componente Icons): 24px, trazo 1.8, color por currentColor
+export {default as Arrow} from './arrow.svg';
+export {default as Bag} from './bag.svg';
+export {default as Bolt} from './bolt.svg';
+export {default as Box} from './box.svg';
+export {default as Car} from './car.svg';
+export {default as Cart} from './cart.svg';
+export {default as Chevron} from './chevron.svg';
+export {default as Close} from './close.svg';
+export {default as Filter} from './filter.svg';
+export {default as Grip} from './grip.svg';
+export {default as Heart} from './heart.svg';
+export {default as Hourglass} from './hourglass.svg';
+export {default as ImageIcon} from './image.svg';
+export {default as Layers} from './layers.svg';
+export {default as Minus} from './minus.svg';
+export {default as Plus} from './plus.svg';
+export {default as Ruler} from './ruler.svg';
+export {default as Search} from './search.svg';
+export {default as Star} from './star.svg';
+export {default as Trend} from './trend.svg';
+export {default as Truck} from './truck.svg';
+export {default as User} from './user.svg';
+export {default as WhatsApp} from './whatsapp.svg';
