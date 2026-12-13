@@ -2,7 +2,7 @@ import Link from 'next/link';
 import {X} from 'lucide-react';
 import SortSelect from '@/app/components/store/sortselect/SortSelect';
 import type {ProductFacets} from '@/app/interfaces/interfaces';
-import {buildCatalogHref, type CatalogState, EMPTY_CATALOG_STATE, toggleListValue, withFilterChange} from '@/lib/catalog-query.util';
+import {buildCatalogHref, buildListingPath, type CatalogState, EMPTY_CATALOG_STATE, toggleListValue, withFilterChange} from '@/lib/catalog-query.util';
 import {formatCOP} from '@/lib/format';
 import styles from './catalogheader.module.css';
 
@@ -34,7 +34,10 @@ const buildActiveFilters = (basePath: string, state: CatalogState, facets: Produ
     const hrefWith = (changes: Partial<CatalogState>) => buildCatalogHref(basePath, withFilterChange(state, changes));
     const activeFilters: ActiveFilter[] = [];
 
-    if (categoryName) activeFilters.push({label: categoryName, removeUrl: buildCatalogHref('/catalogo', withFilterChange(state, {attributes: {}}))});
+    // Quitar la búsqueda deja la categoría; quitar la categoría deja la búsqueda
+    const pathWithoutSearch = basePath === '/buscar' ? '/catalogo' : basePath;
+    if (state.searchTerm) activeFilters.push({label: `“${state.searchTerm}”`, removeUrl: buildCatalogHref(pathWithoutSearch, withFilterChange(state, {searchTerm: undefined}))});
+    if (categoryName)     activeFilters.push({label: categoryName, removeUrl: buildCatalogHref(buildListingPath(undefined, state.searchTerm), withFilterChange(state, {attributes: {}}))});
 
     for (const [attributeKey, attributeValue] of Object.entries(state.attributes))
     {
@@ -60,7 +63,8 @@ const buildActiveFilters = (basePath: string, state: CatalogState, facets: Produ
 const CatalogHeader = ({basePath, title, categoryName, state, facets, total}: CatalogHeaderProps) =>
 {
     const activeFilters = buildActiveFilters(basePath, state, facets, categoryName);
-    const clearAllHref  = buildCatalogHref('/catalogo', {...EMPTY_CATALOG_STATE, sort: state.sort, view: state.view});
+    const clearAllHref  = buildCatalogHref('/catalogo', {...EMPTY_CATALOG_STATE, view: state.view});
+    const currentCrumb  = state.searchTerm ? 'Búsqueda' : categoryName;
     const viewHref      = (view: CatalogState['view']) => buildCatalogHref(basePath, {...state, view});
 
     return (
@@ -68,8 +72,8 @@ const CatalogHeader = ({basePath, title, categoryName, state, facets, total}: Ca
             <nav aria-label="Migas de pan">
                 <ol className={styles.breadcrumb}>
                     <li><Link href="/">Inicio</Link></li>
-                    {categoryName
-                        ? <><li><Link href="/catalogo">Catálogo</Link></li><li aria-current="page">{categoryName}</li></>
+                    {currentCrumb
+                        ? <><li><Link href="/catalogo">Catálogo</Link></li><li aria-current="page">{currentCrumb}</li></>
                         : <li aria-current="page">Catálogo</li>}
                 </ol>
             </nav>

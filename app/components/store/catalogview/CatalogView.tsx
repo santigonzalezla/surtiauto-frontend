@@ -6,7 +6,7 @@ import ProductRail from '@/app/components/store/productrail/ProductRail';
 import Chip from '@/app/components/ui/chip/Chip';
 import type {Category, Paginated, ProductCard, ProductFacets} from '@/app/interfaces/interfaces';
 import {apiGet} from '@/lib/api';
-import {buildCatalogHref, buildFacetsApiPath, buildProductsApiPath, CATALOG_PAGE_SIZE, countActiveFilters, EMPTY_CATALOG_STATE, MAX_ACCUMULATED_PAGES, parseCatalogState, type SearchParamsRecord} from '@/lib/catalog-query.util';
+import {buildCatalogHref, buildFacetsApiPath, buildListingPath, buildProductsApiPath, CATALOG_PAGE_SIZE, countActiveFilters, EMPTY_CATALOG_STATE, MAX_ACCUMULATED_PAGES, parseCatalogState, type SearchParamsRecord} from '@/lib/catalog-query.util';
 import styles from './catalogview.module.css';
 
 interface CatalogViewProps
@@ -15,12 +15,12 @@ interface CatalogViewProps
     searchParams: SearchParamsRecord;
 }
 
-// Listado de la tienda (Figma Tienda resultados / lista / sin resultados), compartido por /catalogo y /categoria/[slug].
+// Listado de la tienda (Figma Tienda resultados / lista / sin resultados), compartido por /catalogo, /categoria/[slug] y /buscar.
 // Se pinta en el servidor: los filtros están en la URL y los buscadores ven los productos.
 const CatalogView = async ({category, searchParams}: CatalogViewProps) =>
 {
     const state       = parseCatalogState(searchParams);
-    const basePath    = category ? `/categoria/${category.slug}` : '/catalogo';
+    const basePath    = buildListingPath(category?.slug, state.searchTerm);
     const loadedPages = Math.min(state.page, MAX_ACCUMULATED_PAGES);
 
     const [categories, productPage, facets] = await Promise.all([
@@ -48,14 +48,14 @@ const CatalogView = async ({category, searchParams}: CatalogViewProps) =>
 
                 <CatalogHeader
                     basePath={basePath}
-                    title={category?.name ?? 'Catálogo'}
+                    title={state.searchTerm ? `Resultados para “${state.searchTerm}”` : (category?.name ?? 'Catálogo')}
                     categoryName={category?.name}
                     state={state}
                     facets={facets}
                     total={total}
                 />
 
-                {category?.introText && <p className={styles.intro}>{category.introText}</p>}
+                {category?.introText && !state.searchTerm && <p className={styles.intro}>{category.introText}</p>}
 
                 <div className={styles.body}>
                     <CatalogFilters basePath={basePath} categorySlug={category?.slug} state={state} facets={facets} resultCount={total}/>
@@ -66,8 +66,9 @@ const CatalogView = async ({category, searchParams}: CatalogViewProps) =>
                             <div className={styles.emptyColumn}>
                                 <CatalogEmpty
                                     categoryName={category?.name}
+                                    searchTerm={state.searchTerm}
                                     activeFilterCount={activeFilterCount}
-                                    clearFiltersHref={buildCatalogHref(basePath, {...EMPTY_CATALOG_STATE, view: state.view})}
+                                    clearFiltersHref={buildCatalogHref(basePath, {...EMPTY_CATALOG_STATE, searchTerm: state.searchTerm, view: state.view})}
                                 />
                                 {suggestions && suggestions.length > 0 && (
                                     <ProductRail id="catalog-suggestions" title="Te puede interesar" products={suggestions} link={{label: 'Ver todo', href: '/catalogo'}}/>

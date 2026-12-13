@@ -1,4 +1,4 @@
-import {buildCatalogHref, buildFacetsApiPath, buildProductsApiPath, countActiveFilters, EMPTY_CATALOG_STATE, parseCatalogState, toggleListValue, withFilterChange} from './catalog-query.util';
+import {buildCatalogHref, buildFacetsApiPath, buildListingPath, buildProductsApiPath, countActiveFilters, EMPTY_CATALOG_STATE, parseCatalogState, toggleListValue, withFilterChange} from './catalog-query.util';
 import {buildPriceTierRanges} from './price-tier.util';
 
 describe('estado del catálogo en la URL', () =>
@@ -18,6 +18,7 @@ describe('estado del catálogo en la URL', () =>
         });
 
         expect(catalogState).toEqual({
+            searchTerm:    undefined,
             brands:        ['Michelin', 'Pirelli'],
             attributes:    {ancho: '205', rin: '16'},
             minPrice:      200_000,
@@ -84,5 +85,30 @@ describe('escalas como rangos', () =>
             {label: '1 u',  unitPrice: 10_000, isBest: false},
             {label: '2+ u', unitPrice: 9_000,  isBest: true},
         ]);
+    });
+});
+
+describe('búsqueda en el listado', () =>
+{
+    it('limpia el texto y descarta búsquedas de una letra', () =>
+    {
+        expect(parseCatalogState({q: '  filtro   aceite '}).searchTerm).toBe('filtro aceite');
+        expect(parseCatalogState({q: 'a'}).searchTerm).toBeUndefined();
+        expect(parseCatalogState({q: 'x'.repeat(200)}).searchTerm).toHaveLength(80);
+    });
+
+    it('lleva la búsqueda a la URL y a la API', () =>
+    {
+        const catalogState = {...EMPTY_CATALOG_STATE, searchTerm: 'filtro bosch', isInStockOnly: true};
+        expect(buildCatalogHref('/buscar', catalogState)).toBe('/buscar?q=filtro+bosch&stock=1');
+        expect(buildFacetsApiPath(catalogState, 'filtros')).toBe('product/facets?search=filtro+bosch&category=filtros&inStock=true');
+        expect(countActiveFilters(catalogState)).toBe(1);
+    });
+
+    it('elige la ruta del listado: categoría, búsqueda o catálogo', () =>
+    {
+        expect(buildListingPath('llantas', 'michelin')).toBe('/categoria/llantas');
+        expect(buildListingPath(undefined, 'michelin')).toBe('/buscar');
+        expect(buildListingPath(undefined, undefined)).toBe('/catalogo');
     });
 });

@@ -7,29 +7,52 @@ import styles from './catalogempty.module.css';
 interface CatalogEmptyProps
 {
     categoryName?:     string;
+    searchTerm?:       string;
     activeFilterCount: number;
     clearFiltersHref:  string;
 }
 
 // Sin resultados (Figma Estado vacío): nunca un callejón sin salida, siempre una acción para seguir
-const CatalogEmpty = ({categoryName, activeFilterCount, clearFiltersHref}: CatalogEmptyProps) =>
+const describeEmptyTitle = (searchTerm: string | undefined, hasFilters: boolean, categoryName: string | undefined): string =>
 {
-    const hasFilters   = activeFilterCount > 0;
-    const askMessage   = categoryName ? `Hola, busco un producto de ${categoryName.toLowerCase()} que no encuentro en la tienda.` : 'Hola, busco un producto que no encuentro en la tienda.';
+    if (searchTerm) return `No encontramos “${searchTerm}”${categoryName ? ` en ${categoryName.toLowerCase()}` : ''}`;
+    if (hasFilters) return 'No hay productos con estos filtros';
+    return `Aún no hay productos${categoryName ? ` en ${categoryName.toLowerCase()}` : ''}`;
+};
+
+const describeEmptyText = (searchTerm: string | undefined, hasFilters: boolean): string =>
+{
+    if (searchTerm) return 'Prueba con otra palabra, la referencia o la medida. Si no lo tenemos en stock, lo conseguimos con nuestros proveedores.';
+    if (hasFilters) return 'Prueba quitando algún filtro o escríbenos: si no lo tenemos en stock, lo conseguimos con nuestros proveedores.';
+    return 'Estamos cargando el catálogo. Escríbenos y te ayudamos a encontrar lo que necesitas.';
+};
+
+const buildAskMessage = (searchTerm: string | undefined, categoryName: string | undefined): string =>
+{
+    if (searchTerm)   return `Hola, busco "${searchTerm}" y no lo encuentro en la tienda.`;
+    if (categoryName) return `Hola, busco un producto de ${categoryName.toLowerCase()} que no encuentro en la tienda.`;
+    return 'Hola, busco un producto que no encuentro en la tienda.';
+};
+
+const CatalogEmpty = ({categoryName, searchTerm, activeFilterCount, clearFiltersHref}: CatalogEmptyProps) =>
+{
+    const hasFilters = activeFilterCount > 0;
+    const askMessage = buildAskMessage(searchTerm, categoryName);
 
     return (
         <section className={styles.empty} aria-labelledby="empty-title">
             <span className={styles.icon} aria-hidden="true"><Search/></span>
-            <h2 id="empty-title" className={styles.title}>
-                {hasFilters ? 'No hay productos con estos filtros' : `Aún no hay productos${categoryName ? ` en ${categoryName.toLowerCase()}` : ''}`}
-            </h2>
-            <p className={styles.text}>
-                {hasFilters
-                    ? 'Prueba quitando algún filtro o escríbenos: si no lo tenemos en stock, lo conseguimos con nuestros proveedores.'
-                    : 'Estamos cargando el catálogo. Escríbenos y te ayudamos a encontrar lo que necesitas.'}
-            </p>
+            <h2 id="empty-title" className={styles.title}>{describeEmptyTitle(searchTerm, hasFilters, categoryName)}</h2>
+            <p className={styles.text}>{describeEmptyText(searchTerm, hasFilters)}</p>
 
             <ul className={styles.tips}>
+                {searchTerm && !hasFilters && (
+                    <li className={styles.tip}>
+                        <Search aria-hidden="true"/>
+                        <strong>Busca por referencia</strong>
+                        <span>El código del repuesto o la medida, como 205/55 R16, suelen dar con él.</span>
+                    </li>
+                )}
                 {hasFilters && (
                     <li className={styles.tip}>
                         <ListFilter aria-hidden="true"/>

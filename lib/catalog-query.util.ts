@@ -19,10 +19,15 @@ export const SORT_OPTIONS = [
 
 export type CatalogSort = (typeof SORT_OPTIONS)[number]['value'];
 
+// Mismos límites que el backend (ProductFiltersDto.search)
+export const SEARCH_TERM_MIN_LENGTH = 2;
+export const SEARCH_TERM_MAX_LENGTH = 80;
+
 const DEFAULT_SORT: CatalogSort = 'relevancia';
 
 export interface CatalogState
 {
+    searchTerm:     string | undefined;
     brands:         string[];
     attributes:     Record<string, string>;
     minPrice:       number | undefined;
@@ -35,6 +40,7 @@ export interface CatalogState
 }
 
 export const EMPTY_CATALOG_STATE: CatalogState = {
+    searchTerm:    undefined,
     brands:        [],
     attributes:    {},
     minPrice:      undefined,
@@ -67,6 +73,13 @@ const toAttributeEntry = (rawAttribute: string): [string, string] | null =>
     return attributeKey && attributeValue ? [attributeKey, attributeValue] : null;
 };
 
+// "  filtro   aceite " → "filtro aceite"; fuera de los límites no hay búsqueda
+const toSearchTerm = (rawValue: string | string[] | undefined): string | undefined =>
+{
+    const searchTerm = (toList(rawValue)[0] ?? '').replace(/\s+/g, ' ');
+    return searchTerm.length >= SEARCH_TERM_MIN_LENGTH ? searchTerm.slice(0, SEARCH_TERM_MAX_LENGTH) : undefined;
+};
+
 const isCatalogSort = (rawSort: string | undefined): rawSort is CatalogSort =>
     SORT_OPTIONS.some(sortOption => sortOption.value === rawSort);
 
@@ -76,6 +89,7 @@ export const parseCatalogState = (searchParams: SearchParamsRecord): CatalogStat
     const page    = toPositiveInteger(searchParams.pagina);
 
     return {
+        searchTerm:    toSearchTerm(searchParams.q),
         brands:        [...new Set(toList(searchParams.marca))].slice(0, 20),
         attributes:    Object.fromEntries(toList(searchParams.atributo).map(toAttributeEntry).filter(entry => entry !== null).slice(0, 10)),
         minPrice:      toPositiveInteger(searchParams.min),
@@ -90,10 +104,18 @@ export const parseCatalogState = (searchParams: SearchParamsRecord): CatalogStat
 
 // ─── ESCRITURA ─────────────────────────────────────────────────────────────────
 
+// Dónde vive un listado: la categoría manda; sin categoría, la búsqueda va a /buscar y lo demás a /catalogo
+export const buildListingPath = (categorySlug: string | undefined, searchTerm: string | undefined): string =>
+{
+    if (categorySlug) return `/categoria/${categorySlug}`;
+    return searchTerm ? '/buscar' : '/catalogo';
+};
+
 // URL de la tienda con los valores por defecto omitidos: /categoria/llantas?marca=Michelin&vista=lista
 export const buildCatalogHref = (basePath: string, state: CatalogState): string =>
 {
     const urlParams = new URLSearchParams();
+    if (state.searchTerm)             urlParams.set('q', state.searchTerm);
     for (const brandName of state.brands) urlParams.append('marca', brandName);
     for (const [attributeKey, attributeValue] of Object.entries(state.attributes)) urlParams.append('atributo', `${attributeKey}:${attributeValue}`);
     if (state.minPrice !== undefined) urlParams.set('min', String(state.minPrice));
@@ -108,12 +130,13 @@ export const buildCatalogHref = (basePath: string, state: CatalogState): string 
     return queryString ? `${basePath}?${queryString}` : basePath;
 };
 
-// Filtros que acotan resultados (orden, vista y página no cuentan)
+// Lo que acota resultados: búsqueda y filtros (orden, vista y página no cuentan)
 const buildFilterParams = (state: CatalogState, categorySlug: string | undefined): URLSearchParams =>
 {
     const apiParams      = new URLSearchParams();
     const attributeQuery = Object.entries(state.attributes).map(([attributeKey, attributeValue]) => `${attributeKey}:${attributeValue}`).join(',');
 
+    if (state.searchTerm)             apiParams.set('search', state.searchTerm);
     if (categorySlug)                 apiParams.set('category', categorySlug);
     if (state.brands.length > 0)      apiParams.set('brand', state.brands.join(','));
     if (attributeQuery)               apiParams.set('attributes', attributeQuery);
@@ -139,6 +162,7 @@ export const buildFacetsApiPath = (state: CatalogState, categorySlug: string | u
     return queryString ? `product/facets?${queryString}` : 'product/facets';
 };
 
+// La búsqueda no cuenta como filtro: se quita aparte
 export const countActiveFilters = (state: CatalogState): number =>
     state.brands.length
     + Object.keys(state.attributes).length

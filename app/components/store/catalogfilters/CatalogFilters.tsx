@@ -6,7 +6,7 @@ import {type FormEvent, useEffect, useOptimistic, useState, useTransition} from 
 import {ListFilter, X} from 'lucide-react';
 import Button from '@/app/components/ui/button/Button';
 import type {ProductFacets} from '@/app/interfaces/interfaces';
-import {buildCatalogHref, type CatalogState, countActiveFilters, EMPTY_CATALOG_STATE, toggleListValue, withFilterChange} from '@/lib/catalog-query.util';
+import {buildCatalogHref, buildListingPath, type CatalogState, countActiveFilters, EMPTY_CATALOG_STATE, toggleListValue, withFilterChange} from '@/lib/catalog-query.util';
 import {formatCOP} from '@/lib/format';
 import styles from './catalogfilters.module.css';
 
@@ -64,11 +64,12 @@ const CatalogFilters = ({basePath, categorySlug, state, facets, resultCount}: Ca
         applyChanges({minPrice: parsePriceInput(formData.get('min')), maxPrice: parsePriceInput(formData.get('max'))});
     };
 
-    // Cambiar de categoría limpia los atributos: cada categoría tiene los suyos
+    // Cambiar de categoría limpia los atributos (cada categoría tiene los suyos) y conserva la búsqueda
     const buildCategoryHref = (targetSlug: string | undefined) =>
-        buildCatalogHref(targetSlug ? `/categoria/${targetSlug}` : '/catalogo', withFilterChange(optimisticState, {attributes: {}}));
+        buildCatalogHref(buildListingPath(targetSlug, optimisticState.searchTerm), withFilterChange(optimisticState, {attributes: {}}));
 
-    const clearHref = buildCatalogHref(basePath, {...EMPTY_CATALOG_STATE, sort: optimisticState.sort, view: optimisticState.view});
+    // Limpiar filtros no borra lo que la persona buscó
+    const clearHref = buildCatalogHref(basePath, {...EMPTY_CATALOG_STATE, searchTerm: optimisticState.searchTerm, sort: optimisticState.sort, view: optimisticState.view});
 
     return (
         <>
