@@ -44,3 +44,28 @@ export const calculatePriceTierState = (basePrice: number, priceTiers: PriceTier
         savings:        (basePrice - unitPrice) * quantity,
     };
 };
+
+export interface PriceTierRange
+{
+    label:     string;    // "1–3 u", "12+ u"
+    unitPrice: number;
+    isBest:    boolean;   // la última escala: la que se resalta
+}
+
+// Escalas como rangos para la vista en lista: precio base hasta la primera escala y luego cada escala
+export const buildPriceTierRanges = (basePrice: number, priceTiers: PriceTier[]): PriceTierRange[] =>
+{
+    const sortedTiers = sortByQuantity(priceTiers).filter(priceTier => priceTier.minQuantity > 1);
+    if (sortedTiers.length === 0) return [];
+
+    const rangeStarts = [{minQuantity: 1, unitPrice: basePrice}, ...sortedTiers];
+    return rangeStarts.map((rangeStart, rangeIndex) =>
+    {
+        const nextStart = rangeStarts[rangeIndex + 1];
+        const isLast    = nextStart === undefined;
+        const label     = isLast
+            ? `${rangeStart.minQuantity}+ u`
+            : nextStart.minQuantity - 1 === rangeStart.minQuantity ? `${rangeStart.minQuantity} u` : `${rangeStart.minQuantity}–${nextStart.minQuantity - 1} u`;
+        return {label, unitPrice: rangeStart.unitPrice, isBest: isLast};
+    });
+};

@@ -108,6 +108,17 @@
     letter-spacing: -0.031rem;
 }
 
+.description
+{
+    display:            -webkit-box;
+    overflow:           hidden;
+    font-size:          0.875rem;
+    line-height:        1.25rem;
+    color:              var(--text-secondary);
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
 .tierHint
 {
     display:       flex;

@@ -62,18 +62,53 @@ export interface ProductFaq
 
 export interface ProductCard
 {
-    id:             string;
-    slug:           string;
-    name:           string;
-    sku:            string;
-    brand:          string;
-    basePrice:      number;
-    compareAtPrice: number | null;
-    stock:          number;
-    isInStock:      boolean;
-    priceTiers:     PriceTier[];
-    mainImage:      ProductImage | null;
-    category:       {slug: string; name: string};
+    id:               string;
+    slug:             string;
+    name:             string;
+    sku:              string;
+    brand:            string;
+    shortDescription: string;
+    basePrice:        number;
+    compareAtPrice:   number | null;
+    stock:            number;
+    isInStock:        boolean;
+    priceTiers:       PriceTier[];
+    mainImage:        ProductImage | null;
+    category:         {slug: string; name: string};
+}
+
+// ─── FACETAS DEL CATÁLOGO (GET product/facets) ─────────────────────────────────
+// Cada faceta ignora su propio filtro: muestra cuántos quedarían al marcar la opción.
+
+export interface FacetOption
+{
+    value: string;
+    count: number;
+}
+
+export interface CategoryFacet
+{
+    slug:  string;
+    name:  string;
+    count: number;
+}
+
+export interface AttributeFacet
+{
+    key:     string;
+    name:    string;
+    unit:    string | null;
+    options: FacetOption[];
+}
+
+export interface ProductFacets
+{
+    categories:       CategoryFacet[];
+    brands:           FacetOption[];
+    attributes:       AttributeFacet[];
+    priceRange:       {min: number; max: number} | null;
+    inStockCount:     number;
+    volumePriceCount: number;
 }
 
 export interface ProductDetail extends ProductCard
@@ -81,7 +116,6 @@ export interface ProductDetail extends ProductCard
     status:           ProductStatus;
     reference:        string | null;
     gtin:             string | null;
-    shortDescription: string;
     description:      string | null;
     isFeatured:       boolean;
     sortOrder:        number;

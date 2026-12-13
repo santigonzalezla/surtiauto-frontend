@@ -1,0 +1,65 @@
+.page
+{
+    padding-bottom: 5rem;
+    background:     var(--bg-section);
+}
+
+.container
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.5rem;
+    width:          100%;
+    max-width:      var(--container-width);
+    margin:         0 auto;
+    padding:        1.5rem var(--page-padding) 0;
+}
+
+.chips
+{
+    display:         flex;
+    gap:             0.5rem;
+    margin:          0 calc(var(--page-padding) * -1);
+    padding:         0 var(--page-padding);
+    overflow-x:      auto;
+    scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar
+{
+    display: none;
+}
+
+.intro
+{
+    max-width:   760px;
+    font-size:   1rem;
+    line-height: 1.5rem;
+    color:       var(--text-secondary);
+}
+
+.body
+{
+    display:               grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items:           start;
+    gap:                   1.5rem;
+}
+
+.emptyColumn
+{
+    --page-padding: 0px;   /* el riel de sugerencias no sangra fuera de su columna */
+    display:        flex;
+    flex-direction: column;
+    gap:            3rem;
+    min-width:      0;
+}
+
+@media (max-width: 1024px)
+{
+    .body
+    {
+        grid-template-columns: minmax(0, 1fr);
+        gap:                   1rem;
+    }
+}

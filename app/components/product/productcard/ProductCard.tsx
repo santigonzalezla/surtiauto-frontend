@@ -42,6 +42,7 @@ const ProductCard = ({product, isPreload = false}: ProductCardProps) =>
                         <span className={styles.currentPrice}>{formatCOP(product.basePrice)}</span>
                     </p>
                 </div>
+                {product.shortDescription && <p className={styles.description}>{product.shortDescription}</p>}
             </div>
 
             {bestTier && (

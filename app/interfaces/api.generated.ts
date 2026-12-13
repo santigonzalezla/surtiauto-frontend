@@ -387,6 +387,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/product/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Opciones de cada filtro con su conteo (categorías, marcas, atributos, precio, stock y volumen) */
+        get: operations["ProductController_findFacets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/product/featured": {
         parameters: {
             query?: never;
@@ -1814,8 +1831,12 @@ export interface operations {
             query?: {
                 /** @description Slug de la categoría */
                 category?: string;
-                /** @description Marca del repuesto */
+                /** @description Marcas del repuesto, separadas por coma */
                 brand?: string;
+                /** @description Precio base mínimo en COP */
+                minPrice?: number;
+                /** @description Precio base máximo en COP */
+                maxPrice?: number;
                 /** @description Marca del vehículo */
                 make?: string;
                 /** @description Modelo del vehículo */
@@ -1826,6 +1847,8 @@ export interface operations {
                 attributes?: string;
                 /** @description Solo productos con unidades disponibles */
                 inStock?: boolean;
+                /** @description Solo productos con escalas de precio por volumen */
+                hasVolumePrice?: boolean;
                 /** @description Orden de los resultados */
                 sort?: "recommended" | "price-asc" | "price-desc" | "newest" | "name";
                 /** @description Número de página */
@@ -2082,8 +2105,12 @@ export interface operations {
             query?: {
                 /** @description Slug de la categoría */
                 category?: string;
-                /** @description Marca del repuesto */
+                /** @description Marcas del repuesto, separadas por coma */
                 brand?: string;
+                /** @description Precio base mínimo en COP */
+                minPrice?: number;
+                /** @description Precio base máximo en COP */
+                maxPrice?: number;
                 /** @description Marca del vehículo */
                 make?: string;
                 /** @description Modelo del vehículo */
@@ -2094,6 +2121,52 @@ export interface operations {
                 attributes?: string;
                 /** @description Solo productos con unidades disponibles */
                 inStock?: boolean;
+                /** @description Solo productos con escalas de precio por volumen */
+                hasVolumePrice?: boolean;
+                /** @description Orden de los resultados */
+                sort?: "recommended" | "price-asc" | "price-desc" | "newest" | "name";
+                /** @description Número de página */
+                page?: number;
+                /** @description Resultados por página */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ProductController_findFacets: {
+        parameters: {
+            query?: {
+                /** @description Slug de la categoría */
+                category?: string;
+                /** @description Marcas del repuesto, separadas por coma */
+                brand?: string;
+                /** @description Precio base mínimo en COP */
+                minPrice?: number;
+                /** @description Precio base máximo en COP */
+                maxPrice?: number;
+                /** @description Marca del vehículo */
+                make?: string;
+                /** @description Modelo del vehículo */
+                model?: string;
+                /** @description Año del vehículo */
+                year?: number;
+                /** @description Filtros por atributos de la categoría */
+                attributes?: string;
+                /** @description Solo productos con unidades disponibles */
+                inStock?: boolean;
+                /** @description Solo productos con escalas de precio por volumen */
+                hasVolumePrice?: boolean;
                 /** @description Orden de los resultados */
                 sort?: "recommended" | "price-asc" | "price-desc" | "newest" | "name";
                 /** @description Número de página */
