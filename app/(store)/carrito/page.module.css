@@ -1,0 +1,25 @@
+.page
+{
+    background: var(--white);
+}
+
+.container
+{
+    width:     100%;
+    max-width: var(--container-width);
+    margin:    0 auto;
+    padding:   2.5rem var(--page-padding) 5rem;
+}
+
+.suggestions
+{
+    background: var(--bg-section);
+}
+
+@media (max-width: 768px)
+{
+    .container
+    {
+        padding: 1.5rem var(--page-padding) 3rem;
+    }
+}

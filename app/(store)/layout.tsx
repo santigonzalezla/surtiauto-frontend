@@ -1,3 +1,4 @@
+import CartDrawer from '@/app/components/cart/cartdrawer/CartDrawer';
 import Footer from '@/app/components/store/footer/Footer';
 import Header from '@/app/components/store/header/Header';
 import TopBar from '@/app/components/store/topbar/TopBar';
@@ -24,6 +25,7 @@ export default async function StoreLayout({children}: Readonly<{children: React.
             <main id="contenido">{children}</main>
             <Footer/>
             <WhatsAppFab/>
+            <CartDrawer/>
         </>
     );
 }
