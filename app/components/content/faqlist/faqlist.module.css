@@ -1,0 +1,73 @@
+.faqList
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+}
+
+.faq
+{
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition:    border-color 0.2s ease;
+}
+
+.faq[open]
+{
+    border-color: var(--border-strong);
+}
+
+.question
+{
+    position:      relative;
+    padding:       1.125rem 3.5rem 1.125rem 1.25rem;
+    font-size:     1.0625rem;
+    font-weight:   600;
+    line-height:   1.5rem;
+    color:         var(--text-primary);
+    list-style:    none;
+    cursor:        pointer;
+    border-radius: var(--radius-md);
+}
+
+.question::-webkit-details-marker
+{
+    display: none;
+}
+
+/* Signo + que gira a × al abrir */
+.question::after
+{
+    content:     '+';
+    position:    absolute;
+    top:         50%;
+    right:       1.25rem;
+    font-size:   1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color:       var(--orange-dark);
+    transform:   translateY(-50%);
+    transition:  transform 0.2s ease;
+}
+
+.faq[open] .question::after
+{
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.answer
+{
+    padding:     0 1.25rem 1.25rem;
+    margin-top:  0;
+    line-height: 1.625rem;
+    color:       var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .question::after
+    {
+        transition: none;
+    }
+}

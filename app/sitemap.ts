@@ -2,9 +2,10 @@ import type {MetadataRoute} from 'next';
 import type {Category} from '@/app/interfaces/interfaces';
 import {apiGet} from '@/lib/api';
 import {SITE_URL} from '@/lib/constants';
+import {CONTENT_PATHS} from '@/lib/site-links';
 
-// Páginas fijas que existen hoy. Las de ayuda y legales se suman aquí cuando se publiquen.
-const STATIC_PATHS = ['', '/catalogo'];
+// Home, catálogo y las páginas de ayuda, empresa y legales (las mismas del footer)
+const STATIC_PATHS = ['', '/catalogo', ...CONTENT_PATHS];
 
 // Páginas fijas y categorías. Los productos van en /producto/sitemap/[id].xml (por bloques).
 // Solo URL canónicas que responden 200: las categorías vacías no entran.

@@ -106,3 +106,22 @@ export const buildWebSiteJsonLd = () => ({
     url:        toAbsoluteUrl('/'),
     publisher:  {'@id': `${toAbsoluteUrl('/')}#organization`},
 });
+
+// ─── PREGUNTAS FRECUENTES ──────────────────────────────────────────────────────
+// Google ya casi no muestra el resultado enriquecido de FAQ, pero los asistentes de IA sí leen este marcado
+
+export interface FaqItem
+{
+    question: string;
+    answer:   string;
+}
+
+export const buildFaqPageJsonLd = (faqItems: FaqItem[]) => ({
+    '@context': 'https://schema.org',
+    '@type':    'FAQPage',
+    mainEntity: faqItems.map(faqItem => ({
+        '@type':        'Question',
+        name:           faqItem.question,
+        acceptedAnswer: {'@type': 'Answer', text: faqItem.answer},
+    })),
+});
