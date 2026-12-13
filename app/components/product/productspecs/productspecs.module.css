@@ -1,0 +1,63 @@
+.table
+{
+    width:           100%;
+    border-collapse: collapse;
+}
+
+.row + .row
+{
+    border-top: 1px solid var(--border);
+}
+
+.label,
+.value
+{
+    padding:        0.875rem 0;
+    vertical-align: top;
+}
+
+.label
+{
+    padding-right: 1.5rem;
+    font-size:     1rem;
+    font-weight:   400;
+    line-height:   1.5rem;
+    text-align:    left;
+    color:         var(--text-secondary);
+}
+
+.value
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    text-align:  right;
+}
+
+.value[data-code='true']
+{
+    font-family: var(--font-mono);
+    font-size:   0.8125rem;
+    font-weight: 500;
+    word-break:  break-all;
+}
+
+@media (max-width: 768px)
+{
+    .label,
+    .value
+    {
+        padding: 0.375rem 0;
+    }
+
+    .label
+    {
+        font-size:   0.875rem;
+        line-height: 1.25rem;
+    }
+
+    .value
+    {
+        line-height: 1.25rem;
+    }
+}

@@ -1,0 +1,174 @@
+.gallery
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap:                   1rem;
+    align-items:           start;
+}
+
+.gallery[data-has-thumbnails='true']
+{
+    grid-template-columns: 84px minmax(0, 1fr);
+}
+
+/* Columna de miniaturas con scroll si hay muchas fotos */
+.thumbnails
+{
+    display:         flex;
+    flex-direction:  column;
+    gap:             0.75rem;
+    max-height:      600px;
+    overflow-y:      auto;
+    list-style:      none;
+    scrollbar-width: none;
+}
+
+.thumbnails::-webkit-scrollbar
+{
+    display: none;
+}
+
+.thumbnail
+{
+    position:      relative;
+    display:       block;
+    width:         84px;
+    height:        84px;
+    overflow:      hidden;
+    background:    var(--bg-section);
+    border:        2px solid transparent;
+    border-radius: var(--radius-sm);
+    transition:    border-color 0.2s ease;
+}
+
+.thumbnail:hover
+{
+    border-color: var(--border-strong);
+}
+
+.thumbnail[aria-pressed='true']
+{
+    border-color: var(--text-primary);
+}
+
+.thumbnail:focus-visible
+{
+    box-shadow: var(--focus-ring);
+}
+
+.main
+{
+    position:      relative;
+    aspect-ratio:  1;
+    overflow:      hidden;
+    background:    var(--bg-section);
+    border-radius: var(--radius-xl);
+}
+
+.badges
+{
+    position: absolute;
+    top:      1rem;
+    left:     1rem;
+    display:  flex;
+    flex-wrap: wrap;
+    gap:      0.375rem;
+    max-width: calc(100% - 5rem);
+}
+
+.share
+{
+    position:      absolute;
+    top:           1rem;
+    right:         1rem;
+    display:       grid;
+    place-items:   center;
+    width:         40px;
+    height:        40px;
+    color:         var(--text-primary);
+    background:    var(--white);
+    border-radius: var(--radius-full);
+    box-shadow:    var(--shadow-card);
+    transition:    transform 0.2s ease-out;
+}
+
+.share:hover
+{
+    transform: scale(1.06);
+}
+
+.share:focus-visible
+{
+    box-shadow: var(--focus-ring);
+}
+
+.share svg
+{
+    width:  18px;
+    height: 18px;
+}
+
+.dots
+{
+    display: none;
+}
+
+@media (max-width: 768px)
+{
+    .gallery[data-has-thumbnails='true']
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .thumbnails
+    {
+        display: none;
+    }
+
+    /* La foto va de borde a borde, como en el Figma móvil */
+    .main
+    {
+        margin:        0 calc(var(--page-padding) * -1);
+        border-radius: 0;
+    }
+
+    .badges
+    {
+        top:    auto;
+        bottom: 1rem;
+    }
+
+    .dots
+    {
+        position: absolute;
+        right:    1rem;
+        bottom:   1.5rem;
+        display:  flex;
+        gap:      0.25rem;
+    }
+
+    /* Área táctil de 24px con un punto pequeño dentro */
+    .dot
+    {
+        display:         grid;
+        place-items:     center;
+        width:           24px;
+        height:          24px;
+    }
+
+    .dot::before
+    {
+        width:         6px;
+        height:        6px;
+        content:       '';
+        background:    var(--border-strong);
+        border-radius: var(--radius-full);
+        transition:    width 0.2s ease;
+    }
+
+    .dot[aria-pressed='true']::before
+    {
+        width:      20px;
+        background: var(--text-primary);
+    }
+}

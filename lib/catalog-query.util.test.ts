@@ -71,10 +71,10 @@ describe('escalas como rangos', () =>
     it('arma los rangos desde 1 unidad y resalta la última', () =>
     {
         expect(buildPriceTierRanges(320_000, [{minQuantity: 12, unitPrice: 269_000}, {minQuantity: 4, unitPrice: 299_000}, {minQuantity: 8, unitPrice: 284_000}])).toEqual([
-            {label: '1–3 u',  unitPrice: 320_000, isBest: false},
-            {label: '4–7 u',  unitPrice: 299_000, isBest: false},
-            {label: '8–11 u', unitPrice: 284_000, isBest: false},
-            {label: '12+ u',  unitPrice: 269_000, isBest: true},
+            {label: '1–3 u',  minQuantity: 1, unitPrice: 320_000, isBest: false},
+            {label: '4–7 u',  minQuantity: 4, unitPrice: 299_000, isBest: false},
+            {label: '8–11 u', minQuantity: 8, unitPrice: 284_000, isBest: false},
+            {label: '12+ u',  minQuantity: 12, unitPrice: 269_000, isBest: true},
         ]);
     });
 
@@ -82,8 +82,8 @@ describe('escalas como rangos', () =>
     {
         expect(buildPriceTierRanges(10_000, [])).toEqual([]);
         expect(buildPriceTierRanges(10_000, [{minQuantity: 2, unitPrice: 9_000}])).toEqual([
-            {label: '1 u',  unitPrice: 10_000, isBest: false},
-            {label: '2+ u', unitPrice: 9_000,  isBest: true},
+            {label: '1 u',  minQuantity: 1, unitPrice: 10_000, isBest: false},
+            {label: '2+ u', minQuantity: 2, unitPrice: 9_000,  isBest: true},
         ]);
     });
 });

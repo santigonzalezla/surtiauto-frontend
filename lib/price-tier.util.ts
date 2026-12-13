@@ -47,9 +47,10 @@ export const calculatePriceTierState = (basePrice: number, priceTiers: PriceTier
 
 export interface PriceTierRange
 {
-    label:     string;    // "1–3 u", "12+ u"
-    unitPrice: number;
-    isBest:    boolean;   // la última escala: la que se resalta
+    label:       string;    // "1–3 u", "12+ u"
+    minQuantity: number;    // desde cuántas unidades aplica
+    unitPrice:   number;
+    isBest:      boolean;   // la última escala: la que se resalta
 }
 
 // Escalas como rangos para la vista en lista: precio base hasta la primera escala y luego cada escala
@@ -66,6 +67,10 @@ export const buildPriceTierRanges = (basePrice: number, priceTiers: PriceTier[])
         const label     = isLast
             ? `${rangeStart.minQuantity}+ u`
             : nextStart.minQuantity - 1 === rangeStart.minQuantity ? `${rangeStart.minQuantity} u` : `${rangeStart.minQuantity}–${nextStart.minQuantity - 1} u`;
-        return {label, unitPrice: rangeStart.unitPrice, isBest: isLast};
+        return {label, minQuantity: rangeStart.minQuantity, unitPrice: rangeStart.unitPrice, isBest: isLast};
     });
 };
+
+// Índice del rango que aplica a la cantidad: el último cuyo mínimo ya se alcanzó
+export const findActiveRangeIndex = (priceTierRanges: PriceTierRange[], quantity: number): number =>
+    priceTierRanges.findLastIndex(priceTierRange => quantity >= priceTierRange.minQuantity);

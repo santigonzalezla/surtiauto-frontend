@@ -1,0 +1,147 @@
+.purchase
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.125rem;
+}
+
+.price
+{
+    display:     flex;
+    flex-wrap:   wrap;
+    align-items: flex-end;
+    gap:         0.25rem 0.75rem;
+}
+
+.currentPrice
+{
+    font-size:            3.5rem;
+    font-weight:          700;
+    line-height:          3.75rem;
+    letter-spacing:       -0.07rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.priceNotes
+{
+    display:        flex;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+    font-size:      0.75rem;
+    font-weight:    500;
+    line-height:    1rem;
+    color:          var(--text-secondary);
+}
+
+.priceNotes s
+{
+    font-size:   1rem;
+    font-weight: 400;
+    line-height: 1.5rem;
+}
+
+.buyBar
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.5rem;
+}
+
+/* El resumen de la barra solo aparece en móvil: en escritorio lo dice la tabla de escalas */
+.barSummary
+{
+    display: none;
+}
+
+.buyRow
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.75rem;
+}
+
+.buyRow > fieldset
+{
+    background:    var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow:    var(--shadow-card);
+}
+
+.shortLabel
+{
+    display: none;
+}
+
+.soldOut
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+    padding:        1rem;
+    font-size:      0.875rem;
+    line-height:    1.25rem;
+    color:          var(--text-secondary);
+    background:     var(--bg-section);
+    border-radius:  var(--radius-lg);
+}
+
+@media (max-width: 768px)
+{
+    .currentPrice
+    {
+        font-size:   2.25rem;
+        line-height: 2.5rem;
+    }
+
+    .priceNotes
+    {
+        flex-direction: row;
+        gap:            0.5rem;
+        padding-bottom: 0.25rem;
+    }
+
+    /* Barra de compra fija abajo, siempre a la mano mientras se lee la ficha */
+    .buyBar
+    {
+        position:      fixed;
+        right:         0;
+        bottom:        0;
+        left:          0;
+        z-index:       40;
+        padding:       0.75rem var(--page-padding) calc(0.75rem + env(safe-area-inset-bottom));
+        background:    var(--white);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        box-shadow:    var(--shadow-raised);
+    }
+
+    .barSummary
+    {
+        display:         flex;
+        justify-content: space-between;
+        gap:             1rem;
+        font-size:       0.75rem;
+        line-height:     1rem;
+        color:           var(--text-secondary);
+    }
+
+    .barSummary strong
+    {
+        font-weight: 600;
+        color:       var(--text-primary);
+    }
+
+    .buyRow > fieldset
+    {
+        box-shadow: none;
+    }
+
+    .longLabel
+    {
+        display: none;
+    }
+
+    .shortLabel
+    {
+        display: inline;
+    }
+}

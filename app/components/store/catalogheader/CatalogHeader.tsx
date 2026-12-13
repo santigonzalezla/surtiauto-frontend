@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {X} from 'lucide-react';
+import Breadcrumbs from '@/app/components/store/breadcrumbs/Breadcrumbs';
 import SortSelect from '@/app/components/store/sortselect/SortSelect';
 import type {ProductFacets} from '@/app/interfaces/interfaces';
 import {buildCatalogHref, buildListingPath, type CatalogState, EMPTY_CATALOG_STATE, toggleListValue, withFilterChange} from '@/lib/catalog-query.util';
@@ -69,14 +70,10 @@ const CatalogHeader = ({basePath, title, categoryName, state, facets, total}: Ca
 
     return (
         <header className={styles.header}>
-            <nav aria-label="Migas de pan">
-                <ol className={styles.breadcrumb}>
-                    <li><Link href="/">Inicio</Link></li>
-                    {currentCrumb
-                        ? <><li><Link href="/catalogo">Catálogo</Link></li><li aria-current="page">{currentCrumb}</li></>
-                        : <li aria-current="page">Catálogo</li>}
-                </ol>
-            </nav>
+            <Breadcrumbs items={[
+                {label: 'Inicio', href: '/'},
+                ...(currentCrumb ? [{label: 'Catálogo', href: '/catalogo'}, {label: currentCrumb}] : [{label: 'Catálogo'}]),
+            ]}/>
 
             <div className={styles.titleRow}>
                 <div className={styles.titleBlock}>

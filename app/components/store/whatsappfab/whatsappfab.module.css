@@ -29,3 +29,12 @@
     width:  26px;
     height: 26px;
 }
+
+/* En la ficha móvil la barra de compra ocupa el borde inferior: el botón sube por encima */
+@media (max-width: 768px)
+{
+    :global(body:has([data-sticky-purchase])) .fab
+    {
+        bottom: calc(136px + env(safe-area-inset-bottom));
+    }
+}

@@ -1,0 +1,318 @@
+.page
+{
+    background: var(--white);
+}
+
+.container
+{
+    width:     100%;
+    max-width: var(--container-width);
+    margin:    0 auto;
+    padding:   0 var(--page-padding);
+}
+
+/* ─── COMPRA ─────────────────────────────────────────────────────────────────── */
+
+.hero
+{
+    padding: 1.25rem 0 2rem;
+}
+
+.breadcrumbs
+{
+    margin-bottom: 1.25rem;
+}
+
+.columns
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 700px) minmax(0, 532px);
+    gap:                   3rem;
+    justify-content:       space-between;
+    align-items:           start;
+}
+
+.buyColumn
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.125rem;
+    min-width:      0;
+}
+
+.overline
+{
+    font-size:   0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.name
+{
+    font-size:      2.5rem;
+    font-weight:    700;
+    line-height:    2.875rem;
+    letter-spacing: -0.0375rem;
+    text-wrap:      balance;
+}
+
+.specChips
+{
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        0.5rem;
+    list-style: none;
+}
+
+.specChip
+{
+    padding:       0.5rem 1rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    line-height:   1.25rem;
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-full);
+}
+
+.shortDescription
+{
+    font-size:   1rem;
+    line-height: 1.5rem;
+    color:       var(--text-secondary);
+}
+
+.help
+{
+    display:       flex;
+    align-items:   center;
+    gap:           0.75rem;
+    padding:       0.75rem 1rem;
+    background:    var(--bg-section);
+    border-radius: var(--radius-lg);
+    transition:    background 0.2s ease;
+}
+
+.help:hover
+{
+    background: var(--bg-muted);
+}
+
+.help:focus-visible
+{
+    box-shadow: var(--focus-ring);
+}
+
+.helpIcon
+{
+    flex-shrink: 0;
+    width:       22px;
+    height:      22px;
+}
+
+.helpText
+{
+    flex:        1;
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+.helpAction
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.25rem;
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color:       var(--navy-medium);
+    white-space: nowrap;
+}
+
+.helpAction svg
+{
+    width:  16px;
+    height: 16px;
+}
+
+/* ─── DETALLES ───────────────────────────────────────────────────────────────── */
+
+.detailsBand
+{
+    padding:    5rem 0;
+    background: var(--bg-section);
+}
+
+/* La tarjeta de compatibilidad arranca a la altura del panel, debajo de las pestañas */
+.detailsGrid
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap:                   1.5rem;
+    align-items:           start;
+}
+
+.detailsGrid > aside
+{
+    margin-top: calc(52px + 2rem);
+}
+
+.richText
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+    padding:        1rem 0;
+    font-size:      1rem;
+    line-height:    1.625rem;
+    color:          var(--text-secondary);
+}
+
+.richText :is(h3, h4)
+{
+    font-size:   1.125rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    color:       var(--text-primary);
+}
+
+.richText :is(ul, ol)
+{
+    padding-left: 1.25rem;
+}
+
+.richText a
+{
+    color:           var(--text-primary);
+    text-decoration: underline;
+}
+
+.infoList
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+    padding:        1rem 0;
+    font-size:      1rem;
+    line-height:    1.5rem;
+    color:          var(--text-secondary);
+    list-style:     none;
+}
+
+.infoList strong
+{
+    color: var(--text-primary);
+}
+
+.faqs
+{
+    display:        flex;
+    flex-direction: column;
+}
+
+.faq
+{
+    padding: 1rem 0;
+}
+
+.faq + .faq
+{
+    border-top: 1px solid var(--border);
+}
+
+.faq dt
+{
+    font-weight: 600;
+    line-height: 1.5rem;
+}
+
+.faq dd
+{
+    margin-top:  0.25rem;
+    line-height: 1.5rem;
+    color:       var(--text-secondary);
+}
+
+/* ─── RELACIONADOS ───────────────────────────────────────────────────────────── */
+
+.related
+{
+    padding-top:    5rem;
+    padding-bottom: 5rem;
+}
+
+@media (max-width: 1100px)
+{
+    .columns
+    {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap:                   2rem;
+    }
+
+    .detailsGrid
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detailsGrid > aside
+    {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 768px)
+{
+    /* Espacio para la barra de compra fija */
+    .page
+    {
+        padding-bottom: 8rem;
+    }
+
+    .hero
+    {
+        padding: 0 0 1.5rem;
+    }
+
+    .breadcrumbs
+    {
+        display: none;
+    }
+
+    .columns
+    {
+        grid-template-columns: minmax(0, 1fr);
+        gap:                   1.25rem;
+    }
+
+    .buyColumn
+    {
+        gap: 1rem;
+    }
+
+    .name
+    {
+        font-size:   1.75rem;
+        line-height: 2.125rem;
+    }
+
+    .shortDescription
+    {
+        display: none;
+    }
+
+    /* En móvil los detalles siguen sobre blanco, en acordeón */
+    .detailsBand
+    {
+        padding:    0 0 2rem;
+        background: var(--white);
+    }
+
+    .related
+    {
+        padding-top:    2.5rem;
+        padding-bottom: 2.5rem;
+        background:     var(--bg-section);
+    }
+}

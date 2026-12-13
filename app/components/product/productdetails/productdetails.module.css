@@ -1,0 +1,134 @@
+.details
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            2rem;
+}
+
+.tabs
+{
+    display:       flex;
+    align-self:    flex-start;
+    gap:           0.5rem;
+    max-width:     100%;
+    padding:       0.375rem;
+    overflow-x:    auto;
+    background:    var(--white);
+    border-radius: var(--radius-full);
+}
+
+.tab
+{
+    flex-shrink:   0;
+    padding:       0.625rem 1.25rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    line-height:   1.25rem;
+    color:         var(--text-secondary);
+    border-radius: var(--radius-full);
+    transition:    all 0.2s ease;
+}
+
+.tab:hover
+{
+    color: var(--text-primary);
+}
+
+.tab[aria-selected='true']
+{
+    color:      var(--text-inverse);
+    background: var(--navy);
+}
+
+.tab:focus-visible
+{
+    box-shadow: var(--focus-ring);
+}
+
+/* En escritorio los títulos del acordeón no se ven: las pestañas hacen ese papel */
+.accordionHeading
+{
+    display: none;
+}
+
+.section:has(.panel[hidden])
+{
+    display: none;
+}
+
+/* En escritorio el panel abierto es una tarjeta blanca (Figma Tabla) */
+.panel
+{
+    padding:       1rem 2rem;
+    background:    var(--white);
+    border-radius: var(--radius-xl);
+}
+
+@media (max-width: 768px)
+{
+    .details
+    {
+        gap: 0;
+    }
+
+    .tabs
+    {
+        display: none;
+    }
+
+    .section,
+    .section:has(.panel[hidden])
+    {
+        display:       block;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section:first-of-type
+    {
+        border-top: 1px solid var(--border);
+    }
+
+    .accordionHeading
+    {
+        display:     block;
+        font-size:   1rem;
+        font-weight: 600;
+        line-height: 1.5rem;
+    }
+
+    .accordionButton
+    {
+        display:         flex;
+        align-items:     center;
+        justify-content: space-between;
+        width:           100%;
+        min-height:      48px;
+        padding:         0.75rem 0;
+        color:           var(--text-primary);
+        text-align:      left;
+    }
+
+    .accordionButton:focus-visible
+    {
+        box-shadow: var(--focus-ring);
+    }
+
+    .accordionButton svg
+    {
+        width:      20px;
+        height:     20px;
+        transition: transform 0.2s ease-out;
+    }
+
+    .accordionButton[aria-expanded='true'] svg
+    {
+        transform: rotate(180deg);
+    }
+
+    .panel
+    {
+        padding:       0 0 1rem;
+        background:    none;
+        border-radius: 0;
+    }
+}
