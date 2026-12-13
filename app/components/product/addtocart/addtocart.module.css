@@ -17,3 +17,26 @@
     background:    var(--bg-section);
     border-radius: var(--radius-md);
 }
+
+/* En tarjetas angostas el botón pierde el ícono; si aun así no cabe, la cantidad va arriba y el botón abajo */
+@container product-card (max-width: 280px)
+{
+    .row > button > span[aria-hidden='true']
+    {
+        display: none;
+    }
+}
+
+@container product-card (max-width: 230px)
+{
+    .row
+    {
+        flex-wrap: wrap;
+    }
+
+    .row > :first-child
+    {
+        flex:            1 1 100%;
+        justify-content: space-between;
+    }
+}

@@ -14,7 +14,7 @@ import styles from './page.module.css';
 // Bloques del admin que se pintan como riel de productos (los demás tipos llegan con sus diseños propios)
 const RAIL_SECTION_TYPES = new Set<SectionType>([SectionType.PRODUCT_RAIL, SectionType.VOLUME_DEAL, SectionType.KIT, SectionType.LAST_UNITS]);
 
-const CATALOG_PREVIEW_SIZE = 6;
+const CATALOG_PREVIEW_SIZE = 8;   // dos filas completas de 4
 
 export default async function HomePage()
 {
