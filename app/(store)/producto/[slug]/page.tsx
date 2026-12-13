@@ -12,6 +12,7 @@ import ProductRail from '@/app/components/store/productrail/ProductRail';
 import {WhatsApp} from '@/app/components/svg';
 import type {ProductCard, ProductDetail} from '@/app/interfaces/interfaces';
 import {apiGet} from '@/lib/api';
+import {SITE_NAME} from '@/lib/constants';
 import {formatCOP} from '@/lib/format';
 import {calculateDiscountPercent, findBestTier} from '@/lib/price-tier.util';
 import {buildSpecRows} from '@/lib/product-detail.util';
@@ -65,9 +66,11 @@ export async function generateMetadata({params}: ProductPageProps): Promise<Meta
         description,
         alternates:  {canonical: path},
         openGraph:   {
-            type:  'website',
-            url:   path,
-            title: product.name,
+            type:     'website',
+            siteName: SITE_NAME,
+            locale:   'es_CO',
+            url:      path,
+            title:    product.name,
             description,
             ...(mainImage && {images: [{url: mainImage.url, width: mainImage.width, height: mainImage.height, alt: mainImage.alt || product.name}]}),
         },

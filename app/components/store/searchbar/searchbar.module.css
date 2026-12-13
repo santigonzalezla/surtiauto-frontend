@@ -34,17 +34,31 @@
     align-items:   center;
     background:    var(--bg-section);
     border-radius: var(--radius-full);
+    transition:    background 0.2s ease;
+}
+
+.category:hover
+{
+    background: var(--bg-muted);
 }
 
 .select
 {
-    padding:     0.625rem 2.25rem 0.625rem 1rem;
-    font-size:   0.875rem;
-    font-weight: 600;
-    background:  transparent;
-    border:      none;
-    appearance:  none;
-    cursor:      pointer;
+    padding:       0.625rem 2.25rem 0.625rem 1rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    background:    transparent;
+    border:        none;
+    border-radius: var(--radius-full);
+    appearance:    none;
+    cursor:        pointer;
+}
+
+/* Sin anillo propio: el borde naranja del buscador (:focus-within) ya indica el foco */
+.select:focus-visible
+{
+    outline:    none;
+    box-shadow: none;
 }
 
 .chevron

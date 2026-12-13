@@ -136,6 +136,7 @@ export interface ProductSitemapEntry
 {
     slug:      string;
     updatedAt: string;
+    imageUrl:  string | null;
 }
 
 export interface Category

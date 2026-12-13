@@ -1,11 +1,12 @@
 import type {BreadcrumbItem} from '@/app/components/store/breadcrumbs/Breadcrumbs';
-import type {ProductDetail} from '@/app/interfaces/interfaces';
-import {SITE_URL} from '@/lib/constants';
+import type {ProductDetail, PublicSettings} from '@/app/interfaces/interfaces';
+import {SITE_DESCRIPTION, SITE_NAME, SITE_URL, WHATSAPP_NUMBER} from '@/lib/constants';
 import {formatFitment} from '@/lib/product-detail.util';
 
 const MAX_FITMENTS_IN_JSONLD = 20;
 
-const toAbsoluteUrl = (path: string): string => new URL(path, SITE_URL).toString();
+// Las fotos del seed son rutas locales; las de R2 ya son absolutas (new URL respeta ambas)
+export const toAbsoluteUrl = (path: string): string => new URL(path, SITE_URL).toString();
 
 // Product + Offer con escalas (skill frontend-seo). El precio del Offer es el de 1 unidad:
 // el mismo que se ve en la ficha y el que va a Merchant Center.
@@ -59,4 +60,49 @@ export const buildBreadcrumbJsonLd = (breadcrumbItems: BreadcrumbItem[], current
         name:     breadcrumbItem.label,
         item:     toAbsoluteUrl(breadcrumbItem.href ?? currentPath),
     })),
+});
+
+// ─── MARCA (layout de la tienda) ───────────────────────────────────────────────
+// Una sola entidad en todas partes: mismo nombre, teléfono y redes que el Perfil de Negocio.
+
+const RETURN_WINDOW_DAYS = 5;   // derecho de retracto, Ley 1480 de 2011
+
+export const buildOrganizationJsonLd = (settings: PublicSettings | null) =>
+{
+    const storeInfo   = settings?.storeInfo;
+    const socialLinks = Object.values(settings?.socialLinks ?? {}).filter((socialLink): socialLink is string => Boolean(socialLink));
+    // Con dirección es una tienda física (AutoPartsStore); si no, una organización que vende en línea
+    const hasStore    = Boolean(storeInfo?.address);
+
+    return {
+        '@context': 'https://schema.org',
+        '@type':    hasStore ? 'AutoPartsStore' : 'Organization',
+        '@id':      `${toAbsoluteUrl('/')}#organization`,
+        name:       SITE_NAME,
+        url:        toAbsoluteUrl('/'),
+        logo:       toAbsoluteUrl('/icon.svg'),
+        description: SITE_DESCRIPTION,
+        telephone:  `+${WHATSAPP_NUMBER}`,
+        ...(socialLinks.length > 0 && {sameAs: socialLinks}),
+        ...(hasStore && {
+            address: {'@type': 'PostalAddress', streetAddress: storeInfo?.address, addressLocality: storeInfo?.city, addressCountry: 'CO'},
+        }),
+        contactPoint: {'@type': 'ContactPoint', contactType: 'sales', telephone: `+${WHATSAPP_NUMBER}`, areaServed: 'CO', availableLanguage: 'es'},
+        hasMerchantReturnPolicy: {
+            '@type':              'MerchantReturnPolicy',
+            applicableCountry:    'CO',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays:   RETURN_WINDOW_DAYS,
+        },
+    };
+};
+
+// WebSite solo con nombre (Google ya no muestra la caja de búsqueda del sitio)
+export const buildWebSiteJsonLd = () => ({
+    '@context': 'https://schema.org',
+    '@type':    'WebSite',
+    '@id':      `${toAbsoluteUrl('/')}#website`,
+    name:       SITE_NAME,
+    url:        toAbsoluteUrl('/'),
+    publisher:  {'@id': `${toAbsoluteUrl('/')}#organization`},
 });

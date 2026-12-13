@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     title:        {template: '%s | Surtiauto', default: SITE_NAME},
     description:  SITE_DESCRIPTION,
     applicationName: SITE_NAME,
+    // Base para todas las páginas; cada ficha sobrescribe título, descripción, URL e imagen
+    openGraph:    {type: 'website', locale: 'es_CO', siteName: SITE_NAME},
+    twitter:      {card: 'summary_large_image'},
 };
 
 export const viewport: Viewport = {

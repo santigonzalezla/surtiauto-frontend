@@ -12,7 +12,7 @@ interface FooterLink
 const FOOTER_COLUMNS: {title: string; links: FooterLink[]}[] = [
     {title: 'Tienda', links: [
         {label: 'Catálogo',            href: '/catalogo'},
-        {label: 'Ofertas por volumen', href: '/catalogo?orden=recommended'},
+        {label: 'Ofertas por volumen', href: '/catalogo?volumen=1'},
         {label: 'Categorías',          href: '/#categorias'},
     ]},
     {title: 'Ayuda', links: [
