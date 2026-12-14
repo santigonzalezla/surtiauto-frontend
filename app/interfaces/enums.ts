@@ -37,6 +37,11 @@ export enum SectionType
     LAST_UNITS   = 'LAST_UNITS',
     SHOP_BY_SIZE = 'SHOP_BY_SIZE',
     BANNER       = 'BANNER',
+    // Bloques propios de la página: existen una vez, no se crean ni se borran desde el panel
+    CATALOG       = 'CATALOG',
+    TOP_ORDERED   = 'TOP_ORDERED',
+    BULK_SHOWCASE = 'BULK_SHOWCASE',
+    CATEGORIES    = 'CATEGORIES',
 }
 
 // ─── ETIQUETAS ─────────────────────────────────────────────────────────────────
@@ -53,8 +58,8 @@ export const PRODUCT_STATUS_LABELS: Record<ProductStatus, string> = {
 };
 
 export const ORDER_STATUS_LABELS: Record<WhatsAppOrderStatus, string> = {
-    [WhatsAppOrderStatus.SENT]:      'Enviado',
-    [WhatsAppOrderStatus.CONFIRMED]: 'Vendido',
+    [WhatsAppOrderStatus.SENT]:      'Pendiente',
+    [WhatsAppOrderStatus.CONFIRMED]: 'Atendido',
     [WhatsAppOrderStatus.CANCELLED]: 'Cancelado',
 };
 
@@ -62,8 +67,12 @@ export const SECTION_TYPE_LABELS: Record<SectionType, string> = {
     [SectionType.PRODUCT_RAIL]: 'Riel de productos',
     [SectionType.FLASH_SALE]:   'Oferta relámpago',
     [SectionType.VOLUME_DEAL]:  'Compra por volumen',
-    [SectionType.KIT]:          'Kits',
+    [SectionType.KIT]:          'Kits y combos',
     [SectionType.LAST_UNITS]:   'Últimas unidades',
     [SectionType.SHOP_BY_SIZE]: 'Compra por medida',
-    [SectionType.BANNER]:       'Banner',
+    [SectionType.BANNER]:       'Banner promocional',
+    [SectionType.CATALOG]:       'Catálogo',
+    [SectionType.TOP_ORDERED]:   'Más pedidos',
+    [SectionType.BULK_SHOWCASE]: 'Surte tu negocio',
+    [SectionType.CATEGORIES]:    'Categorías y ayuda',
 };

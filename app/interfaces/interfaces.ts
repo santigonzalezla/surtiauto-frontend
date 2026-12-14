@@ -189,6 +189,13 @@ export interface Section
     products:  ProductCard[];
 }
 
+// Lo que hoy traería una sección automática (GET admin/section/rule-preview)
+export interface SectionRulePreview
+{
+    total:    number;
+    products: ProductCard[];
+}
+
 export interface StoreInfo
 {
     name?:     string;
@@ -270,4 +277,24 @@ export interface SessionUser
     firstName: string;
     lastName:  string;
     role:      UserRole;
+}
+
+// ─── DASHBOARD ─────────────────────────────────────────────────────────────────
+
+export interface ActivityComparison
+{
+    current:  number;
+    previous: number;
+}
+
+export interface DashboardActivity
+{
+    days:           number;
+    orders:         ActivityComparison;
+    estimatedValue: ActivityComparison;
+    volumeShare:    ActivityComparison;
+    stock:          {outOfStock: number; published: number};
+    daily:          {date: string; orders: number; total: number}[];
+    topProducts:    {productId: string; name: string; units: number; imageUrl: string | null}[];
+    recentOrders:   {id: string; numId: number; status: WhatsAppOrderStatus; itemCount: number; total: number; createdAt: string; productNames: string[]}[];
 }
