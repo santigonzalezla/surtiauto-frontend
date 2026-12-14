@@ -15,6 +15,7 @@
     list-style:      none;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    contain:         paint;   /* las tarjetas fuera de vista no ensanchan la página */
 }
 
 .track::-webkit-scrollbar

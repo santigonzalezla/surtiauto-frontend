@@ -1,0 +1,48 @@
+.list
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.625rem;
+    min-width:      0;
+}
+
+.grip
+{
+    position:        relative;
+    z-index:         1;
+    display:         flex;
+    flex-shrink:     0;
+    align-items:     center;
+    justify-content: center;
+    width:           2rem;
+    height:          2.75rem;
+    margin-right:    -0.5rem;
+    color:           var(--text-secondary);
+    cursor:          grab;
+    touch-action:    none;
+    background:      none;
+    border:          none;
+    border-radius:   var(--radius-sm);
+}
+
+.grip:active
+{
+    cursor: grabbing;
+}
+
+.grip:hover
+{
+    color: var(--text-primary);
+}
+
+.grip:focus-visible
+{
+    outline:        2px solid var(--focus-ring);
+    outline-offset: 0;
+}
+
+.grip svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}

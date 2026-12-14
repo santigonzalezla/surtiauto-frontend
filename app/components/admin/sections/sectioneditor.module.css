@@ -1,0 +1,155 @@
+.page
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.5rem;
+    min-width:      0;
+}
+
+.content
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap:                   1.25rem;
+    align-items:           start;
+}
+
+.column
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1rem;
+    min-width:      0;
+}
+
+.row
+{
+    display:               grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap:                   1rem;
+}
+
+.result
+{
+    display:       flex;
+    align-items:   center;
+    gap:           0.625rem;
+    padding:       0.75rem 0.875rem;
+    font-size:     0.875rem;
+    background:    var(--bg-muted);
+    border-radius: 0.875rem;
+}
+
+.dot
+{
+    flex-shrink:   0;
+    width:         0.5rem;
+    height:        0.5rem;
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.danger
+{
+    display:         flex;
+    justify-content: flex-end;
+}
+
+.aside
+{
+    position: sticky;
+    top:      1.5rem;
+    min-width: 0;
+}
+
+.previewCard
+{
+    gap:           1rem;
+    border-radius: var(--radius-xl);
+}
+
+.position
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.375rem;
+    font-size:      0.875rem;
+    color:          var(--text-secondary);
+}
+
+.positionTitle
+{
+    font-weight: 600;
+    color:       var(--text-primary);
+}
+
+.note
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.375rem;
+    padding:        0.875rem;
+    font-size:      0.875rem;
+    line-height:    1.25rem;
+    color:          var(--text-muted-inverse);
+    background:     var(--bg-inverse);
+    border-radius:  0.875rem;
+}
+
+.note ul
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.25rem;
+    padding:        0;
+    list-style:     none;
+}
+
+.noteTitle
+{
+    font-weight: 600;
+    color:       var(--text-inverse);
+}
+
+@media (max-width: 1100px)
+{
+    .content
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aside
+    {
+        position: static;
+    }
+}
+
+@media (max-width: 640px)
+{
+    .row
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.state
+{
+    padding:       3rem 1.5rem;
+    font-size:     0.875rem;
+    text-align:    center;
+    color:         var(--text-secondary);
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.alert
+{
+    padding:       0.75rem 1rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    color:         var(--text-danger);
+    background:    var(--white);
+    border:        1px solid var(--text-danger);
+    border-radius: var(--radius-md);
+}

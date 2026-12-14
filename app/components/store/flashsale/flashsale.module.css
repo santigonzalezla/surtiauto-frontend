@@ -1,0 +1,135 @@
+.flashSale
+{
+    padding:    4rem 0;
+    color:      var(--text-inverse);
+    background: var(--bg-inverse);
+}
+
+.inner
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            2.5rem;
+    max-width:      var(--container-width);
+    margin:         0 auto;
+    padding:        0 var(--page-padding);
+}
+
+.header
+{
+    display:         flex;
+    flex-wrap:       wrap;
+    align-items:     flex-end;
+    justify-content: space-between;
+    gap:             1.5rem;
+}
+
+.titles
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+}
+
+.title
+{
+    font-size:      2.5rem;
+    font-weight:    700;
+    line-height:    2.875rem;
+    letter-spacing: -0.0375rem;
+}
+
+.products
+{
+    display:               grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap:                   1.3125rem;
+    list-style:            none;
+}
+
+.item
+{
+    color: var(--text-primary);
+}
+
+.footer
+{
+    display:         flex;
+    flex-wrap:       wrap;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             1rem;
+    font-size:       0.875rem;
+    line-height:     1.25rem;
+}
+
+.footer p
+{
+    opacity: 0.7;
+}
+
+.more
+{
+    display:     inline-flex;
+    align-items: center;
+    gap:         0.375rem;
+    font-weight: 600;
+    color:       var(--bg-accent);
+}
+
+.more svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}
+
+.more:hover
+{
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px)
+{
+    /* En pantallas medianas y móvil la grilla pasa a riel deslizable */
+    .products
+    {
+        display:          flex;
+        margin:           -1.5rem calc(var(--page-padding) * -1);
+        padding:          1.5rem var(--page-padding);
+        overflow-x:       auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width:  none;
+        contain:          paint;   /* las tarjetas fuera de vista no ensanchan la página */
+    }
+
+    .item
+    {
+        flex:              0 0 min(18.75rem, 80vw);
+        scroll-snap-align: start;
+    }
+}
+
+@media (max-width: 768px)
+{
+    .flashSale
+    {
+        padding: 3rem 0;
+    }
+
+    .inner
+    {
+        gap: 1.5rem;
+    }
+
+    .header
+    {
+        flex-direction: column;
+        align-items:    stretch;
+    }
+
+    .title
+    {
+        font-size:   1.75rem;
+        line-height: 2.125rem;
+    }
+}

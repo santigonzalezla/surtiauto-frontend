@@ -9,6 +9,27 @@
     background:     var(--white);
     border-radius:  var(--radius-xl);
     box-shadow:     var(--shadow-card);
+    transition:     transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover: la tarjeta se eleva un poco y la foto se acerca (solo con mouse) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    .card:hover
+    {
+        transform:  translateY(-4px);
+        box-shadow: var(--shadow-raised);
+    }
+
+    .media img
+    {
+        transition: transform 0.4s ease;
+    }
+
+    .card:hover .media img
+    {
+        transform: scale(1.04);
+    }
 }
 
 .media

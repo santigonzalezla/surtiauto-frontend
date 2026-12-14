@@ -1,0 +1,163 @@
+.list
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.125rem;
+    padding:        0;
+    margin:         0;
+    list-style:     none;
+}
+
+.row
+{
+    display:       flex;
+    gap:           1rem;
+    align-items:   center;
+    width:         100%;
+    padding:       0.875rem 1rem;
+    text-align:    left;
+    border:        1.5px solid transparent;
+    border-radius: var(--radius-lg);
+    transition:    background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.row:hover
+{
+    background: var(--gray-50);
+}
+
+.row[aria-current='true']
+{
+    background:   var(--bg-section);
+    border-color: var(--text-primary);
+}
+
+.row:focus-visible
+{
+    outline:    none;
+    box-shadow: var(--focus-ring);
+}
+
+.icon
+{
+    display:         inline-flex;
+    flex-shrink:     0;
+    align-items:     center;
+    justify-content: center;
+    width:           2.5rem;
+    height:          2.5rem;
+    color:           var(--text-primary);
+    background:      var(--bg-section);
+    border-radius:   var(--radius-full);
+}
+
+.icon[data-pending='true']
+{
+    background: var(--bg-accent);
+}
+
+.icon svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}
+
+.main
+{
+    display:        flex;
+    flex:           1;
+    flex-direction: column;
+    gap:            0.125rem;
+    min-width:      0;
+}
+
+.heading
+{
+    display:     flex;
+    gap:         0.5rem;
+    align-items: baseline;
+}
+
+.number
+{
+    font-family: var(--font-mono);
+    font-size:   0.8125rem;
+    font-weight: 500;
+    line-height: 1.125rem;
+    color:       var(--text-primary);
+}
+
+.age,
+.size
+{
+    font-size:   0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.customer
+{
+    overflow:      hidden;
+    font-size:     0.875rem;
+    line-height:   1.25rem;
+    color:         var(--text-secondary);
+    text-overflow: ellipsis;
+    white-space:   nowrap;
+}
+
+.amounts
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.125rem;
+    align-items:    flex-end;
+    white-space:    nowrap;
+}
+
+.total
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color:       var(--text-primary);
+}
+
+.status
+{
+    display:         flex;
+    flex-shrink:     0;
+    justify-content: flex-end;
+    width:           6.875rem;
+}
+
+@media (max-width: 560px)
+{
+    .row
+    {
+        display:               grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap:                   0.25rem 0.75rem;
+        padding:               0.75rem;
+    }
+
+    .icon
+    {
+        grid-row: span 2;
+    }
+
+    .amounts
+    {
+        grid-column: 2;
+        flex-direction: row;
+        gap:            0.5rem;
+        align-items:    baseline;
+    }
+
+    .status
+    {
+        grid-row:    1;
+        grid-column: 3;
+        width:       auto;
+    }
+}

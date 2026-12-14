@@ -1,0 +1,328 @@
+.bulkShowcase
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    center;
+    gap:            2.5rem;
+    padding:        5rem var(--page-padding) 6rem;
+    overflow:       hidden;
+    background:     var(--bg-section);
+}
+
+.intro
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    center;
+    gap:            1rem;
+    max-width:      52rem;
+    text-align:     center;
+}
+
+.badge
+{
+    padding:       0.375rem 0.75rem;
+    font-size:     0.75rem;
+    font-weight:   600;
+    line-height:   1rem;
+    color:         var(--text-inverse);
+    background:    var(--bg-inverse);
+    border-radius: var(--radius-full);
+}
+
+.title
+{
+    display:        flex;
+    flex-direction: column;
+    font-size:      4rem;
+    font-weight:    700;
+    line-height:    4.5rem;
+    letter-spacing: -0.12rem;
+}
+
+.title em
+{
+    font-style: italic;
+}
+
+.subtitle
+{
+    font-size:   1.125rem;
+    line-height: 1.75rem;
+    color:       var(--text-secondary);
+}
+
+/* ─── PANTALLA QUE SE ENDEREZA ─── */
+
+.stage
+{
+    width:       100%;
+    max-width:   62rem;
+    perspective: 75rem;
+}
+
+/* --scroll-progress va de 0 (asoma abajo) a 1 (en su sitio): la inclinación y la escala se desvanecen */
+.device
+{
+    --scroll-progress: 0;
+    padding:          0.625rem;
+    background:       var(--bg-inverse);
+    border-radius:    2.5rem;
+    box-shadow:       var(--shadow-raised);
+    transform:        rotateX(calc((1 - var(--scroll-progress)) * 22deg)) scale(calc(1.06 - var(--scroll-progress) * 0.06)) translateY(calc((1 - var(--scroll-progress)) * 2rem));
+    transform-origin: center top;
+    will-change:      transform;
+}
+
+.screen
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap:                   1.5rem;
+    padding:               1.5rem;
+    background:            var(--white);
+    border-radius:         1.875rem;
+}
+
+.order
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1rem;
+    min-width:      0;
+}
+
+.orderTitle,
+.summaryTitle
+{
+    font-size:   1.25rem;
+    font-weight: 600;
+    line-height: 1.625rem;
+}
+
+.lines
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+    list-style:     none;
+}
+
+.line
+{
+    display:               grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto auto;
+    align-items:           center;
+    gap:                   1rem;
+    padding:               0.75rem;
+    border:                1px solid var(--border);
+    border-radius:         var(--radius-lg);
+}
+
+.lineMedia
+{
+    position:      relative;
+    width:         4rem;
+    aspect-ratio:  1;
+    overflow:      hidden;
+    background:    var(--bg-section);
+    border-radius: var(--radius-sm);
+}
+
+.lineInfo
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            0.25rem;
+    min-width:      0;
+}
+
+.lineName
+{
+    max-width:     100%;
+    overflow:      hidden;
+    font-size:     0.875rem;
+    font-weight:   600;
+    line-height:   1.25rem;
+    text-overflow: ellipsis;
+    white-space:   nowrap;
+}
+
+.lineTier
+{
+    max-width:     100%;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+    white-space:   nowrap;
+    padding:       0.125rem 0.5rem;
+    font-size:     0.75rem;
+    font-weight:   500;
+    line-height:   1rem;
+    color:         var(--text-on-accent);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.lineHint
+{
+    font-size:   0.75rem;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.lineTotals
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-end;
+    min-width:      7.5rem;
+    font-size:      0.8125rem;
+    color:          var(--text-secondary);
+}
+
+.lineTotal
+{
+    font-size:            1.25rem;
+    font-weight:          700;
+    line-height:          1.625rem;
+    color:                var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ─── RESUMEN ─── */
+
+.summary
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1rem;
+    padding:        1.25rem;
+    background:     var(--bg-section);
+    border-radius:  var(--radius-lg);
+}
+
+.summaryRows
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1rem;
+    font-size:      0.875rem;
+}
+
+.summaryRows > div
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             0.75rem;
+}
+
+.summaryRows dt
+{
+    color: var(--text-secondary);
+}
+
+.summaryRows dd
+{
+    font-weight:          600;
+    font-variant-numeric: tabular-nums;
+}
+
+.savings
+{
+    padding:       0.375rem 0.75rem;
+    color:         var(--text-on-accent);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.totalRow
+{
+    padding-top: 1rem;
+    border-top:  1px solid var(--border);
+}
+
+.totalRow dt
+{
+    font-weight: 600;
+    color:       var(--text-primary);
+}
+
+.totalRow dd
+{
+    font-size:   1.5rem;
+    font-weight: 700;
+    line-height: 1.875rem;
+}
+
+.summaryNote
+{
+    font-size:   0.75rem;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+@media (max-width: 1024px)
+{
+    .screen
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 768px)
+{
+    .bulkShowcase
+    {
+        gap:     1.5rem;
+        padding: 3rem var(--page-padding) 4rem;
+    }
+
+    .title
+    {
+        font-size:      2.25rem;
+        line-height:    2.625rem;
+        letter-spacing: -0.06rem;
+    }
+
+    .subtitle
+    {
+        font-size:   1rem;
+        line-height: 1.5rem;
+    }
+
+    .device
+    {
+        padding:       0.375rem;
+        border-radius: 1.75rem;
+    }
+
+    .screen
+    {
+        padding:       0.75rem;
+        border-radius: 1.375rem;
+    }
+
+    .line
+    {
+        grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+        grid-template-areas:   'media info info' 'quantity quantity totals';
+        gap:                   0.75rem;
+    }
+
+    .lineMedia    { grid-area: media; }
+    .lineInfo     { grid-area: info; }
+    .lineQuantity { grid-area: quantity; }
+    .lineTotals   { grid-area: totals; }
+
+    .lineMedia
+    {
+        width: 3.5rem;
+    }
+
+    .lineTotals
+    {
+        min-width: 0;
+    }
+}

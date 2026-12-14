@@ -1,0 +1,157 @@
+.promoBanner
+{
+    width:     100%;
+    max-width: var(--container-width);
+    margin:    0 auto;
+    padding:   0 var(--page-padding);
+}
+
+.banner
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.83fr);
+    min-height:            25rem;
+    overflow:              hidden;
+    background:            var(--bg-section);
+    border-radius:         var(--radius-xl);
+}
+
+.content
+{
+    display:         flex;
+    flex-direction:  column;
+    align-items:     flex-start;
+    justify-content: center;
+    gap:             1.25rem;
+    padding:         3.5rem 4rem;
+    color:           var(--text-inverse);
+    background:      var(--bg-inverse);
+}
+
+.title
+{
+    font-size:      3rem;
+    font-weight:    700;
+    line-height:    3.375rem;
+    letter-spacing: -0.06rem;
+}
+
+.text
+{
+    max-width:   34rem;
+    line-height: 1.5rem;
+    color:       var(--text-muted-inverse);
+}
+
+.actions
+{
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       0.75rem;
+}
+
+.media
+{
+    position: relative;
+    overflow: hidden;
+}
+
+/* Círculo naranja que "sale" detrás de la llanta */
+.circle
+{
+    position:      absolute;
+    top:           -6rem;
+    left:          -6rem;
+    width:         14rem;
+    height:        14rem;
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+    opacity:       0.9;
+}
+
+.image
+{
+    position: absolute;
+    inset:    0;
+}
+
+.image img
+{
+    object-fit: cover;
+}
+
+/* Al entrar en pantalla, el círculo crece y la llanta rueda un poco hacia su sitio */
+@supports (animation-timeline: view())
+{
+    @media (prefers-reduced-motion: no-preference)
+    {
+        .circle
+        {
+            animation:          circle-grow ease-out both;
+            animation-timeline: view();
+            animation-range:    entry 0% cover 45%;
+        }
+
+        .image
+        {
+            animation:          tire-roll ease-out both;
+            animation-timeline: view();
+            animation-range:    entry 0% cover 45%;
+        }
+    }
+}
+
+@keyframes circle-grow
+{
+    from
+    {
+        transform: scale(0.3);
+    }
+}
+
+@keyframes tire-roll
+{
+    from
+    {
+        transform: translateX(18%) rotate(25deg);
+    }
+}
+
+@media (max-width: 1024px)
+{
+    .content
+    {
+        padding: 2.5rem;
+    }
+
+    .title
+    {
+        font-size:   2.25rem;
+        line-height: 2.625rem;
+    }
+}
+
+@media (max-width: 768px)
+{
+    .banner
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .media
+    {
+        grid-row:   1;
+        min-height: 13rem;
+    }
+
+    .content
+    {
+        padding: 1.5rem;
+    }
+
+    .title
+    {
+        font-size:   1.75rem;
+        line-height: 2.125rem;
+    }
+}

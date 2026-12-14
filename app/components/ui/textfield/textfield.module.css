@@ -1,0 +1,122 @@
+.field
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.5rem;
+    min-width:      0;
+}
+
+.label
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+.box
+{
+    display:       flex;
+    align-items:   center;
+    gap:           0.5rem;
+    min-height:    2.75rem;
+    padding:       0 0.875rem;
+    background:    var(--white);
+    border:        1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    transition:    all 0.2s ease;
+}
+
+.box[data-multiline='true']
+{
+    align-items: flex-start;
+    padding:     0.625rem 0.875rem;
+}
+
+.box:hover
+{
+    border-color: var(--text-secondary);
+}
+
+/* Foco: borde navy de 2px como en el Figma (sin el anillo naranja global, que se ve doble) */
+.box:focus-within
+{
+    border-color: var(--text-primary);
+    box-shadow:   inset 0 0 0 1px var(--text-primary);
+}
+
+.field[data-invalid='true'] .box
+{
+    border-color: var(--text-danger);
+}
+
+.control
+{
+    flex:       1;
+    min-width:  0;
+    padding:    0.625rem 0;
+    font-size:  0.9375rem;
+    color:      var(--text-primary);
+    background: transparent;
+    border:     none;
+    outline:    none;
+}
+
+.control:focus-visible
+{
+    box-shadow: none;
+}
+
+.control::placeholder
+{
+    color: var(--gray-muted);
+}
+
+.control:disabled
+{
+    cursor: not-allowed;
+    color:  var(--text-secondary);
+}
+
+textarea.control
+{
+    min-height: 4.5rem;
+    padding:    0;
+    resize:     vertical;
+}
+
+.field[data-mono='true'] .control
+{
+    font-family: var(--font-mono);
+    font-size:   0.8125rem;
+}
+
+.icon
+{
+    display: flex;
+    color:   var(--text-secondary);
+}
+
+.icon svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}
+
+.affix
+{
+    font-size: 0.875rem;
+    color:     var(--text-secondary);
+    white-space: nowrap;
+}
+
+.message
+{
+    font-size:   0.75rem;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.field[data-invalid='true'] .message
+{
+    color: var(--text-danger);
+}

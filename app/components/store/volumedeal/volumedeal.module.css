@@ -1,0 +1,104 @@
+.volumeDeal
+{
+    padding:    5rem 0;
+    overflow:   hidden;
+    background: var(--bg-section);
+}
+
+.inner
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+    align-items:           center;
+    gap:                   3rem;
+    max-width:             var(--container-width);
+    margin:                0 auto;
+    padding:               0 var(--page-padding);
+}
+
+.intro
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            1.25rem;
+}
+
+.title
+{
+    font-size:      3rem;
+    font-weight:    700;
+    line-height:    3.25rem;
+    letter-spacing: -0.06rem;
+}
+
+.subtitle
+{
+    font-size:   1.125rem;
+    line-height: 1.75rem;
+    color:       var(--text-secondary);
+}
+
+/* El riel se sale del contenedor hasta el borde derecho de la pantalla */
+.products
+{
+    display:          flex;
+    gap:              1.5rem;
+    margin:           -1.5rem calc((min(100vw, var(--container-width)) - 100vw) / 2 - var(--page-padding)) -1.5rem -1.5rem;
+    padding:          1.5rem var(--page-padding) 1.5rem 1.5rem;
+    overflow-x:       auto;
+    list-style:       none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width:  none;
+    contain:          paint;   /* sin esto las tarjetas del final ensanchaban la página y se podía mover de lado */
+}
+
+.products::-webkit-scrollbar
+{
+    display: none;
+}
+
+.item
+{
+    flex:              0 0 18.75rem;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 1024px)
+{
+    .inner
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .products
+    {
+        margin:  -1.5rem calc(var(--page-padding) * -1);
+        padding: 1.5rem var(--page-padding);
+    }
+}
+
+@media (max-width: 768px)
+{
+    .volumeDeal
+    {
+        padding: 3rem 0;
+    }
+
+    .title
+    {
+        font-size:   2rem;
+        line-height: 2.375rem;
+    }
+
+    .subtitle
+    {
+        font-size:   1rem;
+        line-height: 1.5rem;
+    }
+
+    .item
+    {
+        flex-basis: min(18.75rem, 80vw);
+    }
+}

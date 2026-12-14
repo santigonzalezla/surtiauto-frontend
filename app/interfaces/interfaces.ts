@@ -242,14 +242,19 @@ export interface CreatedOrder
     whatsappUrl: string;
 }
 
+// basePrice y la escala son un snapshot del día del pedido (null en pedidos anteriores o productos sin escalas)
 export interface WhatsAppOrderLine
 {
-    productId:   string;
-    productName: string;
-    sku:         string;
-    quantity:    number;
-    unitPrice:   number;
-    lineTotal:   number;
+    productId:       string;
+    productName:     string;
+    sku:             string;
+    quantity:        number;
+    unitPrice:       number;
+    lineTotal:       number;
+    basePrice:       number | null;
+    tierMinQuantity: number | null;
+    tierMaxQuantity: number | null;
+    imageUrl:        string | null;
 }
 
 // numId es el número de pedido que ve el cliente en WhatsApp
@@ -266,6 +271,24 @@ export interface WhatsAppOrderSummary
     createdAt:    string;
     updatedAt:    string;
     items:        WhatsAppOrderLine[];
+}
+
+// Conteos de la bandeja de pedidos (pestañas y subtítulo)
+export interface OrderInboxSummary
+{
+    pending:     number;
+    confirmed:   number;
+    cancelled:   number;
+    total:       number;
+    recentDays:  number;
+    recentCount: number;
+}
+
+export interface OrderCsvExport
+{
+    fileName: string;
+    content:  string;
+    rowCount: number;
 }
 
 // ─── SESIÓN ────────────────────────────────────────────────────────────────────

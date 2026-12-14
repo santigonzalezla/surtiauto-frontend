@@ -1,0 +1,16 @@
+.track
+{
+    cursor: grab;
+}
+
+.track[data-dragging='true']
+{
+    cursor:      grabbing;
+    user-select: none;
+}
+
+/* Mientras se arrastra, los enlaces no reaccionan al hover ni abren nada */
+.track[data-dragging='true'] *
+{
+    pointer-events: none;
+}

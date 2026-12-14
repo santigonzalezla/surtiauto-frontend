@@ -3,6 +3,7 @@
 import {useState} from 'react';
 import {ShoppingBag} from 'lucide-react';
 import TierPricing from '@/app/components/product/tierpricing/TierPricing';
+import AnimatedPrice from '@/app/components/ui/animatedprice/AnimatedPrice';
 import Button from '@/app/components/ui/button/Button';
 import QuantityStepper from '@/app/components/ui/quantitystepper/QuantityStepper';
 import {WhatsApp} from '@/app/components/svg';
@@ -10,6 +11,7 @@ import type {ProductCard} from '@/app/interfaces/interfaces';
 import {useCart} from '@/context/CartContext';
 import {usePriceTier} from '@/hooks/usePriceTier';
 import {formatCOP} from '@/lib/format';
+import {flyToCart} from '@/lib/motion.util';
 import {notifyEvent} from '@/lib/notify';
 import {buildPriceTierRanges, findActiveRangeIndex} from '@/lib/price-tier.util';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
@@ -39,6 +41,7 @@ const ProductPurchase = ({product}: ProductPurchaseProps) =>
     const handleAdd = () =>
     {
         addProduct(product, quantity);
+        flyToCart(document.querySelector<HTMLElement>('[data-fly-source] img'));
         notifyEvent({
             title:   'Agregado al carrito',
             message: `${quantity} × ${product.name} · ${formatCOP(priceTierState.unitPrice)} c/u`,
@@ -50,7 +53,7 @@ const ProductPurchase = ({product}: ProductPurchaseProps) =>
     return (
         <div className={styles.purchase}>
             <p className={styles.price}>
-                <span className={styles.currentPrice}>{formatCOP(priceTierState.unitPrice)}</span>
+                <AnimatedPrice className={styles.currentPrice} amount={priceTierState.unitPrice}/>
                 <span className={styles.priceNotes}>
                     {strikePrice && strikePrice > priceTierState.unitPrice && <s>{formatCOP(strikePrice)}</s>}
                     <span>c/u{quantity > 1 && ` · llevas ${quantity}`} · IVA incl.</span>

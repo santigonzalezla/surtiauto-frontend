@@ -1,0 +1,62 @@
+.card
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.5rem;
+    min-width:      0;
+    padding:        1.25rem;
+    background:     var(--white);
+    border:         1px solid var(--border);
+    border-radius:  var(--radius-lg);
+}
+
+.label
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    color:       var(--text-secondary);
+}
+
+.value
+{
+    font-size:      2.25rem;
+    font-weight:    800;
+    line-height:    1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.footer
+{
+    display:     flex;
+    flex-wrap:   wrap;
+    align-items: center;
+    gap:         0.5rem;
+    font-size:   0.75rem;
+    color:       var(--text-secondary);
+}
+
+.change,
+.flag
+{
+    display:       inline-flex;
+    align-items:   center;
+    gap:           0.25rem;
+    padding:       0.125rem 0.5rem;
+    font-weight:   600;
+    color:         var(--text-primary);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.change[data-direction='down'],
+.change[data-direction='flat']
+{
+    background: var(--bg-section);
+}
+
+.change svg
+{
+    width:  0.75rem;
+    height: 0.75rem;
+}

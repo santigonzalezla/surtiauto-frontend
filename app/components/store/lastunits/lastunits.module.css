@@ -1,0 +1,52 @@
+.lastUnits
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            2rem;
+    width:          100%;
+    max-width:      var(--container-width);
+    margin:         0 auto;
+    padding:        0 var(--page-padding);
+}
+
+.heading
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+}
+
+.products
+{
+    display:               grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap:                   1.5rem;
+    list-style:            none;
+}
+
+.item
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+}
+
+@media (max-width: 1024px)
+{
+    .products
+    {
+        display:          flex;
+        margin:           -1.5rem calc(var(--page-padding) * -1);
+        padding:          1.5rem var(--page-padding);
+        overflow-x:       auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width:  none;
+        contain:          paint;   /* las tarjetas fuera de vista no ensanchan la página */
+    }
+
+    .item
+    {
+        flex:              0 0 min(18.75rem, 80vw);
+        scroll-snap-align: start;
+    }
+}

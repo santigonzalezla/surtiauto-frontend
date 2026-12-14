@@ -1,0 +1,236 @@
+.sidebar
+{
+    position:       sticky;
+    top:            0;
+    display:        flex;
+    flex-direction: column;
+    gap:            2rem;
+    width:          16.25rem;
+    height:         100dvh;
+    padding:        1.5rem 1rem;
+    color:          var(--text-inverse);
+    background:     var(--navy-deep);
+}
+
+.top
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding:         0 0.5rem;
+}
+
+.menuButton
+{
+    display: none;
+    color:   var(--text-inverse);
+}
+
+.body
+{
+    flex:           1;
+    display:        flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap:            2rem;
+    min-height:     0;
+    overflow-y:     auto;
+}
+
+.groupLabel
+{
+    padding:       0 0.75rem;
+    margin-bottom: 0.75rem;
+    font-family:   var(--font-mono);
+    font-size:     0.6875rem;
+    color:         var(--text-muted-inverse);
+}
+
+.list
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.25rem;
+    list-style:     none;
+}
+
+.link
+{
+    display:       flex;
+    align-items:   center;
+    gap:           0.75rem;
+    padding:       0.75rem;
+    font-size:     0.9375rem;
+    white-space:   nowrap;
+    font-weight:   600;
+    color:         var(--text-inverse);
+    border-radius: var(--radius-sm);
+    transition:    all 0.2s ease;
+}
+
+.link:hover
+{
+    background: var(--surface-on-dark);
+}
+
+.link[aria-current='page']
+{
+    background: var(--bg-accent);
+}
+
+.icon
+{
+    flex-shrink: 0;
+    width:       1.125rem;
+    height:      1.125rem;
+}
+
+.badge
+{
+    min-width:     1.5rem;
+    padding:       0 0.4rem;
+    margin-left:   auto;
+    font-size:     0.75rem;
+    line-height:   1.25rem;
+    text-align:    center;
+    color:         var(--text-on-accent);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.link[aria-current='page'] .badge
+{
+    background: var(--navy-deep);
+}
+
+.footer
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.25rem;
+}
+
+.storeLink
+{
+    display:       flex;
+    align-items:   center;
+    gap:           0.75rem;
+    padding:       0.75rem 1rem;
+    font-size:     0.9375rem;
+    font-weight:   600;
+    border:        1px solid var(--line-on-dark);
+    border-radius: var(--radius-sm);
+    transition:    all 0.2s ease;
+}
+
+.storeLink:hover
+{
+    background: var(--surface-on-dark);
+}
+
+.storeLink svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}
+
+.profile
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.75rem;
+    padding:     0 0.5rem;
+}
+
+.avatar
+{
+    display:         flex;
+    flex-shrink:     0;
+    align-items:     center;
+    justify-content: center;
+    width:           2.25rem;
+    height:          2.25rem;
+    font-weight:     700;
+    background:      var(--bg-accent);
+    border-radius:   var(--radius-full);
+}
+
+.profileText
+{
+    flex:           1;
+    display:        flex;
+    flex-direction: column;
+    min-width:      0;
+}
+
+.profileName
+{
+    overflow:      hidden;
+    font-size:     0.875rem;
+    font-weight:   700;
+    white-space:   nowrap;
+    text-overflow: ellipsis;
+}
+
+.profileRole
+{
+    font-size: 0.75rem;
+    color:     var(--text-muted-inverse);
+}
+
+.logout
+{
+    display:       flex;
+    padding:       0.5rem;
+    color:         var(--text-muted-inverse);
+    border-radius: var(--radius-xs);
+    transition:    all 0.2s ease;
+}
+
+.logout:hover
+{
+    color:      var(--text-inverse);
+    background: var(--surface-on-dark);
+}
+
+.logout svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}
+
+/* ─── MÓVIL: barra arriba y menú desplegable ─────────────────────────────── */
+
+@media (max-width: 960px)
+{
+    .sidebar
+    {
+        z-index: 20;
+        gap:     0;
+        width:   100%;
+        height:  auto;
+        padding: 0.875rem var(--page-padding);
+    }
+
+    .top
+    {
+        padding: 0;
+    }
+
+    .menuButton
+    {
+        display: flex;
+    }
+
+    .body
+    {
+        display:    none;
+        max-height: calc(100dvh - 4rem);
+        padding:    1.5rem 0 0.5rem;
+    }
+
+    .sidebar[data-open='true'] .body
+    {
+        display: flex;
+    }
+}

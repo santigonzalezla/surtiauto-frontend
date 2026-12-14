@@ -1,0 +1,50 @@
+.content
+{
+    min-width:      0;   /* sin esto la tabla de pedidos (min-width) ensancha toda la página en móvil */
+    display:        flex;
+    flex-direction: column;
+    gap:            1.5rem;
+    transition:     opacity 0.2s ease;
+}
+
+/* Al cambiar de rango se atenúan los datos viejos mientras llegan los nuevos */
+.content[aria-busy='true']
+{
+    opacity: 0.6;
+}
+
+.stats
+{
+    display:               grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap:                   1rem;
+}
+
+.charts
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap:                   1rem;
+    align-items:           start;
+}
+
+@media (max-width: 1200px)
+{
+    .stats
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts
+    {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px)
+{
+    .stats
+    {
+        grid-template-columns: 1fr;
+    }
+}

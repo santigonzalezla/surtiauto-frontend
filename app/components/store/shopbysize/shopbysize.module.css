@@ -1,0 +1,151 @@
+.shopBySize
+{
+    width:     100%;
+    max-width: var(--container-width);
+    margin:    0 auto;
+    padding:   0 var(--page-padding);
+}
+
+.band
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items:           center;
+    gap:                   3rem;
+    padding:               3rem;
+    background:            var(--white);
+    border:                1px solid var(--border);
+    border-radius:         var(--radius-xl);
+}
+
+.intro
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+}
+
+.title
+{
+    font-size:      2rem;
+    font-weight:    700;
+    line-height:    2.375rem;
+    letter-spacing: -0.04rem;
+}
+
+.subtitle
+{
+    color: var(--text-secondary);
+}
+
+.sizes
+{
+    display:               grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap:                   0.75rem;
+    list-style:            none;
+}
+
+.size,
+.otherSize
+{
+    display:        flex;
+    flex-direction: column;
+    justify-content: center;
+    gap:            0.25rem;
+    height:         100%;
+    min-height:     4rem;
+    padding:        0.875rem 1.125rem;
+    border-radius:  var(--radius-md);
+    transition:     all 0.2s ease;
+}
+
+.size
+{
+    background: var(--bg-section);
+}
+
+.sizeLabel
+{
+    font-family: var(--font-mono);
+    font-size:   0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    transition:  color 0.2s ease;
+}
+
+.sizeCount
+{
+    font-size:   0.75rem;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+    transition:  color 0.2s ease;
+}
+
+/* Al pasar el mouse la medida se pinta como la seleccionada del Figma: navy con la medida en naranja */
+.size:hover
+{
+    background: var(--bg-inverse);
+    transform:  translateY(-2px);
+}
+
+.size:hover .sizeLabel
+{
+    color: var(--bg-accent);
+}
+
+.size:hover .sizeCount
+{
+    color: var(--text-muted-inverse);
+}
+
+.otherSize
+{
+    flex-direction: row;
+    align-items:    center;
+    justify-content: center;
+    gap:            0.5rem;
+    font-size:      0.875rem;
+    font-weight:    600;
+    border:         1px dashed var(--border-strong);
+}
+
+.otherSize svg
+{
+    width:  1rem;
+    height: 1rem;
+}
+
+.otherSize:hover
+{
+    border-color: var(--text-primary);
+}
+
+@media (max-width: 1024px)
+{
+    .band
+    {
+        grid-template-columns: minmax(0, 1fr);
+        gap:                   1.5rem;
+        padding:               2rem;
+    }
+}
+
+@media (max-width: 768px)
+{
+    .band
+    {
+        padding: 1.25rem;
+    }
+
+    .title
+    {
+        font-size:   1.5rem;
+        line-height: 1.875rem;
+    }
+
+    .sizes
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

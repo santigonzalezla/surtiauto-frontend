@@ -7,11 +7,12 @@ import styles from './logo.module.css';
 interface LogoProps
 {
     tone?: 'light' | 'dark';
+    href?: string;   // el panel lleva al dashboard; la tienda, al inicio
 }
 
-const Logo = ({tone = 'light'}: LogoProps) =>
+const Logo = ({tone = 'light', href = '/'}: LogoProps) =>
 (
-    <Link href="/" className={styles.logo} data-tone={tone} aria-label="Surtiauto by Palermo, ir al inicio">
+    <Link href={href} className={styles.logo} data-tone={tone} aria-label={href === '/' ? 'Surtiauto by Palermo, ir al inicio' : 'Surtiauto by Palermo, ir al panel'}>
         <span className={styles.wordmark} aria-hidden="true">
             <span>SURTI</span>
             <Car className={styles.car}/>

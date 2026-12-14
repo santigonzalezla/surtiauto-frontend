@@ -1,0 +1,70 @@
+.row
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             1rem;
+}
+
+.text
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.125rem;
+}
+
+.label
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+.description
+{
+    font-size:   0.75rem;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.switch
+{
+    position:      relative;
+    flex-shrink:   0;
+    width:         2.375rem;
+    height:        1.5rem;
+    background:    var(--border-strong);
+    border-radius: var(--radius-full);
+    transition:    all 0.2s ease;
+}
+
+.switch[aria-checked='true']
+{
+    background: var(--bg-accent);
+}
+
+.switch:disabled
+{
+    cursor:  not-allowed;
+    opacity: 0.5;
+}
+
+/* Perilla navy cuando está encendido, blanca cuando está apagado (Figma) */
+.thumb
+{
+    position:      absolute;
+    top:           0.1875rem;
+    left:          0.1875rem;
+    width:         1.125rem;
+    height:        1.125rem;
+    background:    var(--white);
+    border-radius: var(--radius-full);
+    box-shadow:    var(--shadow-card);
+    transition:    all 0.2s ease;
+}
+
+.switch[aria-checked='true'] .thumb
+{
+    background: var(--text-primary);
+    transform:  translateX(0.875rem);
+}

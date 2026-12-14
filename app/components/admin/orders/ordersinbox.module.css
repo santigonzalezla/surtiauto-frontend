@@ -1,0 +1,74 @@
+.page
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.5rem;
+    min-width:      0;
+}
+
+.tabs
+{
+    align-self: flex-start;
+    max-width:  100%;
+}
+
+.body
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr) 26.25rem;
+    gap:                   1.25rem;
+    align-items:           start;
+}
+
+.listPanel
+{
+    min-width:     0;
+    padding:       0.5rem;
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-xl);
+}
+
+/* El detalle acompaña el scroll de la lista larga */
+.detail
+{
+    position:   sticky;
+    top:        1.5rem;
+    min-width:  0;
+    scroll-margin-top: 1rem;
+}
+
+.more
+{
+    display:         flex;
+    justify-content: center;
+    padding:         0.75rem 0 0.5rem;
+}
+
+.state
+{
+    padding:       3rem 1.5rem;
+    font-size:     0.875rem;
+    text-align:    center;
+    color:         var(--text-secondary);
+}
+
+.detail > .state
+{
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-xl);
+}
+
+@media (max-width: 1100px)
+{
+    .body
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detail
+    {
+        position: static;
+    }
+}

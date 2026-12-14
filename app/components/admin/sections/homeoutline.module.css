@@ -1,0 +1,106 @@
+.card
+{
+    gap:           0.875rem;
+    border-radius: var(--radius-xl);
+}
+
+.outline
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.375rem;
+    padding:        0.75rem;
+    background:     var(--bg-muted);
+    border-radius:  var(--radius-lg);
+}
+
+.block
+{
+    display:       flex;
+    align-items:   center;
+    gap:           0.5rem;
+    min-height:    1.875rem;
+    padding:       0.25rem 0.75rem;
+    font-size:     0.75rem;
+    font-weight:   500;
+    line-height:   1rem;
+    border:        1px solid transparent;
+    border-radius: 0.625rem;
+}
+
+.block[data-tall='true']
+{
+    min-height: 2.75rem;
+}
+
+.block[data-tone='fixed']
+{
+    color:      var(--text-secondary);
+    background: var(--border);
+}
+
+.block[data-tone='visible']
+{
+    color:        var(--text-primary);
+    background:   var(--white);
+    border-color: var(--border-strong);
+}
+
+.block[data-tone='scheduled']
+{
+    color:      var(--text-on-accent);
+    background: var(--bg-accent);
+}
+
+.block[data-tone='hidden']
+{
+    color:        var(--text-secondary);
+    background:   var(--white);
+    border:       1px dashed var(--border-strong);
+}
+
+.blockLabel
+{
+    flex:          1;
+    min-width:     0;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+    white-space:   nowrap;
+}
+
+.blockTag
+{
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size:   0.6875rem;
+}
+
+.legend
+{
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       0.5rem 0.875rem;
+}
+
+.legendItem
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.375rem;
+    font-size:   0.75rem;
+    font-weight: 500;
+    color:       var(--text-secondary);
+}
+
+.swatch
+{
+    width:         0.75rem;
+    height:        0.75rem;
+    border:        1px solid transparent;
+    border-radius: 0.25rem;
+}
+
+.swatch[data-tone='fixed']     { background: var(--border); }
+.swatch[data-tone='visible']   { background: var(--white); border-color: var(--border-strong); }
+.swatch[data-tone='scheduled'] { background: var(--bg-accent); }
+.swatch[data-tone='hidden']    { background: var(--white); border: 1px dashed var(--border-strong); }

@@ -38,7 +38,7 @@ const ConfirmModal = ({confirmState, onConfirm, onCancel}: ConfirmModalProps) =>
                     <h2 id="confirm-title" className={styles.title}>{confirmState.title}</h2>
                     <p className={styles.message}>{confirmState.message}</p>
                     <div className={styles.actions}>
-                        <button type="button" className={styles.cancel} onClick={onCancel}>Cancelar</button>
+                        <button type="button" className={styles.cancel} onClick={onCancel}>{confirmState.cancelLabel ?? 'Cancelar'}</button>
                         <button type="button" className={styles.confirm} data-danger={confirmState.isDanger ?? false} onClick={onConfirm}>
                             {confirmState.confirmLabel ?? 'Confirmar'}
                         </button>

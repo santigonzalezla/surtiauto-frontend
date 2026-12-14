@@ -7,6 +7,7 @@ export interface ConfirmOptions
     title:         string;
     message:       string;
     confirmLabel?: string;
+    cancelLabel?:  string;   // cuando la acción también se llama "Cancelar" (cancelar un pedido)
     isDanger?:     boolean;
 }
 

@@ -1,4 +1,5 @@
 import type {CSSProperties} from 'react';
+import AnimatedPrice from '@/app/components/ui/animatedprice/AnimatedPrice';
 import type {PriceTier} from '@/app/interfaces/interfaces';
 import {formatCOP} from '@/lib/format';
 import {buildPriceTierRanges, calculatePriceTierState, findActiveRangeIndex} from '@/lib/price-tier.util';
@@ -59,7 +60,7 @@ const TierPricing = ({basePrice, priceTiers, quantity, maxQuantity, onSelectQuan
 
             <div className={styles.footer} aria-live="polite">
                 <p className={styles.summary}>
-                    Llevas {quantity} u{priceTierState.savings > 0 && <> · ahorras {formatCOP(priceTierState.savings)}</>}
+                    Llevas {quantity} u{priceTierState.savings > 0 && <> · ahorras <AnimatedPrice amount={priceTierState.savings}/></>}
                 </p>
                 {nextTier && canReachNext && (
                     <button type="button" className={styles.nextTier} onClick={() => onSelectQuantity(nextTier.minQuantity)}>

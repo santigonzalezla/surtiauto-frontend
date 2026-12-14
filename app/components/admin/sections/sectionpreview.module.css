@@ -1,0 +1,170 @@
+.preview
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1rem;
+}
+
+.head
+{
+    display:         flex;
+    flex-wrap:       wrap;
+    align-items:     center;
+    justify-content: space-between;
+    gap:             0.5rem;
+}
+
+.heading
+{
+    font-size:   1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.frame
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.875rem;
+    width:          100%;
+    margin:         0 auto;
+    padding:        1.25rem 0 1.25rem 1.25rem;
+    overflow:       hidden;
+    background:     var(--bg-muted);
+    border-radius:  1.25rem;
+    transition:     max-width 200ms ease;
+}
+
+.frame[data-device='mobile']
+{
+    max-width: 22rem;
+}
+
+.top,
+.foot
+{
+    padding-right: 1.25rem;
+}
+
+.top
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.25rem;
+}
+
+.overline
+{
+    font-size:   0.75rem;
+    font-weight: 600;
+    color:       var(--text-secondary);
+}
+
+.title
+{
+    font-size:   1.25rem;
+    font-weight: 600;
+    line-height: 1.625rem;
+}
+
+.frame[data-device='mobile'] .title
+{
+    font-size: 1.125rem;
+}
+
+.subtitle
+{
+    font-size: 0.875rem;
+    color:     var(--text-secondary);
+}
+
+.rail
+{
+    display:    flex;
+    list-style: none;
+    gap:      0.75rem;
+    overflow: hidden;
+}
+
+.railItem
+{
+    flex-shrink: 0;
+    width:       14.75rem;
+}
+
+.foot
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+}
+
+.empty
+{
+    margin-right: 1.25rem;
+    padding:      0.75rem;
+    font-size:    0.875rem;
+    color:        var(--text-secondary);
+    background:   var(--white);
+    border-radius: 0.75rem;
+}
+
+.sizes
+{
+    display:       flex;
+    flex-wrap:     wrap;
+    gap:           0.5rem;
+    padding-right: 1.25rem;
+}
+
+.size
+{
+    padding:       0.5rem 1rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-full);
+}
+
+.banner
+{
+    display:       flex;
+    flex-wrap:     wrap;
+    align-items:   center;
+    gap:           0.75rem;
+    padding-right: 1.25rem;
+}
+
+.badge
+{
+    padding:       0.375rem 0.75rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    color:         var(--text-on-accent);
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.bannerButton
+{
+    padding:       0.75rem 1.25rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    color:         var(--text-inverse);
+    background:    var(--bg-inverse);
+    border-radius: var(--radius-md);
+}
+
+.bannerLink
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .frame
+    {
+        transition: none;
+    }
+}

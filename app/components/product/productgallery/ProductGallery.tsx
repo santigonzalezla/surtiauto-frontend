@@ -64,7 +64,7 @@ const ProductGallery = ({images, productName, discountLabel, isFeatured}: Produc
                 </ul>
             )}
 
-            <div className={styles.main}>
+            <div className={styles.main} data-fly-source="">
                 <ProductImage src={activeImage?.url} alt={activeImage?.alt || productName} sizes="(max-width: 768px) 100vw, 600px" isPreload={activeIndex === 0}/>
 
                 {(discountLabel || isFeatured) && (

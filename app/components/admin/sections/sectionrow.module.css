@@ -1,0 +1,191 @@
+.row
+{
+    position:      relative;
+    display:       flex;
+    align-items:   center;
+    gap:           0.875rem;
+    min-height:    4.75rem;
+    padding:       0.75rem 1.25rem 0.75rem 0.75rem;
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition:    border-color 150ms ease, box-shadow 150ms ease;
+}
+
+/* Sin editor no hay flecha: se deja su espacio para que interruptores y fechas queden alineados */
+.row[data-link='false']
+{
+    padding-right: 3.25rem;
+}
+
+.row[data-fixed='true']
+{
+    background:   var(--bg-muted);
+    border-color: var(--bg-muted);
+}
+
+.row[data-handle='false']:not([data-fixed='true'])
+{
+    padding-left: 2.75rem;
+}
+
+.row:hover,
+.row:focus-within
+{
+    border-color: var(--border-strong);
+}
+
+.row[data-dragging='true']
+{
+    z-index:      1;
+    border:       1.5px solid var(--text-primary);
+    box-shadow:   var(--shadow-raised);
+}
+
+.tile
+{
+    display:         flex;
+    flex-shrink:     0;
+    align-items:     center;
+    justify-content: center;
+    width:           3rem;
+    height:          3rem;
+    color:           var(--bg-accent);
+    background:      var(--bg-inverse);
+    border-radius:   var(--radius-md);
+}
+
+.tile svg
+{
+    width:  1.5rem;
+    height: 1.5rem;
+}
+
+.text
+{
+    display:        flex;
+    flex:           1;
+    flex-direction: column;
+    gap:            0.125rem;
+    min-width:      0;
+    font-size:      0.875rem;
+    line-height:    1.25rem;
+}
+
+.title
+{
+    font-weight: 600;
+    color:       var(--text-primary);
+}
+
+/* Toda la fila abre el editor; la agarradera y el interruptor quedan por encima */
+a.title::after
+{
+    content:       '';
+    position:      absolute;
+    inset:         0;
+    border-radius: inherit;
+}
+
+a.title:focus-visible
+{
+    outline: none;
+}
+
+a.title:focus-visible::after
+{
+    outline:        2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.summary
+{
+    color: var(--text-secondary);
+}
+
+.row[data-dimmed='true'] .title,
+.row[data-dimmed='true'] .tile
+{
+    opacity: 0.55;
+}
+
+.pill
+{
+    flex-shrink:   0;
+    padding:       0.25rem 0.625rem;
+    font-family:   var(--font-mono);
+    font-size:     0.6875rem;
+    font-weight:   500;
+    line-height:   0.875rem;
+    white-space:   nowrap;
+    color:         var(--text-primary);
+    background:    var(--bg-muted);
+    border-radius: var(--radius-full);
+}
+
+.row[data-fixed='true'] .pill
+{
+    background: var(--white);
+}
+
+.control
+{
+    position:    relative;
+    z-index:     1;
+    display:     flex;
+    flex-shrink: 0;
+}
+
+.chevron
+{
+    flex-shrink: 0;
+    width:       1.125rem;
+    height:      1.125rem;
+    color:       var(--text-primary);
+}
+
+.handle
+{
+    position: relative;
+    z-index:  1;
+    display:  flex;
+}
+
+/* En el celular: agarradera, ícono y textos a la izquierda; interruptor a la derecha; fechas bajo el resumen */
+@media (max-width: 560px)
+{
+    .row
+    {
+        display:               grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        column-gap:            0.625rem;
+        row-gap:               0.375rem;
+        align-items:           center;
+        padding:               0.75rem;
+    }
+
+    .row[data-link='false'],
+    .row[data-handle='false']:not([data-fixed='true'])
+    {
+        padding: 0.75rem;
+    }
+
+    .handle  { grid-column: 1; grid-row: 1 / span 2; }
+    .tile    { grid-column: 2; grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; }
+    .text    { grid-column: 3; grid-row: 1; }
+    .pill    { grid-column: 3; grid-row: 2; justify-self: start; }
+    .control { grid-column: 4; grid-row: 1 / span 2; }
+
+    .chevron
+    {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .row
+    {
+        transition: none;
+    }
+}

@@ -1,0 +1,243 @@
+.kits
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            2rem;
+    width:          100%;
+    max-width:      var(--container-width);
+    margin:         0 auto;
+    padding:        0 var(--page-padding);
+}
+
+.heading
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+}
+
+.bento
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    grid-template-rows:    1fr 1fr;
+    gap:                   1.5rem;
+}
+
+/* ─── KIT GRANDE ─── */
+
+.featured
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    grid-row:              span 2;
+    gap:                   1.5rem;
+    padding:               2rem;
+    color:                 var(--text-inverse);
+    background:            var(--bg-inverse);
+    border-radius:         var(--radius-xl);
+}
+
+.featuredInfo
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            1rem;
+}
+
+.featuredName
+{
+    font-size:      2.25rem;
+    font-weight:    700;
+    line-height:    2.625rem;
+    letter-spacing: -0.045rem;
+}
+
+.featuredName a:hover
+{
+    text-decoration: underline;
+}
+
+.includes
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+    padding-left:   1rem;
+    font-size:      0.875rem;
+    line-height:    1.25rem;
+    color:          var(--text-muted-inverse);
+}
+
+.includes li::marker
+{
+    color: var(--bg-accent);
+}
+
+.featuredBuy
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            1rem;
+    margin-top:     auto;
+}
+
+.featured .currentPrice
+{
+    font-size:   2rem;
+    line-height: 2.25rem;
+    color:       var(--bg-accent);
+}
+
+.featured .comparePrice
+{
+    color: var(--text-muted-inverse);
+}
+
+.featuredMedia
+{
+    position:      relative;
+    display:       flex;
+    align-items:   center;
+    min-height:    14rem;
+    overflow:      hidden;
+    background:    var(--navy-medium);
+    border-radius: var(--radius-lg);
+}
+
+.featuredMedia > *
+{
+    transition: transform 0.4s ease;
+}
+
+.featured:hover .featuredMedia > *
+{
+    transform: scale(1.04);
+}
+
+/* ─── KITS PEQUEÑOS ─── */
+
+.small
+{
+    display:       flex;
+    align-items:   center;
+    gap:           1.5rem;
+    padding:       1.5rem;
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-xl);
+    transition:    all 0.2s ease;
+}
+
+.small:hover
+{
+    border-color: var(--border-strong);
+    box-shadow:   var(--shadow-card);
+    transform:    translateY(-2px);
+}
+
+.smallMedia
+{
+    position:      relative;
+    flex-shrink:   0;
+    width:         9.375rem;
+    aspect-ratio:  1;
+    overflow:      hidden;
+    background:    var(--bg-section);
+    border-radius: var(--radius-lg);
+}
+
+.smallInfo
+{
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            0.5rem;
+    min-width:      0;
+}
+
+.smallName
+{
+    font-size:   1.25rem;
+    font-weight: 600;
+    line-height: 1.625rem;
+}
+
+.smallIncludes
+{
+    font-size:   0.875rem;
+    line-height: 1.25rem;
+    color:       var(--text-secondary);
+}
+
+.price
+{
+    display:     flex;
+    flex-wrap:   wrap;
+    align-items: baseline;
+    gap:         0.625rem;
+}
+
+.currentPrice
+{
+    font-size:            1.375rem;
+    font-weight:          700;
+    line-height:          1.75rem;
+    letter-spacing:       -0.03rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.comparePrice
+{
+    font-size:   0.875rem;
+    font-weight: 500;
+    color:       var(--text-secondary);
+}
+
+@media (max-width: 1024px)
+{
+    .bento
+    {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows:    auto;
+    }
+
+    .featured
+    {
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 768px)
+{
+    .featured
+    {
+        grid-template-columns: minmax(0, 1fr);
+        padding:               1.25rem;
+    }
+
+    .featuredMedia
+    {
+        grid-row:   1;
+        min-height: 12rem;
+    }
+
+    .featuredName
+    {
+        font-size:   1.75rem;
+        line-height: 2.125rem;
+    }
+
+    .small
+    {
+        gap:     1rem;
+        padding: 1rem;
+    }
+
+    .smallMedia
+    {
+        width: 6.5rem;
+    }
+}

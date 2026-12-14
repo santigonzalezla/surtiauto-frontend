@@ -37,6 +37,11 @@
     --border:           var(--gray-line);
     --border-strong:    var(--gray-strong);
     --border-accent:    var(--orange);
+    /* Sobre fondos navy (oferta relámpago, riel técnico): líneas y superficies translúcidas */
+    --surface-on-dark:  rgba(255, 255, 255, .06);
+    --line-on-dark:     rgba(255, 255, 255, .14);
+    --grid-on-dark:     rgba(255, 255, 255, .06);
+    --dim-on-dark:      rgba(11, 37, 69, .45);   /* velo sobre las fotos no seleccionadas */
 
     --radius-xs:        8px;
     --radius-sm:        12px;

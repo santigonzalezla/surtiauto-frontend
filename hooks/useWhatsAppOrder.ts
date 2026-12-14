@@ -46,7 +46,7 @@ export const useWhatsAppOrder = () =>
         clearCart();
         closeDrawer();
         notifyEvent({
-            title:   `Pedido #${createdOrder.orderNumber} listo`,
+            title:   `Pedido #SA-${createdOrder.orderNumber} listo`,
             tone:    'success',
             message: `Envía el mensaje en WhatsApp y te confirmamos disponibilidad y envío. Total estimado: ${formatCOP(createdOrder.total)}.`,
         }, 10_000);

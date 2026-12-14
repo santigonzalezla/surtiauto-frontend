@@ -13,3 +13,14 @@ export const padNumber = (value: number): string => String(value).padStart(2, '0
 // Etiquetas cortas de escala: 379000 → "$379k"; menos de mil se deja completo
 export const formatCompactCOP = (amount: number): string =>
     amount >= 1000 ? `$${Math.round(amount / 1000)}k` : formatCOP(amount);
+
+const dayMonthFormatter = new Intl.DateTimeFormat('es-CO', {day: 'numeric', month: 'short', timeZone: 'America/Bogota'});
+
+// "2026-12-15T…" → "15 dic" (para textos cortos como "hasta el 15 dic")
+export const formatDayMonth = (isoDate: string): string =>
+{
+    const dateParts = dayMonthFormatter.formatToParts(new Date(isoDate));
+    const dayPart   = dateParts.find(datePart => datePart.type === 'day')?.value ?? '';
+    const monthPart = dateParts.find(datePart => datePart.type === 'month')?.value.replace('.', '') ?? '';
+    return `${dayPart} ${monthPart}`;
+};

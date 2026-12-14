@@ -1,0 +1,82 @@
+.options
+{
+    min-width:             0;
+    padding:               0;
+    border:                none;
+    display:               grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap:                   0.75rem;
+}
+
+.option
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.625rem;
+    align-items:    flex-start;
+    min-height:     6.75rem;
+    padding:        0.875rem;
+    text-align:     left;
+    color:          var(--text-primary);
+    cursor:         pointer;
+    background:     var(--white);
+    border:         1px solid var(--border);
+    border-radius:  1.125rem;
+    transition:     border-color 150ms ease, background-color 150ms ease;
+}
+
+.option:hover
+{
+    border-color: var(--border-strong);
+}
+
+.option:has(:focus-visible)
+{
+    outline:        2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.option:has(:checked)
+{
+    color:        var(--text-inverse);
+    background:   var(--bg-inverse);
+    border-color: var(--bg-inverse);
+}
+
+.tile
+{
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    width:           2.25rem;
+    height:          2.25rem;
+    background:      var(--bg-muted);
+    border-radius:   0.75rem;
+}
+
+.option:has(:checked) .tile
+{
+    color:      var(--text-on-accent);
+    background: var(--bg-accent);
+}
+
+.tile svg
+{
+    width:  1.25rem;
+    height: 1.25rem;
+}
+
+.label
+{
+    font-size:   0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .option
+    {
+        transition: none;
+    }
+}

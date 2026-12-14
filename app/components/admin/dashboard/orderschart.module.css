@@ -1,0 +1,230 @@
+.toggle
+{
+    flex-shrink: 0;
+    font-size:   0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.toggle:hover
+{
+    color: var(--bg-accent-hover);
+}
+
+.chart
+{
+    display:               grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap:                   0.75rem;
+    height:                13.5rem;
+}
+
+/* Las etiquetas del eje quedan alineadas con las líneas guía (de arriba a abajo) */
+.axis
+{
+    display:         flex;
+    flex-direction:  column;
+    justify-content: space-between;
+    padding-bottom:  1.25rem;
+    margin-top:      -0.5rem;
+    font-family:     var(--font-mono);
+    font-size:       0.6875rem;
+    line-height:     1rem;
+    color:           var(--text-secondary);
+    text-align:      right;
+    list-style:      none;
+}
+
+.plot
+{
+    position: relative;
+}
+
+/* Las líneas guía ocupan solo el área de las barras: abajo quedan 1.75rem para los números del día */
+.grid
+{
+    position: absolute;
+    inset:    0 0 1.75rem;
+}
+
+.gridLine
+{
+    position:   absolute;
+    right:      0;
+    left:       0;
+    height:     1px;
+    background: var(--border);
+    transform:  translateY(50%);
+}
+
+.bars
+{
+    position:   absolute;
+    inset:      0;
+    display:    flex;
+    gap:        2px;
+    list-style: none;
+}
+
+.column
+{
+    position: relative;
+    flex:     1;
+    min-width: 0;
+}
+
+/* Toda la columna es el área sensible, más grande que la barra */
+.hitArea
+{
+    display:        flex;
+    flex-direction: column;
+    width:          100%;
+    height:         100%;
+    border-radius:  var(--radius-xs);
+}
+
+.track
+{
+    position:        relative;
+    flex:            1;
+    display:         flex;
+    align-items:     flex-end;
+    justify-content: center;
+}
+
+.bar
+{
+    width:         min(100%, 1.75rem);
+    min-height:    2px;
+    background:    var(--border);
+    border-radius: 4px 4px 0 0;
+    transition:    all 0.2s ease;
+}
+
+.bar[data-kind='peak']
+{
+    background: var(--bg-inverse);
+}
+
+.bar[data-kind='today']
+{
+    background: var(--bg-accent);
+    box-shadow: inset 0 0 0 1.5px var(--bg-inverse);
+}
+
+.bar[data-kind='day'][data-active='true']
+{
+    background: var(--border-strong);
+}
+
+.value
+{
+    position:      absolute;
+    margin-bottom: 0.25rem;
+    font-family:   var(--font-mono);
+    font-size:     0.6875rem;
+    font-weight:   700;
+}
+
+.dayLabel
+{
+    height:      1.75rem;
+    padding-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size:   0.6875rem;
+    color:       var(--text-secondary);
+    text-align:  center;
+}
+
+.tooltip
+{
+    position:       absolute;
+    z-index:        2;
+    top:            0;
+    left:           calc(50% + 0.875rem);
+    display:        flex;
+    flex-direction: column;
+    gap:            0.125rem;
+    padding:        0.5rem 0.75rem;
+    font-size:      0.875rem;
+    white-space:    nowrap;
+    color:          var(--text-inverse);
+    pointer-events: none;
+    background:     var(--bg-inverse);
+    border-radius:  var(--radius-sm);
+    box-shadow:     var(--shadow-raised);
+}
+
+.tooltip[data-align='end']
+{
+    right: calc(50% + 0.875rem);
+    left:  auto;
+}
+
+.tooltipDay
+{
+    font-size: 0.75rem;
+    color:     var(--text-muted-inverse);
+}
+
+.legend
+{
+    display:    flex;
+    gap:        1.25rem;
+    font-size:  0.75rem;
+    color:      var(--text-secondary);
+    list-style: none;
+}
+
+.legend li
+{
+    display:     flex;
+    align-items: center;
+    gap:         0.5rem;
+}
+
+.legend li::before
+{
+    content:       '';
+    width:         0.625rem;
+    height:        0.625rem;
+    background:    var(--border);
+    border-radius: 2px;
+}
+
+.legend li[data-kind='today']::before
+{
+    background: var(--bg-accent);
+    box-shadow: inset 0 0 0 1.5px var(--bg-inverse);
+}
+
+.tableWrap
+{
+    max-height: 18rem;
+    overflow-y: auto;
+}
+
+.table
+{
+    width:           100%;
+    font-size:       0.875rem;
+    border-collapse: collapse;
+}
+
+.table th
+{
+    position:    sticky;
+    top:         0;
+    padding:     0.5rem 0;
+    font-size:   0.75rem;
+    font-weight: 600;
+    color:       var(--text-secondary);
+    text-align:  left;
+    background:  var(--white);
+}
+
+.table td
+{
+    padding:    0.5rem 0;
+    border-top: 1px solid var(--border);
+}
