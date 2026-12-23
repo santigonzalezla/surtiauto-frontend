@@ -1,0 +1,188 @@
+/* position: relative para que el ::after de cada fila quede recortado dentro del scroll */
+.scroll
+{
+    position:      relative;
+    overflow-x:    auto;
+    padding:       0.25rem 0.5rem;
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-xl);
+}
+
+.table
+{
+    width:           100%;
+    border-collapse: separate;
+    border-spacing:  0;
+}
+
+.table th
+{
+    padding:     0.75rem 0.75rem;
+    font-size:   0.75rem;
+    font-weight: 600;
+    line-height: 1rem;
+    text-align:  left;
+    color:       var(--text-secondary);
+    white-space: nowrap;
+}
+
+.table td
+{
+    padding:     0.625rem 0.75rem;
+    font-size:   0.875rem;
+    line-height: 1.25rem;
+    color:       var(--text-primary);
+    white-space: nowrap;
+    border-top:  1px solid var(--border);
+}
+
+/* La fila entera es clicable: el ::after del enlace del nombre la cubre */
+.row
+{
+    position:   relative;
+    transition: background-color 0.2s ease;
+}
+
+.row:hover td
+{
+    background: var(--bg-section);
+}
+
+.row td:first-child
+{
+    border-top-left-radius:    var(--radius-md);
+    border-bottom-left-radius: var(--radius-md);
+}
+
+.row td:last-child
+{
+    border-top-right-radius:    var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
+
+.product
+{
+    display:     flex;
+    gap:         0.75rem;
+    align-items: center;
+    min-width:   16rem;
+}
+
+.thumb
+{
+    position:      relative;
+    flex-shrink:   0;
+    width:         2.75rem;
+    height:        2.75rem;
+    overflow:      hidden;
+    background:    var(--bg-section);
+    border-radius: var(--radius-sm);
+}
+
+.productText
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.125rem;
+    min-width:      0;
+}
+
+.name
+{
+    max-width:     22rem;
+    overflow:      hidden;
+    font-weight:   600;
+    text-overflow: ellipsis;
+}
+
+.name::after
+{
+    position: absolute;
+    inset:    0;
+    content:  '';
+}
+
+.name:focus-visible
+{
+    outline: none;
+}
+
+.row:has(.name:focus-visible)
+{
+    outline:        3px solid var(--border-accent);
+    outline-offset: -3px;
+    border-radius:  var(--radius-md);
+}
+
+.sku
+{
+    font-family:    var(--font-mono);
+    font-size:      0.6875rem;
+    font-weight:    500;
+    line-height:    0.875rem;
+    letter-spacing: 0.01rem;
+    color:          var(--text-secondary);
+}
+
+.price
+{
+    font-weight: 600;
+}
+
+.tiers
+{
+    display:       inline-flex;
+    padding:       0.1875rem 0.5rem;
+    font-size:     0.75rem;
+    font-weight:   500;
+    line-height:   1rem;
+    background:    var(--bg-accent);
+    border-radius: var(--radius-full);
+}
+
+.muted
+{
+    color: var(--text-secondary);
+}
+
+.stock[data-empty='true']
+{
+    color: var(--text-danger);
+}
+
+.arrow
+{
+    width:      2.5rem;
+    text-align: right;
+    color:      var(--text-secondary);
+}
+
+.arrow svg
+{
+    width:          1.125rem;
+    height:         1.125rem;
+    vertical-align: middle;
+}
+
+@media (max-width: 900px)
+{
+    .optional
+    {
+        display: none;
+    }
+}
+
+@media (max-width: 560px)
+{
+    .product
+    {
+        min-width: 12rem;
+    }
+
+    .name
+    {
+        max-width:   12rem;
+        white-space: normal;
+    }
+}

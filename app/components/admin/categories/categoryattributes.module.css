@@ -1,0 +1,120 @@
+.block
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.5rem;
+}
+
+.chips
+{
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        0.5rem;
+    padding:    0;
+    margin:     0;
+    list-style: none;
+}
+
+/* Chip del Figma: oscuro = filtro en la tienda, blanco = solo ficha técnica */
+.chip
+{
+    display:       inline-flex;
+    gap:           0.25rem;
+    align-items:   center;
+    padding:       0.5rem 1rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    line-height:   1.25rem;
+    color:         var(--text-primary);
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-full);
+    transition:    border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chip[data-filterable='true']
+{
+    color:        var(--text-inverse);
+    background:   var(--bg-inverse);
+    border-color: var(--bg-inverse);
+}
+
+.chip:hover
+{
+    border-color: var(--border-strong);
+}
+
+.chip[aria-pressed='true']
+{
+    box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--bg-accent);
+}
+
+.chip:focus-visible
+{
+    outline:    none;
+    box-shadow: var(--focus-ring);
+}
+
+.chip svg
+{
+    width:  0.875rem;
+    height: 0.875rem;
+}
+
+.hint
+{
+    font-size:   0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.editor
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.875rem;
+    padding:        1rem;
+    margin-top:     0.25rem;
+    background:     var(--gray-50);
+    border:         1px solid var(--border);
+    border-radius:  var(--radius-lg);
+}
+
+.editorTitle
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color:       var(--text-primary);
+}
+
+.row
+{
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap:                   0.75rem;
+}
+
+.editorActions
+{
+    display:         flex;
+    flex-wrap:       wrap;
+    gap:             0.5rem;
+    align-items:     center;
+    justify-content: flex-end;
+}
+
+.delete
+{
+    margin-right: auto;
+    padding:      0.25rem 0;
+    font-size:    0.875rem;
+    font-weight:  600;
+    color:        var(--text-danger);
+}
+
+.delete:hover
+{
+    text-decoration: underline;
+}

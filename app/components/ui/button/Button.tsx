@@ -21,6 +21,7 @@ interface ButtonAsButtonProps extends ButtonBaseProps
 {
     href?:       undefined;
     type?:       'button' | 'submit';
+    form?:       string;   // id del formulario cuando el botón queda fuera de él
     onClick?:    () => void;
     isDisabled?: boolean;
 }
@@ -59,7 +60,7 @@ const Button = (props: ButtonProps) =>
     }
 
     return (
-        <button type={props.type ?? 'button'} onClick={props.onClick} disabled={props.isDisabled} {...sharedProps}>
+        <button type={props.type ?? 'button'} form={props.form} onClick={props.onClick} disabled={props.isDisabled} {...sharedProps}>
             {content}
         </button>
     );

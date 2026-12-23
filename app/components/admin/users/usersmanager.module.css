@@ -1,0 +1,97 @@
+.page
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.5rem;
+    min-width:      0;
+}
+
+.content
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr) 26.25rem;
+    gap:                   1.25rem;
+    align-items:           start;
+}
+
+.column
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.25rem;
+    min-width:      0;
+}
+
+.editor
+{
+    position:          sticky;
+    top:               1.5rem;
+    min-width:         0;
+    scroll-margin-top: 1rem;
+}
+
+.roles
+{
+    display:               grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap:                   0.5rem 1rem;
+    margin:                0;
+    font-size:             0.875rem;
+    line-height:           1.25rem;
+}
+
+.roles dt
+{
+    font-weight: 600;
+    color:       var(--text-primary);
+}
+
+.roles dd
+{
+    margin: 0;
+    color:  var(--text-secondary);
+}
+
+.placeholder,
+.state
+{
+    padding:       3rem 1.5rem;
+    font-size:     0.875rem;
+    text-align:    center;
+    color:         var(--text-secondary);
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-xl);
+}
+
+.placeholder
+{
+    background:   transparent;
+    border-style: dashed;
+}
+
+@media (max-width: 1100px)
+{
+    .content
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editor
+    {
+        position: static;
+    }
+}
+
+@media (max-width: 560px)
+{
+    .roles
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .roles dd + dt
+    {
+        margin-top: 0.5rem;
+    }
+}

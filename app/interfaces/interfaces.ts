@@ -121,6 +121,7 @@ export interface ProductDetail extends ProductCard
     sortOrder:        number;
     categoryId:       string;
     updatedAt:        string;
+    deletedAt:        string | null;
     images:           ProductImage[];
     attributes:       ProductAttribute[];
     fitments:         Fitment[];
@@ -130,6 +131,17 @@ export interface ProductDetail extends ProductCard
 export interface AdminProductCard extends ProductCard
 {
     status: ProductStatus;
+}
+
+// Conteos del panel de productos ("248 productos · 7 sin stock · 12 borradores")
+export interface ProductCatalogSummary
+{
+    total:      number;
+    published:  number;
+    drafts:     number;
+    archived:   number;
+    outOfStock: number;
+    inTrash:    number;
 }
 
 export interface ProductSitemapEntry
@@ -151,6 +163,35 @@ export interface Category
     isActive:     boolean;
     updatedAt:    string;
     productCount: number;
+}
+
+// Usuario del panel (Usuarios): nunca trae el hash de la contraseña ni los datos de bloqueo
+export interface PanelUser
+{
+    id:          string;
+    email:       string;
+    firstName:   string;
+    lastName:    string;
+    role:        UserRole;
+    isActive:    boolean;
+    lastLoginAt: string | null;
+    createdAt:   string;
+    // pending: enlace vigente sin usar · expired: venció y nunca ingresó · null: cuenta activada
+    invitationStatus: 'pending' | 'expired' | null;
+}
+
+// Resultado de invitar o reenviar. inviteUrl llega solo si el correo no salió (envío apagado o falla)
+export interface InvitationDelivery
+{
+    isEmailSent: boolean;
+    sentTo:      string;
+    expiresAt:   string;
+    inviteUrl:   string | null;
+}
+
+export interface CreatedPanelUser extends PanelUser
+{
+    invitation: InvitationDelivery | null;
 }
 
 export interface CategoryAttribute

@@ -54,7 +54,7 @@ export const USER_ROLE_LABELS: Record<UserRole, string> = {
 export const PRODUCT_STATUS_LABELS: Record<ProductStatus, string> = {
     [ProductStatus.DRAFT]:     'Borrador',
     [ProductStatus.PUBLISHED]: 'Publicado',
-    [ProductStatus.ARCHIVED]:  'En papelera',
+    [ProductStatus.ARCHIVED]:  'Archivado',
 };
 
 export const ORDER_STATUS_LABELS: Record<WhatsAppOrderStatus, string> = {
