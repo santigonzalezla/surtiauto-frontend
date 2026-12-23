@@ -1,3 +1,11 @@
 allowBuilds:
   sharp: true
   unrs-resolver: false
+
+# Avisos aceptados de pnpm audit, con su motivo. Revisar cuando @svgr/webpack saque una versión con svgo 4.
+auditConfig:
+  ignoreGhsas:
+    # domutils (CPU excesiva con documentos enormes): solo lo usa SVGR al compilar, sobre nuestros dos SVG.
+    # El arreglo exige domutils 4 (ESM, otro major) y svgo 3 no lo soporta: no hay versión parcheada alcanzable.
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
