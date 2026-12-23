@@ -1,0 +1,26 @@
+/* Botón con aspecto de enlace: dentro de un texto se ve como los enlaces de las páginas legales */
+.button
+{
+    padding:               0;
+    font:                  inherit;
+    font-weight:           600;
+    color:                 var(--text-primary);
+    text-decoration:       underline;
+    text-decoration-color: var(--border-accent);
+    text-underline-offset: 3px;
+    background:            none;
+    border:                none;
+    cursor:                pointer;
+}
+
+.button:hover
+{
+    text-decoration-thickness: 2px;
+}
+
+.button:focus-visible
+{
+    outline:       none;
+    border-radius: 2px;
+    box-shadow:    var(--focus-ring);
+}

@@ -35,6 +35,7 @@ export const SITE_SECTIONS: SiteSection[] = [
         {label: 'Términos y condiciones', href: '/legal/terminos'},
         {label: 'Tratamiento de datos',   href: '/legal/tratamiento-de-datos'},
         {label: 'Derecho de retracto',    href: '/legal/retracto'},
+        {label: 'Política de cookies',    href: '/legal/cookies'},
     ]},
 ];
 

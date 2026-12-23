@@ -1,4 +1,7 @@
+'use client';
+
 import {WhatsApp} from '@/app/components/svg';
+import {trackWhatsAppContact} from '@/lib/analytics/track';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
 import styles from './whatsappfab.module.css';
 
@@ -11,6 +14,7 @@ const WhatsAppFab = ({whatsappNumber}: {whatsappNumber: string}) =>
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escríbenos por WhatsApp"
+        onClick={() => trackWhatsAppContact('boton-flotante')}
     >
         <WhatsApp aria-hidden="true"/>
     </a>

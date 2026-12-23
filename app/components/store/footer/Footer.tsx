@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookiePreferencesButton from '@/app/components/consent/cookiepreferencesbutton/CookiePreferencesButton';
 import Logo from '@/app/components/shared/logo/Logo';
 import {SITE_SECTIONS} from '@/lib/site-links';
 import type {BusinessDetails} from '@/lib/store-settings.util';
@@ -25,6 +26,7 @@ const Footer = ({business}: {business: BusinessDetails}) =>
                             {footerColumn.links.map(footerLink => (
                                 <li key={footerLink.href}><Link href={footerLink.href}>{footerLink.label}</Link></li>
                             ))}
+                            {footerColumn.title === 'Legal' && <li><CookiePreferencesButton className={styles.linkButton}/></li>}
                         </ul>
                     </nav>
                 ))}

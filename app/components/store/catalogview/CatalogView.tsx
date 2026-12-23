@@ -3,6 +3,7 @@ import CatalogFilters from '@/app/components/store/catalogfilters/CatalogFilters
 import CatalogHeader from '@/app/components/store/catalogheader/CatalogHeader';
 import CatalogResults from '@/app/components/store/catalogresults/CatalogResults';
 import ProductRail from '@/app/components/store/productrail/ProductRail';
+import SearchTracker from '@/app/components/store/searchtracker/SearchTracker';
 import Chip from '@/app/components/ui/chip/Chip';
 import type {Category, Paginated, ProductCard, ProductFacets} from '@/app/interfaces/interfaces';
 import {apiGet} from '@/lib/api';
@@ -35,10 +36,14 @@ const CatalogView = async ({category, searchParams}: CatalogViewProps) =>
     const suggestions       = total === 0 ? await apiGet<ProductCard[]>('product/featured', {tags: ['products']}) : null;
     // Al cambiar los filtros la lista se reinicia: la clave cambia con todo menos la página
     const resultsKey        = buildCatalogHref(basePath, {...state, page: 1});
+    const productList       = state.searchTerm
+        ? {listId: 'busqueda', listName: 'Búsqueda'}
+        : {listId: category ? `categoria-${category.slug}` : 'catalogo', listName: category?.name ?? 'Catálogo'};
 
     return (
         <div className={styles.page}>
             <div className={styles.container}>
+                {state.searchTerm && <SearchTracker searchTerm={state.searchTerm} resultCount={total}/>}
                 <nav aria-label="Categorías" className={styles.chips}>
                     <Chip label="Todo" href="/catalogo" isSelected={!category}/>
                     {(categories ?? []).map(categoryItem => (
@@ -61,7 +66,7 @@ const CatalogView = async ({category, searchParams}: CatalogViewProps) =>
                     <CatalogFilters basePath={basePath} categorySlug={category?.slug} state={state} facets={facets} resultCount={total}/>
 
                     {total > 0
-                        ? <CatalogResults key={resultsKey} basePath={basePath} categorySlug={category?.slug} state={state} initialProducts={products} loadedPages={loadedPages} total={total}/>
+                        ? <CatalogResults key={resultsKey} basePath={basePath} productList={productList} categorySlug={category?.slug} state={state} initialProducts={products} loadedPages={loadedPages} total={total}/>
                         : (
                             <div className={styles.emptyColumn}>
                                 <CatalogEmpty

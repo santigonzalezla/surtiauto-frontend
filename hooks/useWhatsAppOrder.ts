@@ -3,6 +3,8 @@
 import {useCallback, useEffect, useRef} from 'react';
 import type {CreatedOrder} from '@/app/interfaces/interfaces';
 import {useCart} from '@/context/CartContext';
+import {readGaClientId} from '@/lib/analytics/analytics.util';
+import {trackWhatsAppCheckout} from '@/lib/analytics/track';
 import {useCartErrorHandler} from '@/hooks/useCartQuote';
 import {useFetch} from '@/hooks/useFetch';
 import {toOrderItems} from '@/lib/cart.util';
@@ -32,7 +34,14 @@ export const useWhatsAppOrder = () =>
 
         const chatWindow   = window.open('', '_blank');
         const trimmedNote  = customerNote?.trim();
-        const createdOrder = await execute({body: {items: toOrderItems(cartItems), ...(trimmedNote && {customerNote: trimmedNote})}});
+        // client_id de GA4 solo si el cliente aceptó la medición (si no, la cookie _ga no existe): con él el
+        // backend envía el purchase cuando el admin confirma la venta
+        const gaClientId   = readGaClientId(document.cookie);
+        const createdOrder = await execute({body: {
+            items: toOrderItems(cartItems),
+            ...(trimmedNote && {customerNote: trimmedNote}),
+            ...(gaClientId && {gaClientId}),
+        }});
 
         if (!createdOrder)
         {
@@ -43,6 +52,7 @@ export const useWhatsAppOrder = () =>
         if (chatWindow) chatWindow.location.href = createdOrder.whatsappUrl;
         else window.location.href = createdOrder.whatsappUrl;
 
+        trackWhatsAppCheckout(cartItems, createdOrder.orderNumber, createdOrder.total);
         clearCart();
         closeDrawer();
         notifyEvent({

@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {ShoppingBag} from 'lucide-react';
 import TierPricing from '@/app/components/product/tierpricing/TierPricing';
 import AnimatedPrice from '@/app/components/ui/animatedprice/AnimatedPrice';
@@ -10,6 +10,7 @@ import {WhatsApp} from '@/app/components/svg';
 import type {ProductCard} from '@/app/interfaces/interfaces';
 import {useCart} from '@/context/CartContext';
 import {useStoreSettings} from '@/context/StoreSettingsContext';
+import {trackViewItem} from '@/lib/analytics/track';
 import {usePriceTier} from '@/hooks/usePriceTier';
 import {formatCOP} from '@/lib/format';
 import {flyToCart} from '@/lib/motion.util';
@@ -32,6 +33,9 @@ const ProductPurchase = ({product}: ProductPurchaseProps) =>
     const {addProduct, openDrawer} = useCart();
     const {whatsapp}               = useStoreSettings();
     const priceTierState           = usePriceTier(product.basePrice, product.priceTiers, quantity);
+
+    // La ficha es un server component: la vista del producto se cuenta desde aquí, una vez por producto
+    useEffect(() => { trackViewItem(product); }, [product]);
 
     const priceTierRanges = buildPriceTierRanges(product.basePrice, product.priceTiers);
     const activeRange     = priceTierRanges[findActiveRangeIndex(priceTierRanges, quantity)];

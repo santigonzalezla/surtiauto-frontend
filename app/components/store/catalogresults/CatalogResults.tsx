@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import {type MouseEvent, useState} from 'react';
+import {type MouseEvent, useEffect, useState} from 'react';
 import ProductCard from '@/app/components/product/productcard/ProductCard';
 import ProductRow from '@/app/components/product/productrow/ProductRow';
 import {NETWORK_API_ERROR, toApiError} from '@/app/interfaces/api-error';
 import type {Paginated, ProductCard as ProductCardData} from '@/app/interfaces/interfaces';
+import {trackSelectItem, trackViewItemList, type ProductList} from '@/lib/analytics/track';
 import {buildCatalogHref, buildProductsApiPath, CATALOG_PAGE_SIZE, type CatalogState} from '@/lib/catalog-query.util';
 import {API_BASE_URL} from '@/lib/constants';
 import {notifyApiError} from '@/lib/notify';
@@ -14,6 +15,7 @@ import styles from './catalogresults.module.css';
 interface CatalogResultsProps
 {
     basePath:        string;
+    productList:     ProductList;   // para analítica: catálogo, una categoría o la búsqueda
     categorySlug?:   string;
     state:           CatalogState;
     initialProducts: ProductCardData[];
@@ -22,7 +24,7 @@ interface CatalogResultsProps
 }
 
 // Grilla o lista con "Cargar más": sin JavaScript el botón es un enlace a la página siguiente
-const CatalogResults = ({basePath, categorySlug, state, initialProducts, loadedPages, total}: CatalogResultsProps) =>
+const CatalogResults = ({basePath, productList, categorySlug, state, initialProducts, loadedPages, total}: CatalogResultsProps) =>
 {
     const [products, setProducts]       = useState(initialProducts);
     const [pagesShown, setPagesShown]   = useState(loadedPages);
@@ -31,6 +33,18 @@ const CatalogResults = ({basePath, categorySlug, state, initialProducts, loadedP
     const hasMore      = products.length < total;
     const nextPageHref = buildCatalogHref(basePath, {...state, page: pagesShown + 1});
     const progress     = total > 0 ? Math.min(100, Math.round((products.length / total) * 100)) : 0;
+
+    // La lista se monta de nuevo al cambiar filtros (key en CatalogView): cada montaje es una vista nueva
+    useEffect(() => { trackViewItemList(initialProducts, productList); }, [initialProducts, productList]);
+
+    // Un solo listener para todas las tarjetas: la tarjeta no necesita saber de analítica
+    const handleProductClick = (clickEvent: MouseEvent<HTMLUListElement>) =>
+    {
+        const productLink = (clickEvent.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/producto/"]');
+        if (!productLink) return;
+        const productIndex = products.findIndex(product => productLink.pathname === `/producto/${product.slug}`);
+        if (productIndex >= 0) trackSelectItem(products[productIndex], productList, productIndex);
+    };
 
     const handleLoadMore = async (clickEvent: MouseEvent<HTMLAnchorElement>) =>
     {
@@ -51,7 +65,9 @@ const CatalogResults = ({basePath, categorySlug, state, initialProducts, loadedP
             const nextProducts = (body as Paginated<ProductCardData>).data;
 
             // Sin duplicados por si el catálogo cambió entre páginas
-            setProducts(shownProducts => [...shownProducts, ...nextProducts.filter(product => !shownProducts.some(shownProduct => shownProduct.id === product.id))]);
+            const newProducts = nextProducts.filter(product => !products.some(shownProduct => shownProduct.id === product.id));
+            setProducts([...products, ...newProducts]);
+            trackViewItemList(newProducts, productList, products.length);
             setPagesShown(nextPage);
             // La URL recuerda cuántas páginas se ven: al volver atrás o recargar se conserva la lista
             window.history.replaceState(null, '', buildCatalogHref(basePath, {...state, page: nextPage}));
@@ -70,12 +86,12 @@ const CatalogResults = ({basePath, categorySlug, state, initialProducts, loadedP
         <div className={styles.results}>
             {state.view === 'list'
                 ? (
-                    <ul className={styles.list}>
+                    <ul className={styles.list} onClickCapture={handleProductClick}>
                         {products.map((product, productIndex) => <li key={product.id}><ProductRow product={product} isPreload={productIndex === 0}/></li>)}
                     </ul>
                 )
                 : (
-                    <ul className={styles.grid}>
+                    <ul className={styles.grid} onClickCapture={handleProductClick}>
                         {products.map((product, productIndex) => <li key={product.id}><ProductCard product={product} isPreload={productIndex === 0}/></li>)}
                     </ul>
                 )}

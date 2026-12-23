@@ -2,6 +2,7 @@
 
 import {createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode} from 'react';
 import type {ProductCard} from '@/app/interfaces/interfaces';
+import {trackAddToCart, trackCartQuantityChange, trackViewCart} from '@/lib/analytics/track';
 import {CART_STORAGE_KEY} from '@/lib/constants';
 import {createLocalStore} from '@/lib/localStore';
 import {addCartItem, countCartUnits, estimateCartTotal, removeCartItem, toCartItem, updateCartItemQuantity, type CartItem} from '@/lib/cart.util';
@@ -33,17 +34,37 @@ export function CartProvider({children}: {children: ReactNode})
 
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
+    // Cada acción manda su evento de analítica (lib/analytics/track.ts) con la cantidad que de verdad cambió
     const addProduct = useCallback((product: ProductCard, quantity: number) =>
-        cartStore.set(addCartItem(cartStore.getSnapshot(), toCartItem(product, quantity))), []);
+    {
+        const newItem = toCartItem(product, quantity);
+        cartStore.set(addCartItem(cartStore.getSnapshot(), newItem));
+        trackAddToCart(product, newItem.quantity);
+    }, []);
 
     const updateQuantity = useCallback((productId: string, quantity: number) =>
-        cartStore.set(updateCartItemQuantity(cartStore.getSnapshot(), productId, quantity)), []);
+    {
+        const previousItems = cartStore.getSnapshot();
+        const nextItems     = updateCartItemQuantity(previousItems, productId, quantity);
+        const previousItem  = previousItems.find(cartItem => cartItem.productId === productId);
+        const nextItem      = nextItems.find(cartItem => cartItem.productId === productId);
+        cartStore.set(nextItems);
+        if (previousItem && nextItem) trackCartQuantityChange(previousItem, nextItem.quantity);
+    }, []);
 
     const removeProduct = useCallback((productId: string) =>
-        cartStore.set(removeCartItem(cartStore.getSnapshot(), productId)), []);
+    {
+        const removedItem = cartStore.getSnapshot().find(cartItem => cartItem.productId === productId);
+        cartStore.set(removeCartItem(cartStore.getSnapshot(), productId));
+        if (removedItem) trackCartQuantityChange(removedItem, 0);
+    }, []);
 
     const clearCart   = useCallback(() => cartStore.clear(), []);
-    const openDrawer  = useCallback(() => setIsDrawerOpen(true), []);
+    const openDrawer  = useCallback(() =>
+    {
+        setIsDrawerOpen(true);
+        trackViewCart(cartStore.getSnapshot());
+    }, []);
     const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
     const cartSummary = useMemo(() => ({

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {ArrowUpRight, ShoppingCart} from 'lucide-react';
 import CartLine from '@/app/components/cart/cartline/CartLine';
 import CartNudge from '@/app/components/cart/cartnudge/CartNudge';
@@ -10,6 +10,7 @@ import Button from '@/app/components/ui/button/Button';
 import {useCartView} from '@/hooks/useCartView';
 import {useWhatsAppOrder} from '@/hooks/useWhatsAppOrder';
 import {useAfterHoursNotice, useStoreSettings} from '@/context/StoreSettingsContext';
+import {trackViewCart} from '@/lib/analytics/track';
 import {buildOrderItemsText} from '@/lib/cart.util';
 import {fillOrderTemplate} from '@/lib/store-settings.util';
 import {formatCOP} from '@/lib/format';
@@ -25,6 +26,15 @@ const CartPageView = () =>
     const {whatsapp}                      = useStoreSettings();
     const afterHoursNotice                = useAfterHoursNotice();
     const [customerNote, setCustomerNote] = useState('');
+    const hasTrackedViewRef               = useRef(false);
+
+    // view_cart una vez, cuando ya se leyó el carrito guardado
+    useEffect(() =>
+    {
+        if (!isHydrated || hasTrackedViewRef.current) return;
+        hasTrackedViewRef.current = true;
+        trackViewCart(cartLineViews.map(cartLineView => cartLineView.cartItem));
+    }, [isHydrated, cartLineViews]);
 
     // Antes de leer localStorage no se sabe si hay productos: no se muestra "vacío" de mentiras
     if (!isHydrated) return <div className={styles.loading} aria-busy="true"/>;
