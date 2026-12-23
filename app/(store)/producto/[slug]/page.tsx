@@ -18,6 +18,8 @@ import {calculateDiscountPercent, findBestTier} from '@/lib/price-tier.util';
 import {buildSpecRows} from '@/lib/product-detail.util';
 import {buildBreadcrumbJsonLd, buildProductJsonLd} from '@/lib/seo/jsonld';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
+import {fillHelpTemplate} from '@/lib/store-settings.util';
 import styles from './page.module.css';
 
 interface ProductPageProps
@@ -107,7 +109,8 @@ export default async function ProductPage({params}: ProductPageProps)
     const bestTier        = findBestTier(product.priceTiers);
     const discountPercent = bestTier ? calculateDiscountPercent(product.basePrice, bestTier.unitPrice) : 0;
     const images          = product.images.length > 0 ? product.images : product.mainImage ? [product.mainImage] : [];
-    const helpMessage     = `Hola, quiero saber si ${product.name} (${product.sku}) le sirve a mi carro. Mi placa es: `;
+    const {whatsapp}      = await getStoreSettings();
+    const helpMessage     = fillHelpTemplate(whatsapp.helpTemplate, `${product.name} (${product.sku})`);
 
     const detailPanels: DetailPanel[] = [
         ...(specRows.length > 0 ? [{id: 'especificaciones', label: 'Especificaciones', content: <ProductSpecs specRows={specRows}/>}] : []),
@@ -176,7 +179,7 @@ export default async function ProductPage({params}: ProductPageProps)
 
                             <ProductPurchase product={product}/>
 
-                            <a href={buildWhatsAppLink(helpMessage)} target="_blank" rel="noopener noreferrer" className={styles.help}>
+                            <a href={buildWhatsAppLink(whatsapp.number, helpMessage)} target="_blank" rel="noopener noreferrer" className={styles.help}>
                                 <WhatsApp aria-hidden="true" className={styles.helpIcon}/>
                                 <span className={styles.helpText}>¿No sabes si le sirve a tu carro? Escríbenos con tu placa.</span>
                                 <span className={styles.helpAction}>Preguntar <ArrowUpRight aria-hidden="true"/></span>

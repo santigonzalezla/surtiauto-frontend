@@ -9,6 +9,7 @@ import CartSummary from '@/app/components/cart/cartsummary/CartSummary';
 import {useCart} from '@/context/CartContext';
 import {useCartView} from '@/hooks/useCartView';
 import {useWhatsAppOrder} from '@/hooks/useWhatsAppOrder';
+import {useAfterHoursNotice} from '@/context/StoreSettingsContext';
 import styles from './cartdrawer.module.css';
 
 // Carrito lateral (Figma Cart Drawer; en móvil, hoja inferior Cart Sheet Mobile).
@@ -19,6 +20,7 @@ const CartDrawer = () =>
     const dialogRef = useRef<HTMLDialogElement>(null);
     const {cartLineViews, summary, nudge, isQuoting} = useCartView(isDrawerOpen);
     const {submitOrder, isSubmitting} = useWhatsAppOrder();
+    const afterHoursNotice           = useAfterHoursNotice();
 
     useEffect(() =>
     {
@@ -77,6 +79,7 @@ const CartDrawer = () =>
                                     isSubmitting={isSubmitting}
                                     onOrder={() => void submitOrder()}
                                     fullCartLink={{href: '/carrito', onClick: closeDrawer}}
+                                    afterHoursNotice={afterHoursNotice}
                                     isCompact
                                 />
                             </footer>

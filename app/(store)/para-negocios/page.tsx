@@ -3,6 +3,7 @@ import {WhatsApp} from '@/app/components/svg';
 import Button from '@/app/components/ui/button/Button';
 import {buildPageMetadata} from '@/lib/seo/metadata';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
 
 const PATH = '/para-negocios';
 
@@ -19,8 +20,10 @@ const EXAMPLE_TIERS = [
     {range: '12 o más unidades', unitPrice: '$ 269.000', saving: '16 %'},
 ];
 
-export default function BusinessPage()
+export default async function BusinessPage()
 {
+    const {whatsapp} = await getStoreSettings();
+
     return (
         <ContentPage path={PATH} title="Para negocios" lead="Si tienes un taller, un lavadero, una tienda o una flota, compras a precio mayorista desde 4 unidades del mismo producto, sin trámites ni mínimos de compra.">
             <h2>Así funcionan las escalas</h2>
@@ -49,7 +52,7 @@ export default function BusinessPage()
             <p>Envíanos la lista de productos y cantidades, o una foto de tu pedido habitual, y te respondemos con precios y tiempos de entrega.</p>
             <div>
                 <Button
-                    href={buildWhatsAppLink('Hola, tengo un negocio y quiero cotizar un pedido al por mayor.')}
+                    href={buildWhatsAppLink(whatsapp.number, 'Hola, tengo un negocio y quiero cotizar un pedido al por mayor.')}
                     isExternal
                     size="large"
                     icon={<WhatsApp/>}

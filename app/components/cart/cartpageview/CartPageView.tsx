@@ -9,7 +9,9 @@ import CartSummary from '@/app/components/cart/cartsummary/CartSummary';
 import Button from '@/app/components/ui/button/Button';
 import {useCartView} from '@/hooks/useCartView';
 import {useWhatsAppOrder} from '@/hooks/useWhatsAppOrder';
-import {buildOrderPreview} from '@/lib/cart.util';
+import {useAfterHoursNotice, useStoreSettings} from '@/context/StoreSettingsContext';
+import {buildOrderItemsText} from '@/lib/cart.util';
+import {fillOrderTemplate} from '@/lib/store-settings.util';
 import {formatCOP} from '@/lib/format';
 import styles from './cartpageview.module.css';
 
@@ -19,7 +21,9 @@ const NOTE_MAX_LENGTH = 300;
 const CartPageView = () =>
 {
     const {cartLineViews, summary, nudge, isQuoting, isHydrated} = useCartView(true);
-    const {submitOrder, isSubmitting} = useWhatsAppOrder();
+    const {submitOrder, isSubmitting}     = useWhatsAppOrder();
+    const {whatsapp}                      = useStoreSettings();
+    const afterHoursNotice                = useAfterHoursNotice();
     const [customerNote, setCustomerNote] = useState('');
 
     // Antes de leer localStorage no se sabe si hay productos: no se muestra "vacío" de mentiras
@@ -85,7 +89,8 @@ const CartPageView = () =>
                     isBusy={isQuoting}
                     isSubmitting={isSubmitting}
                     onOrder={() => void submitOrder(customerNote)}
-                    orderPreview={buildOrderPreview(cartLineViews, summary.total, formatCOP) + (customerNote.trim() ? `\nNota: ${customerNote.trim()}` : '')}
+                    orderPreview={fillOrderTemplate(whatsapp.orderTemplate, {itemsText: buildOrderItemsText(cartLineViews, formatCOP), totalText: formatCOP(summary.total), note: customerNote.trim()})}
+                    afterHoursNotice={afterHoursNotice}
                 />
             </aside>
         </div>

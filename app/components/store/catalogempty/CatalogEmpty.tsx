@@ -2,6 +2,7 @@ import {ListFilter, Search, Truck} from 'lucide-react';
 import Button from '@/app/components/ui/button/Button';
 import {WhatsApp} from '@/app/components/svg';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
 import styles from './catalogempty.module.css';
 
 interface CatalogEmptyProps
@@ -34,8 +35,9 @@ const buildAskMessage = (searchTerm: string | undefined, categoryName: string | 
     return 'Hola, busco un producto que no encuentro en la tienda.';
 };
 
-const CatalogEmpty = ({categoryName, searchTerm, activeFilterCount, clearFiltersHref}: CatalogEmptyProps) =>
+const CatalogEmpty = async ({categoryName, searchTerm, activeFilterCount, clearFiltersHref}: CatalogEmptyProps) =>
 {
+    const {whatsapp} = await getStoreSettings();
     const hasFilters = activeFilterCount > 0;
     const askMessage = buildAskMessage(searchTerm, categoryName);
 
@@ -73,7 +75,7 @@ const CatalogEmpty = ({categoryName, searchTerm, activeFilterCount, clearFilters
             </ul>
 
             <div className={styles.actions}>
-                <Button variant="whatsapp" size="large" href={buildWhatsAppLink(askMessage)} isExternal icon={<WhatsApp/>}>Pregúntanos por WhatsApp</Button>
+                <Button variant="whatsapp" size="large" href={buildWhatsAppLink(whatsapp.number, askMessage)} isExternal icon={<WhatsApp/>}>Pregúntanos por WhatsApp</Button>
                 <Button variant="secondary" size="large" href={hasFilters ? clearFiltersHref : '/catalogo'}>
                     {hasFilters ? 'Quitar los filtros' : 'Ver todo el catálogo'}
                 </Button>

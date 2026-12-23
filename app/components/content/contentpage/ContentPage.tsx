@@ -7,6 +7,7 @@ import Button from '@/app/components/ui/button/Button';
 import {buildBreadcrumbJsonLd} from '@/lib/seo/jsonld';
 import {findSectionByPath} from '@/lib/site-links';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
 import styles from './contentpage.module.css';
 
 interface ContentPageProps
@@ -20,8 +21,9 @@ interface ContentPageProps
 
 // Plantilla de ayuda, empresa y legales: migas, menú de la sección, texto y salida a WhatsApp.
 // Todo en el servidor: es contenido que deben leer los buscadores y los asistentes de IA.
-const ContentPage = ({path, title, lead, updatedAt, children}: ContentPageProps) =>
+const ContentPage = async ({path, title, lead, updatedAt, children}: ContentPageProps) =>
 {
+    const {whatsapp} = await getStoreSettings();
     const siteSection     = findSectionByPath(path);
     const breadcrumbItems: BreadcrumbItem[] = [{label: 'Inicio', href: '/'}, {label: title}];
 
@@ -61,7 +63,7 @@ const ContentPage = ({path, title, lead, updatedAt, children}: ContentPageProps)
                     <h2 id="content-help-title" className={styles.helpTitle}>¿Te quedó alguna duda?</h2>
                     <p className={styles.helpText}>Un asesor te responde por WhatsApp en horario de atención.</p>
                     <Button
-                        href={buildWhatsAppLink(`Hola, tengo una pregunta sobre "${title}".`)}
+                        href={buildWhatsAppLink(whatsapp.number, `Hola, tengo una pregunta sobre "${title}".`)}
                         isExternal
                         variant="dark"
                         icon={<WhatsApp/>}

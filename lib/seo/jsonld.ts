@@ -1,7 +1,8 @@
 import type {BreadcrumbItem} from '@/app/components/store/breadcrumbs/Breadcrumbs';
-import type {ProductDetail, PublicSettings} from '@/app/interfaces/interfaces';
-import {SITE_DESCRIPTION, SITE_NAME, SITE_URL, WHATSAPP_NUMBER} from '@/lib/constants';
+import type {ProductDetail} from '@/app/interfaces/interfaces';
+import {SITE_DESCRIPTION, SITE_NAME, SITE_URL} from '@/lib/constants';
 import {formatFitment} from '@/lib/product-detail.util';
+import {isPendingValue, type StoreSettings} from '@/lib/store-settings.util';
 
 const MAX_FITMENTS_IN_JSONLD = 20;
 
@@ -67,12 +68,11 @@ export const buildBreadcrumbJsonLd = (breadcrumbItems: BreadcrumbItem[], current
 
 const RETURN_WINDOW_DAYS = 5;   // derecho de retracto, Ley 1480 de 2011
 
-export const buildOrganizationJsonLd = (settings: PublicSettings | null) =>
+export const buildOrganizationJsonLd = ({business, socialLinks: socialLinkSettings, whatsapp}: StoreSettings) =>
 {
-    const storeInfo   = settings?.storeInfo;
-    const socialLinks = Object.values(settings?.socialLinks ?? {}).filter((socialLink): socialLink is string => Boolean(socialLink));
-    // Con dirección es una tienda física (AutoPartsStore); si no, una organización que vende en línea
-    const hasStore    = Boolean(storeInfo?.address);
+    const socialLinks = Object.values(socialLinkSettings).filter((socialLink): socialLink is string => Boolean(socialLink));
+    // Con dirección (ya entregada por el cliente) es una tienda física (AutoPartsStore); si no, una organización que vende en línea
+    const hasStore    = !isPendingValue(business.address);
 
     return {
         '@context': 'https://schema.org',
@@ -82,12 +82,12 @@ export const buildOrganizationJsonLd = (settings: PublicSettings | null) =>
         url:        toAbsoluteUrl('/'),
         logo:       toAbsoluteUrl('/icon.svg'),
         description: SITE_DESCRIPTION,
-        telephone:  `+${WHATSAPP_NUMBER}`,
+        telephone:  `+${whatsapp.number}`,
         ...(socialLinks.length > 0 && {sameAs: socialLinks}),
         ...(hasStore && {
-            address: {'@type': 'PostalAddress', streetAddress: storeInfo?.address, addressLocality: storeInfo?.city, addressCountry: 'CO'},
+            address: {'@type': 'PostalAddress', streetAddress: business.address, addressLocality: business.city, addressCountry: 'CO'},
         }),
-        contactPoint: {'@type': 'ContactPoint', contactType: 'sales', telephone: `+${WHATSAPP_NUMBER}`, areaServed: 'CO', availableLanguage: 'es'},
+        contactPoint: {'@type': 'ContactPoint', contactType: 'sales', telephone: `+${whatsapp.number}`, areaServed: 'CO', availableLanguage: 'es'},
         hasMerchantReturnPolicy: {
             '@type':              'MerchantReturnPolicy',
             applicableCountry:    'CO',

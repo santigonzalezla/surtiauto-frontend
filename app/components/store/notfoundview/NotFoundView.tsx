@@ -5,12 +5,14 @@ import {WhatsApp} from '@/app/components/svg';
 import type {Category} from '@/app/interfaces/interfaces';
 import {apiGet} from '@/lib/api';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
 import styles from './notfoundview.module.css';
 
 // 404 útil (skill frontend-seo): nunca un callejón sin salida. El buscador ya está en el encabezado;
 // aquí van las categorías y el WhatsApp, que es por donde compra la mayoría.
 const NotFoundView = async () =>
 {
+    const {whatsapp} = await getStoreSettings();
     const categories = await apiGet<Category[]>('category', {tags: ['categories']});
 
     return (
@@ -24,7 +26,7 @@ const NotFoundView = async () =>
 
             <div className={styles.actions}>
                 <Button href="/catalogo" size="large">Ver el catálogo</Button>
-                <Button variant="whatsapp" size="large" href={buildWhatsAppLink('Hola, estoy buscando un producto y no lo encontré en la tienda.')} isExternal icon={<WhatsApp/>}>
+                <Button variant="whatsapp" size="large" href={buildWhatsAppLink(whatsapp.number, 'Hola, estoy buscando un producto y no lo encontré en la tienda.')} isExternal icon={<WhatsApp/>}>
                     Escríbenos por WhatsApp
                 </Button>
             </div>

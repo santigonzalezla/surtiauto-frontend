@@ -1,0 +1,153 @@
+.page
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.5rem;
+    min-width:      0;
+}
+
+.state
+{
+    padding:   3rem 0;
+    color:     var(--text-secondary);
+    font-size: 0.9375rem;
+}
+
+/* Dos columnas como el Figma: WhatsApp y datos a la izquierda; avisos, redes y equipo a la derecha */
+.content
+{
+    display:               grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap:                   1.25rem;
+    align-items:           start;
+}
+
+.column
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1.25rem;
+    min-width:      0;
+}
+
+.fields
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            1rem;
+}
+
+.row
+{
+    display:               grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap:                   0.75rem;
+}
+
+.fieldset
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.75rem;
+    padding:        0;
+    margin:         0;
+    border:         none;
+}
+
+.label
+{
+    margin-bottom: 0.125rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    line-height:   1.25rem;
+    color:         var(--text-primary);
+}
+
+.hint,
+.error
+{
+    font-size:   0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.error
+{
+    color: var(--text-danger);
+}
+
+/* ─── DÍAS DE ATENCIÓN ───────────────────────────────────────────────────── */
+
+.days
+{
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       0.5rem;
+}
+
+.day
+{
+    min-width:     3.25rem;
+    min-height:    2.75rem;
+    padding:       0 0.75rem;
+    font-size:     0.875rem;
+    font-weight:   600;
+    color:         var(--text-primary);
+    background:    var(--white);
+    border:        1px solid var(--border);
+    border-radius: var(--radius-full);
+    transition:    background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.day:hover
+{
+    border-color: var(--text-primary);
+}
+
+.day[aria-pressed='true']
+{
+    color:        var(--text-inverse);
+    background:   var(--bg-inverse);
+    border-color: var(--bg-inverse);
+}
+
+.day:focus-visible
+{
+    outline:    none;
+    box-shadow: var(--focus-ring);
+}
+
+.whatsappBadge
+{
+    display:         inline-flex;
+    align-items:     center;
+    justify-content: center;
+    width:           2.25rem;
+    height:          2.25rem;
+    color:           var(--white);
+    background:      var(--whatsapp);
+    border-radius:   var(--radius-full);
+}
+
+.whatsappBadge svg
+{
+    width:  1.125rem;
+    height: 1.125rem;
+}
+
+@media (max-width: 1100px)
+{
+    .content
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px)
+{
+    .row
+    {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

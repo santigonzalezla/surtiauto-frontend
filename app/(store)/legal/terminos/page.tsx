@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import ContentPage from '@/app/components/content/contentpage/ContentPage';
-import {BUSINESS_INFO, LEGAL_UPDATED_AT} from '@/lib/business-info';
+import {LEGAL_UPDATED_AT} from '@/lib/business-info';
 import {SITE_URL} from '@/lib/constants';
 import {buildPageMetadata} from '@/lib/seo/metadata';
+import {getStoreSettings} from '@/lib/store-settings';
 
 const PATH = '/legal/terminos';
 
@@ -13,12 +14,14 @@ export const metadata = buildPageMetadata(
 );
 
 // Borrador: lo valida el abogado del cliente antes de publicar
-export default function TermsPage()
+export default async function TermsPage()
 {
+    const {business} = await getStoreSettings();
+
     return (
         <ContentPage path={PATH} title="Términos y condiciones" lead="Estas condiciones aplican a las compras que haces en esta tienda. Al enviar un pedido, aceptas lo que se describe aquí." updatedAt={LEGAL_UPDATED_AT}>
             <h2>1. Quién vende</h2>
-            <p>La tienda {SITE_URL.replace(/^https?:\/\//, '')} es operada por <strong>{BUSINESS_INFO.legalName}</strong>, NIT {BUSINESS_INFO.taxId}, con domicilio en {BUSINESS_INFO.address}, {BUSINESS_INFO.city}. Correo de atención: {BUSINESS_INFO.email}.</p>
+            <p>La tienda {SITE_URL.replace(/^https?:\/\//, '')} es operada por <strong>{business.legalName}</strong>, NIT {business.taxId}, con domicilio en {business.address}, {business.city}. Correo de atención: {business.email}.</p>
 
             <h2>2. Productos y precios</h2>
             <ul>
@@ -48,10 +51,10 @@ export default function TermsPage()
             <p>Tratamos tus datos según nuestra <Link href="/legal/tratamiento-de-datos">Política de tratamiento de datos</Link>.</p>
 
             <h2>8. Propiedad intelectual</h2>
-            <p>Los textos, fotos, logos y diseño de la tienda son de {BUSINESS_INFO.legalName} o de sus proveedores y no se pueden usar sin autorización.</p>
+            <p>Los textos, fotos, logos y diseño de la tienda son de {business.legalName} o de sus proveedores y no se pueden usar sin autorización.</p>
 
             <h2>9. Peticiones, quejas y reclamos</h2>
-            <p>Escríbenos por WhatsApp o a {BUSINESS_INFO.email}. Si no quedas conforme con la respuesta, puedes acudir a la Superintendencia de Industria y Comercio.</p>
+            <p>Escríbenos por WhatsApp o a {business.email}. Si no quedas conforme con la respuesta, puedes acudir a la Superintendencia de Industria y Comercio.</p>
 
             <h2>10. Ley aplicable</h2>
             <p>Estas condiciones se rigen por las leyes de Colombia, en especial la Ley 1480 de 2011 (Estatuto del Consumidor) y la Ley 527 de 1999 (comercio electrónico).</p>

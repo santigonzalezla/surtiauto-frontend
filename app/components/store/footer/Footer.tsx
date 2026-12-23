@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import Logo from '@/app/components/shared/logo/Logo';
-import {BUSINESS_INFO} from '@/lib/business-info';
 import {SITE_SECTIONS} from '@/lib/site-links';
+import type {BusinessDetails} from '@/lib/store-settings.util';
 import styles from './footer.module.css';
 
 // Fuera del render: React Compiler exige componentes puros (Date cambia en cada llamada)
 const CURRENT_YEAR = new Date().getFullYear();
 
-const Footer = () =>
+const Footer = ({business}: {business: BusinessDetails}) =>
 (
     <footer className={styles.footer}>
         <div className={styles.inner}>
@@ -31,7 +31,7 @@ const Footer = () =>
             </div>
             <hr className={styles.divider}/>
             <div className={styles.bottom}>
-                <p>© {CURRENT_YEAR} {BUSINESS_INFO.legalName} · NIT {BUSINESS_INFO.taxId}</p>
+                <p>© {CURRENT_YEAR} {business.legalName} · NIT {business.taxId}</p>
                 <p>Pedidos por WhatsApp · Pagos en línea muy pronto</p>
             </div>
         </div>

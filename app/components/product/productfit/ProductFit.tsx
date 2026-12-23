@@ -3,6 +3,7 @@ import {WhatsApp} from '@/app/components/svg';
 import type {Fitment} from '@/app/interfaces/interfaces';
 import {countFitmentModels, formatFitment} from '@/lib/product-detail.util';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
 import styles from './productfit.module.css';
 
 interface ProductFitProps
@@ -16,8 +17,9 @@ const MAX_VISIBLE_FITMENTS = 12;
 
 // "¿Le sirve a mi carro?" (Figma Compatibilidad). Con compatibilidad cargada la lista los carros;
 // sin ella igual ofrece confirmar por WhatsApp, que es como compra la mayoría.
-const ProductFit = ({fitments, productName, sku}: ProductFitProps) =>
+const ProductFit = async ({fitments, productName, sku}: ProductFitProps) =>
 {
+    const {whatsapp} = await getStoreSettings();
     const modelCount      = countFitmentModels(fitments);
     const visibleFitments = fitments.slice(0, MAX_VISIBLE_FITMENTS);
     const hiddenCount     = fitments.length - visibleFitments.length;
@@ -46,7 +48,7 @@ const ProductFit = ({fitments, productName, sku}: ProductFitProps) =>
                 {modelCount > 0 ? 'Si no ves tu carro, mándanos' : 'Mándanos'} la placa o una foto de la pieza que vas a cambiar y te confirmamos en minutos.
             </p>
 
-            <Button variant="secondary" size="large" href={buildWhatsAppLink(confirmMessage)} isExternal icon={<WhatsApp/>} isFullWidth className={styles.button}>
+            <Button variant="secondary" size="large" href={buildWhatsAppLink(whatsapp.number, confirmMessage)} isExternal icon={<WhatsApp/>} isFullWidth className={styles.button}>
                 Confirmar compatibilidad
             </Button>
         </aside>

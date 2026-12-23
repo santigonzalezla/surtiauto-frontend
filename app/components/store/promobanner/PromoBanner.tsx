@@ -5,17 +5,27 @@ import {WhatsApp} from '@/app/components/svg';
 import type {Section} from '@/app/interfaces/interfaces';
 import {readLinkSetting, readTextSetting, type SectionLink} from '@/lib/home-sections.util';
 import {buildWhatsAppLink} from '@/lib/whatsapp.util';
+import {getStoreSettings} from '@/lib/store-settings';
 import styles from './promobanner.module.css';
 
 // Un enlace con href 'whatsapp' abre el chat de ventas con el título del banner ya escrito
-const BannerButton = ({link, variant, bannerTitle}: {link: SectionLink; variant: 'primary' | 'secondary'; bannerTitle: string}) =>
+interface BannerButtonProps
+{
+    link:           SectionLink;
+    variant:        'primary' | 'secondary';
+    bannerTitle:    string;
+    whatsappNumber: string;
+}
+
+const BannerButton = ({link, variant, bannerTitle, whatsappNumber}: BannerButtonProps) =>
     link.href === 'whatsapp'
-        ? <Button href={buildWhatsAppLink(`Hola, vi "${bannerTitle}" en la tienda y quiero más información.`)} isExternal variant={variant} size="large" icon={<WhatsApp/>}>{link.label}</Button>
+        ? <Button href={buildWhatsAppLink(whatsappNumber, `Hola, vi "${bannerTitle}" en la tienda y quiero más información.`)} isExternal variant={variant} size="large" icon={<WhatsApp/>}>{link.label}</Button>
         : <Button href={link.href} variant={variant} size="large">{link.label}</Button>;
 
 // Banner promocional (Figma 39:3339). Ajustes: badge, imageUrl, primaryCta y secondaryCta ({label, href}).
-const PromoBanner = ({section}: {section: Section}) =>
+const PromoBanner = async ({section}: {section: Section}) =>
 {
+    const {whatsapp} = await getStoreSettings();
     const titleId      = `section-${section.id}`;
     const badge        = readTextSetting(section, 'badge');
     const imageUrl     = readTextSetting(section, 'imageUrl') ?? section.products[0]?.mainImage?.url;
@@ -31,8 +41,8 @@ const PromoBanner = ({section}: {section: Section}) =>
                     {section.subtitle && <p className={styles.text}>{section.subtitle}</p>}
                     {(primaryCta || secondaryCta) && (
                         <div className={styles.actions}>
-                            {primaryCta && <BannerButton link={primaryCta} variant="primary" bannerTitle={section.title}/>}
-                            {secondaryCta && <BannerButton link={secondaryCta} variant="secondary" bannerTitle={section.title}/>}
+                            {primaryCta && <BannerButton link={primaryCta} variant="primary" bannerTitle={section.title} whatsappNumber={whatsapp.number}/>}
+                            {secondaryCta && <BannerButton link={secondaryCta} variant="secondary" bannerTitle={section.title} whatsappNumber={whatsapp.number}/>}
                         </div>
                     )}
                 </div>

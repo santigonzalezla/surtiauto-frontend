@@ -94,6 +94,27 @@
     height: 16px;
 }
 
+.afterHours
+{
+    display:       flex;
+    gap:           0.5rem;
+    align-items:   flex-start;
+    padding:       0.625rem 0.875rem;
+    font-size:     0.8125rem;
+    line-height:   1.25rem;
+    color:         var(--text-primary);
+    background:    var(--bg-section);
+    border-radius: var(--radius-sm);
+}
+
+.afterHours svg
+{
+    flex-shrink: 0;
+    width:       1rem;
+    height:      1rem;
+    margin-top:  0.125rem;
+}
+
 .preview
 {
     display:        flex;

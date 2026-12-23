@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ContentPage from '@/app/components/content/contentpage/ContentPage';
-import {BUSINESS_INFO} from '@/lib/business-info';
 import {buildPageMetadata} from '@/lib/seo/metadata';
+import {getStoreSettings} from '@/lib/store-settings';
 
 const PATH = '/ayuda/garantias';
 
@@ -11,8 +11,10 @@ export const metadata = buildPageMetadata(
     PATH,
 );
 
-export default function WarrantyPage()
+export default async function WarrantyPage()
 {
+    const {business} = await getStoreSettings();
+
     return (
         <ContentPage path={PATH} title="Cambios y garantías" lead="Todos los productos tienen la garantía legal de calidad, idoneidad y seguridad del Estatuto del Consumidor (Ley 1480 de 2011).">
             <h2>Cuánto dura la garantía</h2>
@@ -31,7 +33,7 @@ export default function WarrantyPage()
 
             <h2>Cómo pedir la garantía</h2>
             <ol className="steps">
-                <li><strong>Escríbenos</strong> por WhatsApp o a {BUSINESS_INFO.email} con tu número de pedido o factura.</li>
+                <li><strong>Escríbenos</strong> por WhatsApp o a {business.email} con tu número de pedido o factura.</li>
                 <li><strong>Cuéntanos qué pasa</strong> y envía fotos o un video corto de la falla.</li>
                 <li><strong>Revisamos el caso</strong> y te respondemos en máximo 15 días hábiles con la solución.</li>
             </ol>

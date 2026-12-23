@@ -3,10 +3,10 @@ import {buildWhatsAppLink} from '@/lib/whatsapp.util';
 import styles from './whatsappfab.module.css';
 
 // Botón flotante fijo: el canal de ayuda siempre a mano
-const WhatsAppFab = () =>
+const WhatsAppFab = ({whatsappNumber}: {whatsappNumber: string}) =>
 (
     <a
-        href={buildWhatsAppLink('Hola, necesito ayuda con un repuesto.')}
+        href={buildWhatsAppLink(whatsappNumber, 'Hola, necesito ayuda con un repuesto.')}
         className={styles.fab}
         target="_blank"
         rel="noopener noreferrer"

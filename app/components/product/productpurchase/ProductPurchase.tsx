@@ -9,6 +9,7 @@ import QuantityStepper from '@/app/components/ui/quantitystepper/QuantityStepper
 import {WhatsApp} from '@/app/components/svg';
 import type {ProductCard} from '@/app/interfaces/interfaces';
 import {useCart} from '@/context/CartContext';
+import {useStoreSettings} from '@/context/StoreSettingsContext';
 import {usePriceTier} from '@/hooks/usePriceTier';
 import {formatCOP} from '@/lib/format';
 import {flyToCart} from '@/lib/motion.util';
@@ -29,6 +30,7 @@ const ProductPurchase = ({product}: ProductPurchaseProps) =>
 {
     const [quantity, setQuantity]  = useState(1);
     const {addProduct, openDrawer} = useCart();
+    const {whatsapp}               = useStoreSettings();
     const priceTierState           = usePriceTier(product.basePrice, product.priceTiers, quantity);
 
     const priceTierRanges = buildPriceTierRanges(product.basePrice, product.priceTiers);
@@ -88,7 +90,7 @@ const ProductPurchase = ({product}: ProductPurchaseProps) =>
                 : (
                     <div className={styles.soldOut}>
                         <p>Agotado por ahora. Escríbenos y te avisamos cuando llegue o te lo conseguimos.</p>
-                        <Button variant="whatsapp" size="large" href={buildWhatsAppLink(`Hola, me interesa ${product.name} (${product.sku}), que aparece agotado. ¿Cuándo llega?`)} isExternal icon={<WhatsApp/>} isFullWidth>
+                        <Button variant="whatsapp" size="large" href={buildWhatsAppLink(whatsapp.number, `Hola, me interesa ${product.name} (${product.sku}), que aparece agotado. ¿Cuándo llega?`)} isExternal icon={<WhatsApp/>} isFullWidth>
                             Avísame cuando llegue
                         </Button>
                     </div>

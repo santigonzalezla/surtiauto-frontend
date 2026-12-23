@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import {ArrowUpRight, MessageCircle} from 'lucide-react';
+import {ArrowUpRight, Clock, MessageCircle} from 'lucide-react';
 import Button from '@/app/components/ui/button/Button';
 import {WhatsApp} from '@/app/components/svg';
 import type {CartSummary as CartSummaryData} from '@/lib/cart.util';
@@ -17,10 +17,11 @@ interface CartSummaryProps
     orderPreview?:  string;                              // solo en la página: "Así llega tu pedido"
     fullCartLink?:  {href: string; onClick: () => void}; // solo en el drawer: "Ver carrito completo"
     isCompact?:     boolean;                             // hoja móvil: solo ahorro, total y botón
+    afterHoursNotice?: string | null;                    // "Te respondemos mañana…" si el equipo no está atendiendo
 }
 
 // Resumen del pedido (Figma Resumen): subtotal sin escalas, ahorro, envío y total estimado
-const CartSummary = ({summary, isBusy, isSubmitting, onOrder, orderPreview, fullCartLink, isCompact = false}: CartSummaryProps) =>
+const CartSummary = ({summary, isBusy, isSubmitting, onOrder, orderPreview, fullCartLink, isCompact = false, afterHoursNotice}: CartSummaryProps) =>
 (
     <div className={styles.summary} data-compact={isCompact}>
         <dl className={styles.rows}>
@@ -43,6 +44,10 @@ const CartSummary = ({summary, isBusy, isSubmitting, onOrder, orderPreview, full
                 <dd className={styles.total} aria-busy={isBusy}>{formatCOP(summary.total)}</dd>
             </div>
         </dl>
+
+        {afterHoursNotice && (
+            <p className={styles.afterHours}><Clock aria-hidden="true"/> {afterHoursNotice}</p>
+        )}
 
         <Button variant="dark" size="large" onClick={onOrder} icon={<WhatsApp/>} isFullWidth isDisabled={isSubmitting || summary.unitCount === 0}>
             {isSubmitting ? 'Preparando tu pedido…' : 'Pedir por WhatsApp'}

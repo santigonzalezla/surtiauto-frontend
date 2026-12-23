@@ -1,4 +1,4 @@
-import {addCartItem, buildCartLineView, buildOrderPreview, countCartUnits, estimateCartTotal, findClosestNextTier, removeCartItem, summarizeCart, updateCartItemQuantity, type CartItem} from './cart.util';
+import {addCartItem, buildCartLineView, buildOrderItemsText, countCartUnits, estimateCartTotal, findClosestNextTier, removeCartItem, summarizeCart, updateCartItemQuantity, type CartItem} from './cart.util';
 
 const buildCartItem = (overrides: Partial<CartItem> = {}): CartItem => ({
     productId:  'product-1',
@@ -78,9 +78,9 @@ describe('vista del carrito', () =>
         expect(findClosestNextTier([buildCartLineView(shortStockItem)])).toBeNull();
     });
 
-    it('arma la vista previa del mensaje', () =>
+    it('arma las líneas del mensaje como el backend', () =>
     {
-        const preview = buildOrderPreview([buildCartLineView(tireItem)], 1_495_000, amount => `$${amount}`);
-        expect(preview).toBe('Hola, quiero hacer este pedido:\n• 5 × Llanta · $299000 c/u\nTotal estimado: $1495000');
+        const itemsText = buildOrderItemsText([buildCartLineView(tireItem)], amount => `$${amount}`);
+        expect(itemsText).toBe(`• 5 x Llanta (${tireItem.sku}) · $299000 c/u = $1495000`);
     });
 });

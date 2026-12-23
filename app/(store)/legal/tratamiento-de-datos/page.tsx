@@ -1,7 +1,7 @@
 import ContentPage from '@/app/components/content/contentpage/ContentPage';
-import {BUSINESS_INFO, LEGAL_UPDATED_AT} from '@/lib/business-info';
-import {WHATSAPP_NUMBER} from '@/lib/constants';
+import {LEGAL_UPDATED_AT} from '@/lib/business-info';
 import {buildPageMetadata} from '@/lib/seo/metadata';
+import {getStoreSettings} from '@/lib/store-settings';
 import {formatPhoneForDisplay} from '@/lib/whatsapp.util';
 
 const PATH = '/legal/tratamiento-de-datos';
@@ -13,12 +13,14 @@ export const metadata = buildPageMetadata(
 );
 
 // Borrador con el contenido mínimo del Decreto 1377 de 2013 (art. 13): lo valida el abogado del cliente
-export default function DataPolicyPage()
+export default async function DataPolicyPage()
 {
+    const {business, whatsapp} = await getStoreSettings();
+
     return (
         <ContentPage path={PATH} title="Política de tratamiento de datos" lead="Te contamos qué datos tuyos tratamos, para qué, y cómo puedes conocerlos, corregirlos o pedir que los borremos, según la Ley 1581 de 2012." updatedAt={LEGAL_UPDATED_AT}>
             <h2>1. Responsable</h2>
-            <p><strong>{BUSINESS_INFO.legalName}</strong>, NIT {BUSINESS_INFO.taxId}, domicilio en {BUSINESS_INFO.address}, {BUSINESS_INFO.city}. Teléfono {formatPhoneForDisplay(WHATSAPP_NUMBER)}. Correo para datos personales: {BUSINESS_INFO.privacyEmail}.</p>
+            <p><strong>{business.legalName}</strong>, NIT {business.taxId}, domicilio en {business.address}, {business.city}. Teléfono {formatPhoneForDisplay(whatsapp.number)}. Correo para datos personales: {business.privacyEmail}.</p>
 
             <h2>2. Qué datos tratamos</h2>
             <ul>
@@ -48,7 +50,7 @@ export default function DataPolicyPage()
             </ul>
 
             <h2>5. Cómo ejercerlos</h2>
-            <p>Escribe a {BUSINESS_INFO.privacyEmail} o por WhatsApp con tu nombre, tu número de contacto y lo que necesitas.</p>
+            <p>Escribe a {business.privacyEmail} o por WhatsApp con tu nombre, tu número de contacto y lo que necesitas.</p>
             <ul>
                 <li><strong>Consultas:</strong> te respondemos en máximo 10 días hábiles. Si no es posible, te avisamos el motivo y respondemos en máximo 5 días hábiles más.</li>
                 <li><strong>Reclamos</strong> (corrección, actualización, borrado o revocatoria): te respondemos en máximo 15 días hábiles, prorrogables por 8 días hábiles más con aviso. Si falta información, te la pedimos dentro de los 5 días siguientes; si no la recibimos en 2 meses, entendemos que desististe.</li>

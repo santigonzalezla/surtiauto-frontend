@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import ContentPage from '@/app/components/content/contentpage/ContentPage';
-import {BUSINESS_INFO, LEGAL_UPDATED_AT} from '@/lib/business-info';
+import {LEGAL_UPDATED_AT} from '@/lib/business-info';
 import {buildPageMetadata} from '@/lib/seo/metadata';
+import {getStoreSettings} from '@/lib/store-settings';
 
 const PATH = '/legal/retracto';
 
@@ -12,8 +13,10 @@ export const metadata = buildPageMetadata(
 );
 
 // Borrador según el artículo 47 de la Ley 1480 de 2011: lo valida el abogado del cliente
-export default function WithdrawalPage()
+export default async function WithdrawalPage()
 {
+    const {business} = await getStoreSettings();
+
     return (
         <ContentPage path={PATH} title="Derecho de retracto" lead="Como compras a distancia, puedes arrepentirte de tu compra dentro de los 5 días hábiles siguientes a la entrega, sin tener que explicar el motivo." updatedAt={LEGAL_UPDATED_AT}>
             <h2>Plazo</h2>
@@ -35,7 +38,7 @@ export default function WithdrawalPage()
 
             <h2>Cómo hacerlo</h2>
             <ol className="steps">
-                <li><strong>Avísanos dentro del plazo</strong> por WhatsApp o a {BUSINESS_INFO.email}, con tu número de pedido.</li>
+                <li><strong>Avísanos dentro del plazo</strong> por WhatsApp o a {business.email}, con tu número de pedido.</li>
                 <li><strong>Te indicamos cómo enviar el producto</strong> y lo revisamos cuando llegue.</li>
                 <li><strong>Te devolvemos el dinero</strong> completo, sin descuentos ni retenciones, en un plazo máximo de 30 días calendario desde que ejerciste el derecho.</li>
             </ol>

@@ -134,12 +134,12 @@ export const findClosestNextTier = (cartLineViews: CartLineView[]): NextTierNudg
 
 // Vista previa del mensaje (Figma "Así llega tu pedido"). El texto real lo arma el backend
 // con sus precios al crear el pedido; aquí solo se muestra para que la persona sepa qué envía.
-export const buildOrderPreview = (cartLineViews: CartLineView[], total: number, formatPrice: (amount: number) => string): string =>
-    [
-        'Hola, quiero hacer este pedido:',
-        ...cartLineViews.map(cartLineView => `• ${cartLineView.cartItem.quantity} × ${cartLineView.cartItem.name} · ${formatPrice(cartLineView.unitPrice)} c/u`),
-        `Total estimado: ${formatPrice(total)}`,
-    ].join('\n');
+// Las líneas de {items} con el mismo formato del mensaje que arma el backend (whatsapp-message.util.ts)
+export const buildOrderItemsText = (cartLineViews: CartLineView[], formatPrice: (amount: number) => string): string =>
+    cartLineViews
+        .map(cartLineView =>
+            `• ${cartLineView.cartItem.quantity} x ${cartLineView.cartItem.name} (${cartLineView.cartItem.sku}) · ${formatPrice(cartLineView.unitPrice)} c/u = ${formatPrice(cartLineView.lineTotal)}`)
+        .join('\n');
 
 // Lo único que viaja al backend: el precio lo calcula él
 export const toOrderItems = (cartItems: CartItem[]): {productId: string; quantity: number}[] =>

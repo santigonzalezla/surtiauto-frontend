@@ -237,21 +237,49 @@ export interface SectionRulePreview
     products: ProductCard[];
 }
 
+// Datos del comercio (Configuración → Datos de la tienda). Los legales son obligatorios en la tienda (Ley 1480, art. 50)
 export interface StoreInfo
 {
-    name?:     string;
-    address?:  string;
-    city?:     string;
-    schedule?: string;
-    phone?:    string;
+    name?:         string;
+    legalName?:    string;
+    taxId?:        string;
+    address?:      string;
+    city?:         string;
+    email?:        string;
+    privacyEmail?: string;
+}
+
+export interface SocialLinks
+{
+    instagram?: string;
+    facebook?:  string;
+    tiktok?:    string;
+}
+
+export interface WhatsAppSchedule
+{
+    days:     number[];   // 1 = lunes … 7 = domingo
+    opensAt:  string;     // "08:00", hora de Colombia
+    closesAt: string;
+}
+
+// Chat de ventas (Configuración → WhatsApp de ventas). El backend lo devuelve siempre completo
+export interface WhatsAppSettings
+{
+    number:           string;   // 573001234567
+    schedule:         WhatsAppSchedule;
+    orderTemplate:    string;   // {items} {total} {pedido} {nota}
+    helpTemplate:     string;   // {producto}
+    afterHoursNotice: {isActive: boolean; text: string};
 }
 
 export interface PublicSettings
 {
     storeInfo?:       StoreInfo;
-    socialLinks?:     {instagram?: string; facebook?: string; tiktok?: string};
+    socialLinks?:     SocialLinks;
     announcementBar?: {text?: string; isActive?: boolean};
     shippingNotice?:  {text?: string};
+    whatsapp?:        WhatsAppSettings;
 }
 
 // ─── PEDIDO POR WHATSAPP ───────────────────────────────────────────────────────
