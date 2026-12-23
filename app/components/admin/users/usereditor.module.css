@@ -126,14 +126,99 @@
     height: 1rem;
 }
 
+.methods
+{
+    display:        flex;
+    flex-direction: column;
+    gap:            0.5rem;
+    padding:        0;
+    margin:         0;
+    border:         none;
+}
+
+.methods legend
+{
+    margin-bottom: 0.375rem;
+}
+
+/* Radio a la izquierda; nombre y descripción apilados a la derecha */
+.method
+{
+    display:               grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap:                   0.125rem 0.75rem;
+    align-items:           start;
+    padding:       0.75rem 0.875rem;
+    cursor:        pointer;
+    border:        1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition:    border-color 150ms ease, background-color 150ms ease;
+}
+
+.method:has(input:checked)
+{
+    background:   var(--bg-section);
+    border-color: var(--text-primary);
+}
+
+.method:has(input:focus-visible)
+{
+    box-shadow: var(--focus-ring);
+}
+
+.method input
+{
+    grid-row:     span 2;
+    margin-top:   0.15rem;
+    accent-color: var(--text-primary);
+}
+
+.methodLabel
+{
+    font-size:   0.875rem;
+    font-weight: 600;
+    color:       var(--text-primary);
+}
+
+.methodHint
+{
+    grid-column: 2;
+    font-size:   0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color:       var(--text-secondary);
+}
+
+.links
+{
+    display:   flex;
+    flex-wrap: wrap;
+    gap:       0.25rem 1.25rem;
+}
+
 .link
 {
+    display:               inline-flex;
+    gap:                   0.375rem;
+    align-items:           center;
     padding:               0.25rem 0;
     font-size:             0.875rem;
     font-weight:           600;
     color:                 var(--text-primary);
     text-decoration:       underline;
     text-underline-offset: 0.2em;
+}
+
+.link svg
+{
+    width:  0.875rem;
+    height: 0.875rem;
+}
+
+.link:disabled
+{
+    color:  var(--text-secondary);
+    cursor: default;
 }
 
 .hint,

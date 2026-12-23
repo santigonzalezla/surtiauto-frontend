@@ -46,11 +46,10 @@ const UsersManager = () =>
             requestAnimationFrame(() => editorRef.current?.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}));
     };
 
+    // Al crear no se cambia la selección: el editor tiene key={selectedId} y, si se remonta, se pierde la pantalla
+    // con el enlace de invitación o la contraseña generada, que se muestran una sola vez. "Listo" lo cierra.
     const handleSaved = (savedUser: PanelUser, isNew: boolean) =>
-    {
         setUsers(isNew ? [...users, savedUser] : users.map(user => (user.id === savedUser.id ? savedUser : user)));
-        if (isNew) setSelectedId(savedUser.id);
-    };
 
     const handleDeleted = (userId: string) =>
     {

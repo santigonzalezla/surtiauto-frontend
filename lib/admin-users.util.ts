@@ -1,10 +1,11 @@
 import {UserRole} from '@/app/interfaces/enums';
-import type {PanelUser} from '@/app/interfaces/interfaces';
+import type {InvitationDelivery, PanelUser} from '@/app/interfaces/interfaces';
 import {formatTimeAgo} from './admin-format.util';
+import {formatDate} from './format';
 
 // ─── CONTRASEÑA INICIAL ────────────────────────────────────────────────────────
-// Todavía no hay correos: el administrador crea la cuenta con una contraseña generada aquí y se la pasa
-// a la persona. Sin caracteres que se confunden al dictarla (0/O, 1/l/I).
+// Para "Crear con contraseña" (o restablecer): el administrador se la pasa a la persona por un chat privado.
+// Sin caracteres que se confunden al dictarla (0/O, 1/l/I).
 
 const LETTERS = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
 const DIGITS  = '23456789';
@@ -73,12 +74,17 @@ export const validateUserForm = (form: UserForm, isNew: boolean): FormErrors =>
     if (lastNameError)  errors.lastName  = lastNameError;
     if (!EMAIL_PATTERN.test(form.email.trim()) || form.email.trim().length > 160) errors.email = 'Escribe un correo válido.';
 
-    if (sendsPassword(form, isNew))
-    {
-        if (form.password.length < 12 || form.password.length > 72) errors.password = 'Entre 12 y 72 caracteres.';
-        else if (!/[A-Za-z]/.test(form.password) || !/\d/.test(form.password)) errors.password = 'Debe combinar letras y números.';
-    }
+    const passwordError = sendsPassword(form, isNew) ? findPasswordProblem(form.password) : undefined;
+    if (passwordError) errors.password = passwordError;
     return errors;
+};
+
+// Regla de contraseña del panel (PanelPassword en el backend): 12 a 72 caracteres con letras y números
+const findPasswordProblem = (password: string): string | undefined =>
+{
+    if (password.length < 12 || password.length > 72) return 'Entre 12 y 72 caracteres.';
+    if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return 'Debe combinar letras y números.';
+    return undefined;
 };
 
 // Crear: según el método elegido · editar: solo si se generó una nueva
@@ -139,7 +145,8 @@ export const accessPill = (user: Pick<PanelUser, 'isActive' | 'invitationStatus'
 // Texto tras invitar o reenviar: a quién salió el correo, o que hay que pasar el enlace a mano
 export const describeDelivery = (delivery: InvitationDelivery, intendedEmail: string): string =>
 {
-    const expiry = `El enlace sirve una vez y vence el ${formatDate(delivery.expiresAt)} a las ${formatHour(delivery.expiresAt)}.`;
+    const expiryHour = formatHour(delivery.expiresAt);   // "3:30 p. m." ya trae punto: no se repite
+    const expiry     = `El enlace sirve una vez y vence el ${formatDate(delivery.expiresAt)} a las ${expiryHour}${expiryHour.endsWith('.') ? '' : '.'}`;
     if (!delivery.isEmailSent) return `El correo no salió (el envío está apagado o falló). Copia el enlace y envíaselo por un chat privado. ${expiry}`;
     const redirectNote = delivery.sentTo === intendedEmail ? '' : ` (el envío de pruebas lo mandó a ${delivery.sentTo})`;
     return `Le enviamos el enlace a ${intendedEmail}${redirectNote}. ${expiry}`;
@@ -147,3 +154,22 @@ export const describeDelivery = (delivery: InvitationDelivery, intendedEmail: st
 
 const hourFormatter = new Intl.DateTimeFormat('es-CO', {hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota'});
 const formatHour    = (isoDate: string): string => hourFormatter.format(new Date(isoDate));
+
+// Quien nunca ha ingresado puede recibir otra invitación; a los demás se les restablece la contraseña
+export const canResendInvitation = (user: Pick<PanelUser, 'invitationStatus'>): boolean => user.invitationStatus !== null;
+
+// ─── ACTIVACIÓN ────────────────────────────────────────────────────────────────
+
+// Mismo formato que valida el backend (base64url de 32 bytes): uno mal copiado no llega a la API
+const INVITATION_TOKEN_PATTERN = /^[A-Za-z0-9_-]{40,60}$/;
+
+export const isInvitationTokenWellFormed = (token: string | null): token is string => Boolean(token && INVITATION_TOKEN_PATTERN.test(token));
+
+// La persona elige su contraseña y la repite
+export const validateNewPassword = (password: string, confirmation: string): {password?: string; confirmation?: string} =>
+{
+    const passwordError = findPasswordProblem(password);
+    if (passwordError) return {password: passwordError};
+    if (password !== confirmation) return {confirmation: 'Las contraseñas no coinciden.'};
+    return {};
+};
