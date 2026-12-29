@@ -1,0 +1,8 @@
+#!/bin/sh
+# Antes de cada push: lo mismo que el job "quality" de la CI, sin el build (ese lo valida la CI y Vercel).
+# Saltarlo en una emergencia: git push --no-verify
+set -e
+echo "pre-push: lint, tipos y unitarios"
+pnpm lint
+pnpm typecheck
+pnpm test

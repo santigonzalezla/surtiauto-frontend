@@ -1,0 +1,61 @@
+# E2E contra producción: después de cada push a main espera a que Vercel publique ese commit
+# (/api/health dice qué release está en vivo) y recorre la tienda con Playwright. También corre cada mañana.
+# Secretos opcionales: E2E_ADMIN_EMAIL y E2E_ADMIN_PASSWORD (un usuario de prueba) activan el login del panel.
+name: e2e-production
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 11 * * *'                  # 6:00 en Bogotá
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  E2E_BASE_URL:     ${{ vars.E2E_BASE_URL || 'https://surtiauto-frontend.vercel.app' }}
+  E2E_API_BASE_URL: ${{ vars.E2E_API_BASE_URL || 'https://surtiauto-backend-production.up.railway.app/api' }}
+
+jobs:
+  e2e:
+    name: recorrido de la tienda en producción
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Esperar a que Vercel publique este commit
+        if: github.event_name == 'push'
+        run: |
+          for attempt in $(seq 1 60); do
+            liveRelease=$(curl -fs "$E2E_BASE_URL/api/health" | sed -n 's/.*"release":"\([^"]*\)".*/\1/p')
+            if [ "$liveRelease" = "$GITHUB_SHA" ]; then echo "En vivo: $liveRelease"; exit 0; fi
+            echo "Intento $attempt: en vivo ${liveRelease:-ninguno}, esperando $GITHUB_SHA"
+            sleep 20
+          done
+          echo "::error::Vercel no publicó $GITHUB_SHA en 20 minutos: revisa el deploy en Vercel"
+          exit 1
+
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+        env:
+          E2E_ADMIN_EMAIL:    ${{ secrets.E2E_ADMIN_EMAIL }}
+          E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+
+      - name: Guardar el reporte si algo falló
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

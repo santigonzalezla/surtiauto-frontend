@@ -16,3 +16,7 @@ next-env.d.ts
 .DS_Store
 .idea/
 .vscode/
+
+# E2E (Playwright)
+test-results/
+playwright-report/
