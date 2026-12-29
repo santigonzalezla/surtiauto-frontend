@@ -15,10 +15,23 @@ import ShopBySize from '@/app/components/store/shopbysize/ShopBySize';
 import TechRail from '@/app/components/store/techrail/TechRail';
 import VolumeDeal from '@/app/components/store/volumedeal/VolumeDeal';
 import {SectionType} from '@/app/interfaces/enums';
+import type {Metadata} from 'next';
 import {Fragment, type ReactNode} from 'react';
 import type {Category, Paginated, ProductCard as ProductCardData, Section} from '@/app/interfaces/interfaces';
 import {apiGet} from '@/lib/api';
+import {buildPageMetadata} from '@/lib/seo/metadata';
 import styles from './page.module.css';
+
+// El inicio es la página que más se comparte y la que Google muestra para la marca: título con las palabras
+// que busca un taller (repuestos, llantas, aseo, por mayor) y canonical propio. absolute: sin el sufijo "| Surtiauto".
+export const metadata: Metadata = {
+    ...buildPageMetadata(
+        'Repuestos, llantas y aseo automotriz al por mayor',
+        'Repuestos, llantas, baterías y aseo automotriz con precio por volumen: desde 4 unidades pagas menos por cada una. Envíos a toda Colombia y pedido por WhatsApp.',
+        '/',
+    ),
+    title: {absolute: 'Repuestos, llantas y aseo automotriz al por mayor | Surtiauto by Palermo'},
+};
 
 const CATALOG_PREVIEW_SIZE  = 8;   // dos filas completas de 4
 const TECH_RAIL_MIN_ITEMS   = 4;   // con menos piezas el riel técnico no luce: no se muestra

@@ -21,7 +21,7 @@ export const buildProductJsonLd = (product: ProductDetail) =>
         '@id':       `${productUrl}#product`,
         name:        product.name,
         description: product.description ?? product.shortDescription,
-        image:       product.images.map(productImage => productImage.url),
+        image:       product.images.map(productImage => toAbsoluteUrl(productImage.url)),
         sku:         product.sku,
         ...(product.reference && {mpn: product.reference}),
         ...(product.gtin && {gtin: product.gtin}),

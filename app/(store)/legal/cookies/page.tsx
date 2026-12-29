@@ -61,6 +61,7 @@ export default async function CookiePolicyPage()
             <h2>3. Medición (solo si las aceptas)</h2>
             <p>Usamos Google Tag Manager para cargar estas herramientas solo después de que aceptas. Hasta entonces Google recibe, como máximo, señales sin cookies y sin identificadores (modo de consentimiento).</p>
             <CookieTable rows={ANALYTICS_COOKIES}/>
+            <p>Aparte, nuestro proveedor de alojamiento (Vercel) mide visitas por página y la velocidad de carga sin cookies y sin guardar datos que te identifiquen. Esa medición no deja nada en tu navegador.</p>
 
             <h2>4. Publicidad</h2>
             <p>Hoy no hacemos campañas ni usamos cookies de publicidad. Si en el futuro las usamos, actualizaremos esta política y te volveremos a preguntar.</p>
