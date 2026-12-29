@@ -1,4 +1,5 @@
 import type {NextConfig} from 'next';
+import {withSentryConfig} from '@sentry/nextjs/config';
 
 // En Vercel la API es obligatoria y con https: sin ella la tienda se publicaría vacía
 if (process.env.VERCEL && !/^https:\/\//.test(process.env.NEXT_PUBLIC_API_BASE_URL ?? ''))
@@ -38,4 +39,15 @@ const nextConfig: NextConfig = {
     },
 };
 
-export default nextConfig;
+// Sentry: los errores salen por /monitoring (mismo dominio: no los bloquean los bloqueadores y la CSP queda simple).
+// Los source maps se suben solo si hay SENTRY_AUTH_TOKEN (en Vercel); en local el build no los necesita.
+export default withSentryConfig(nextConfig, {
+    org:                   process.env.SENTRY_ORG,
+    project:               process.env.SENTRY_PROJECT,
+    authToken:             process.env.SENTRY_AUTH_TOKEN,
+    tunnelRoute:           '/monitoring',
+    silent:                !process.env.CI,
+    widenClientFileUpload: true,
+    sourcemaps:            {disable: !process.env.SENTRY_AUTH_TOKEN, delete: true},
+    telemetry:             false,
+});

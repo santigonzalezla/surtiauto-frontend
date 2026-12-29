@@ -7,8 +7,10 @@ import './consent-theme.css';
 import {toConsentState, toConsentValue} from '@/lib/analytics/analytics.util';
 import {CONSENT_CATEGORIES, CONSENT_REVISION, CONSENT_TEXTS_ES} from '@/lib/analytics/consent-config';
 import {API_BASE_URL} from '@/lib/constants';
+import {allowErrorReplay, denyErrorReplay} from '@/lib/monitoring/sentry-client';
 
-// Pasa la decisión a Consent Mode (GA4) y a Clarity. Al retirar la medición, Clarity borra sus cookies.
+// Pasa la decisión a Consent Mode (GA4), a Clarity y al replay de errores de Sentry. Al retirar la medición,
+// Clarity borra sus cookies y el replay deja de grabar.
 const applyConsent = (acceptedCategories: string[]) =>
 {
     const {isAnalyticsGranted, isMarketingGranted} = toConsentState(acceptedCategories);
@@ -21,6 +23,9 @@ const applyConsent = (acceptedCategories: string[]) =>
     });
     window.clarity?.('consentv2', {analytics_Storage: toConsentValue(isAnalyticsGranted), ad_Storage: toConsentValue(isMarketingGranted)});
     if (!isAnalyticsGranted) window.clarity?.('consent', false);
+
+    if (isAnalyticsGranted) allowErrorReplay();
+    else denyErrorReplay();
 };
 
 // Prueba de la autorización (Ley 1581, art. 17): id anónimo del banner, categorías y versión de la política.
