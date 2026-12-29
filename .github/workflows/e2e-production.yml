@@ -27,19 +27,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Historial completo: hace falta para saber si el commit en vivo ya incluye este
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Vale el commit exacto o uno posterior que lo contenga (p. ej. un merge de Dependabot justo después)
       - name: Esperar a que Vercel publique este commit
         if: github.event_name == 'push'
         run: |
           for attempt in $(seq 1 60); do
             liveRelease=$(curl -fs "$E2E_BASE_URL/api/health" | sed -n 's/.*"release":"\([^"]*\)".*/\1/p')
-            if [ "$liveRelease" = "$GITHUB_SHA" ]; then echo "En vivo: $liveRelease"; exit 0; fi
+            git fetch --quiet origin main
+            if [ -n "$liveRelease" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$liveRelease" 2>/dev/null; then
+              echo "En vivo: $liveRelease (incluye $GITHUB_SHA)"; exit 0
+            fi
             echo "Intento $attempt: en vivo ${liveRelease:-ninguno}, esperando $GITHUB_SHA"
             sleep 20
           done
           echo "::error::Vercel no publicó $GITHUB_SHA en 20 minutos: revisa el deploy en Vercel"
           exit 1
 
-      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
