@@ -1,5 +1,6 @@
 import type {NextConfig} from 'next';
 import {withSentryConfig} from '@sentry/nextjs/config';
+import {buildContentSecurityPolicy, toOrigin} from './lib/security/content-security-policy.util';
 
 // En Vercel la API es obligatoria y con https: sin ella la tienda se publicaría vacía
 if (process.env.VERCEL && !/^https:\/\//.test(process.env.NEXT_PUBLIC_API_BASE_URL ?? ''))
@@ -7,8 +8,16 @@ if (process.env.VERCEL && !/^https:\/\//.test(process.env.NEXT_PUBLIC_API_BASE_U
 
 const mediaHost = process.env.NEXT_PUBLIC_MEDIA_HOST?.replace(/^https?:\/\//, '').replace(/\/.*$/, '') || undefined;
 
-// Headers fijos de seguridad. La CSP con nonce llega con GTM y el banner de cookies (proxy.ts)
+// CSP sin nonce para que las páginas sigan siendo estáticas (el porqué, en content-security-policy.util.ts)
+const CONTENT_SECURITY_POLICY = buildContentSecurityPolicy({
+    apiOrigin:     toOrigin(process.env.NEXT_PUBLIC_API_BASE_URL) ?? 'http://localhost:5001',
+    mediaOrigin:   toOrigin(process.env.NEXT_PUBLIC_MEDIA_HOST),
+    isDevelopment: process.env.NODE_ENV === 'development',
+});
+
+// Headers de seguridad de todas las rutas (tienda, panel y archivos)
 const SECURITY_HEADERS = [
+    {key: 'Content-Security-Policy',   value: CONTENT_SECURITY_POLICY},
     {key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload'},
     {key: 'X-Content-Type-Options',    value: 'nosniff'},
     {key: 'X-Frame-Options',           value: 'DENY'},
