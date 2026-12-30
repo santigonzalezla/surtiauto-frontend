@@ -19,7 +19,7 @@ permissions:
 
 env:
   E2E_BASE_URL:     ${{ vars.E2E_BASE_URL || 'https://surtiauto.com.co' }}
-  E2E_API_BASE_URL: ${{ vars.E2E_API_BASE_URL || 'https://surtiauto-backend-production.up.railway.app/api' }}
+  E2E_API_BASE_URL: ${{ vars.E2E_API_BASE_URL || 'https://api.surtiauto.com.co/api' }}
 
 jobs:
   e2e:

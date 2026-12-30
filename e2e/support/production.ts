@@ -3,7 +3,7 @@ import {expect, type Page} from '@playwright/test';
 // ─── ENTORNO ──────────────────────────────────────────────────────────────────
 // La suite corre contra un despliegue real: solo lee, salvo los pasos que se activan a propósito.
 
-export const API_BASE_URL = process.env.E2E_API_BASE_URL || 'https://surtiauto-backend-production.up.railway.app/api';
+export const API_BASE_URL = process.env.E2E_API_BASE_URL || 'https://api.surtiauto.com.co/api';
 export const ADMIN_EMAIL    = process.env.E2E_ADMIN_EMAIL || '';
 export const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD || '';
 // Crea un pedido real en la base: solo para validar a mano un despliegue nuevo, nunca en cada push
