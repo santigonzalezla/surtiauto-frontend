@@ -208,6 +208,18 @@
     color: var(--text-secondary);
 }
 
+/* Tablas anchas: se desplazan dentro de su caja en vez de desbordar la página */
+.prose :global(.table-scroll)
+{
+    overflow-x:    auto;
+    border-radius: var(--radius-md);
+}
+
+.prose :global(.table-scroll) table
+{
+    min-width: 34rem;
+}
+
 /* Paso a paso numerado (¿Cómo comprar?) */
 .prose :global(.steps)
 {

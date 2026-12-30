@@ -60,6 +60,11 @@
     gap:         0.75rem;
 }
 
+.buyRow > button
+{
+    min-width: 0;
+}
+
 .buyRow > fieldset
 {
     background:    var(--white);
@@ -83,6 +88,20 @@
     color:          var(--text-secondary);
     background:     var(--bg-section);
     border-radius:  var(--radius-lg);
+}
+
+/* En tablet la columna de compra es angosta: el botón usa la etiqueta corta */
+@media (max-width: 1024px)
+{
+    .longLabel
+    {
+        display: none;
+    }
+
+    .shortLabel
+    {
+        display: inline;
+    }
 }
 
 @media (max-width: 768px)
@@ -134,14 +153,23 @@
     {
         box-shadow: none;
     }
+}
 
-    .longLabel
-    {
-        display: none;
-    }
-
+/* Teléfonos de 320 a 380 px: el botón muestra bolsa + precio; "Agregar" queda para lectores de pantalla */
+@media (max-width: 380px)
+{
     .shortLabel
     {
-        display: inline;
+        position:    absolute;
+        width:       1px;
+        height:      1px;
+        overflow:    hidden;
+        clip:        rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .buyRow > button
+    {
+        padding-inline: 1rem;
     }
 }

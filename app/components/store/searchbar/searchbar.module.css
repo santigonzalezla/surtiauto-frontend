@@ -119,6 +119,15 @@
     background: var(--bg-accent-hover);
 }
 
+/* En tablet el selector de categoría le quita casi todo el espacio al campo de texto */
+@media (max-width: 1024px)
+{
+    .category
+    {
+        display: none;
+    }
+}
+
 @media (max-width: 768px)
 {
     .searchBar

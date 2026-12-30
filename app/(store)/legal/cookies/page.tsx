@@ -32,16 +32,18 @@ const ANALYTICS_COOKIES: CookieRow[] = [
 
 const CookieTable = ({rows}: {rows: CookieRow[]}) =>
 (
-    <table>
-        <thead>
-            <tr><th scope="col">Cookie</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Duración</th></tr>
-        </thead>
-        <tbody>
-            {rows.map(cookieRow => (
-                <tr key={cookieRow.name}><td><code>{cookieRow.name}</code></td><td>{cookieRow.provider}</td><td>{cookieRow.purpose}</td><td>{cookieRow.duration}</td></tr>
-            ))}
-        </tbody>
-    </table>
+    <div className="table-scroll">
+        <table>
+            <thead>
+                <tr><th scope="col">Cookie</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Duración</th></tr>
+            </thead>
+            <tbody>
+                {rows.map(cookieRow => (
+                    <tr key={cookieRow.name}><td><code>{cookieRow.name}</code></td><td>{cookieRow.provider}</td><td>{cookieRow.purpose}</td><td>{cookieRow.duration}</td></tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
 );
 
 // Borrador para el abogado del cliente: debe coincidir con las categorías del banner (lib/analytics/consent-config.ts)
