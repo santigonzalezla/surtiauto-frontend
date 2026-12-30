@@ -2,7 +2,7 @@ import {defineConfig, devices} from '@playwright/test';
 
 // E2E contra un despliegue real (producción o preview). No levanta servidor: E2E_BASE_URL apunta al sitio.
 // Corre en la CI después de cada despliegue a producción y a mano con `pnpm test:e2e`.
-const BASE_URL = process.env.E2E_BASE_URL || 'https://surtiauto-frontend.vercel.app';
+const BASE_URL = process.env.E2E_BASE_URL || 'https://surtiauto.com.co';
 
 export default defineConfig({
     testDir:       './e2e',

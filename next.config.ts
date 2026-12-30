@@ -25,8 +25,17 @@ const SECURITY_HEADERS = [
     {key: 'Permissions-Policy',        value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()'},
 ];
 
+// La URL de producción de Vercel sería una copia de la tienda: redirige al dominio para que Google indexe una sola.
+// Solo ese host exacto: las previews (otros hosts) siguen funcionando.
+const LEGACY_PRODUCTION_HOST = 'surtiauto-frontend.vercel.app';
+const siteUrl                = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '');
+const LEGACY_HOST_REDIRECTS  = siteUrl && !siteUrl.includes(LEGACY_PRODUCTION_HOST)
+    ? [{source: '/:path*', has: [{type: 'host' as const, value: LEGACY_PRODUCTION_HOST}], destination: `${siteUrl}/:path*`, permanent: true}]
+    : [];
+
 const nextConfig: NextConfig = {
-    headers: async () => [{source: '/:path*', headers: SECURITY_HEADERS}],
+    headers:   async () => [{source: '/:path*', headers: SECURITY_HEADERS}],
+    redirects: async () => LEGACY_HOST_REDIRECTS,
     reactCompiler: true,
     poweredByHeader: false,
     images: {

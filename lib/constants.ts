@@ -1,6 +1,9 @@
 // Variables públicas del frontend: se leen solo aquí
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5001/api';
-export const SITE_URL     = process.env.NEXT_PUBLIC_SITE_URL     || 'http://localhost:3000';
+// Sin '/' final: las rutas se arman como `${SITE_URL}/catalogo` y una barra de más duplica la barra
+const withoutTrailingSlash = (url: string): string => url.replace(/\/+$/, '');
+
+export const API_BASE_URL = withoutTrailingSlash(process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5001/api');
+export const SITE_URL     = withoutTrailingSlash(process.env.NEXT_PUBLIC_SITE_URL     || 'http://localhost:3000');
 // Contenedor de GTM (carga GA4 y Clarity). Vacío en local: el banner funciona igual, pero no se mide nada
 export const GTM_ID       = process.env.NEXT_PUBLIC_GTM_ID       || '';
 

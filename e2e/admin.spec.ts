@@ -26,7 +26,7 @@ test('el admin entra al panel y la sesión sobrevive a recargar', async ({page})
     await page.getByRole('button', {name: 'Entrar'}).click();
 
     await expect(page).toHaveURL(/\/admin$/);
-    // La cookie de refresh (cross-site entre vercel.app y railway.app) restaura la sesión
+    // La cookie de refresh (cross-site entre el dominio y railway.app) restaura la sesión
     await page.reload();
     await expect(page).toHaveURL(/\/admin$/);
     await expect(page.getByRole('heading', {level: 1, name: 'Dashboard'})).toBeVisible();
