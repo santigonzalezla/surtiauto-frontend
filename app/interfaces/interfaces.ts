@@ -151,6 +151,25 @@ export interface ProductSitemapEntry
     imageUrl:  string | null;
 }
 
+// GET /product/feed: base de los feeds de Google Merchant, Meta y OpenAI
+export interface ProductFeedSource
+{
+    id:               string;
+    slug:             string;
+    name:             string;
+    sku:              string;
+    reference:        string | null;
+    gtin:             string | null;
+    brand:            string;
+    shortDescription: string | null;
+    basePrice:        number;
+    compareAtPrice:   number | null;
+    stock:            number;
+    updatedAt:        string;
+    category:         {name: string};
+    imageUrls:        string[];
+}
+
 export interface Category
 {
     id:           string;
